@@ -1,0 +1,142 @@
+---
+import { Send, Globe, X, Sparkles, BellRing, ArrowRight } from 'lucide-astro';
+---
+
+<div 
+  id="groups-popup-modal" 
+  class="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="groups-popup-title"
+>
+  <div 
+    id="groups-popup-card" 
+    class="relative w-full max-w-md rounded-3xl bg-[#0c0c16] border border-secondary/50 p-6 sm:p-8 text-center shadow-2xl shadow-secondary/20 transform scale-95 transition-transform duration-300"
+  >
+    <!-- Close Button -->
+    <button 
+      id="groups-popup-close-btn" 
+      type="button" 
+      class="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white transition-colors"
+      aria-label="Close community modal"
+    >
+      <X class="w-4 h-4" />
+    </button>
+
+    <!-- Top Badge -->
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+      <BellRing class="w-3.5 h-3.5" />
+      <span>Official Broadcast Feeds</span>
+    </div>
+
+    <!-- Title -->
+    <h3 id="groups-popup-title" class="text-xl sm:text-2xl font-black text-white tracking-tight mb-2">
+      Join the Nordic Community
+    </h3>
+
+    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
+      Get instant sports streaming schedules, server status updates, and exclusive Scandinavian discount codes directly on your phone.
+    </p>
+
+    <!-- Action Channels -->
+    <div class="space-y-3 mb-6">
+      <a 
+        href="https://t.me/castvera_com" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#229ED9]/15 hover:bg-[#229ED9]/25 border border-[#229ED9]/30 text-white font-bold text-sm transition-all group"
+      >
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-[#229ED9] flex items-center justify-center text-white">
+            <Send class="w-4 h-4" />
+          </div>
+          <div class="text-left">
+            <span class="block text-xs font-bold text-white">Official Telegram Channel</span>
+            <span class="text-[10px] text-gray-400 font-normal">Matchday guides & updates</span>
+          </div>
+        </div>
+        <ArrowRight class="w-4 h-4 text-gray-400 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+      </a>
+
+      <a 
+        href="https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-white font-bold text-sm transition-all group"
+      >
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-[#25D366] flex items-center justify-center text-white">
+            <Globe class="w-4 h-4" />
+          </div>
+          <div class="text-left">
+            <span class="block text-xs font-bold text-white">WhatsApp Broadcast Feed</span>
+            <span class="text-[10px] text-gray-400 font-normal">Direct alerts & promotions</span>
+          </div>
+        </div>
+        <ArrowRight class="w-4 h-4 text-gray-400 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+      </a>
+    </div>
+
+    <button 
+      id="groups-popup-dismiss-btn"
+      type="button" 
+      class="text-xs text-gray-500 hover:text-gray-300 font-medium transition-colors"
+    >
+      No thanks, I'll join later
+    </button>
+  </div>
+</div>
+
+<script>
+  const GROUPS_KEY = 'iptv_nordic_groups_popup_seen';
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+  function hasSeenGroups(): boolean {
+    try {
+      const last = localStorage.getItem(GROUPS_KEY);
+      if (!last) return false;
+      return Date.now() - parseInt(last, 10) < ONE_DAY_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  function markGroupsSeen() {
+    try {
+      localStorage.setItem(GROUPS_KEY, Date.now().toString());
+    } catch (e) {}
+  }
+
+  const gModal = document.getElementById('groups-popup-modal');
+  const gCard = document.getElementById('groups-popup-card');
+  const gClose = document.getElementById('groups-popup-close-btn');
+  const gDismiss = document.getElementById('groups-popup-dismiss-btn');
+
+  function showGroups() {
+    if (hasSeenGroups() || !gModal || !gCard) return;
+    markGroupsSeen();
+    gModal.classList.remove('opacity-0', 'pointer-events-none');
+    gModal.classList.add('opacity-100', 'pointer-events-auto');
+    gCard.classList.remove('scale-95');
+    gCard.classList.add('scale-100');
+  }
+
+  function hideGroups() {
+    if (!gModal || !gCard) return;
+    gModal.classList.add('opacity-0', 'pointer-events-none');
+    gModal.classList.remove('opacity-100', 'pointer-events-auto');
+    gCard.classList.add('scale-95');
+    gCard.classList.remove('scale-100');
+  }
+
+  // Auto trigger after 20 seconds of user browsing
+  setTimeout(showGroups, 20000);
+
+  if (gClose) gClose.addEventListener('click', hideGroups);
+  if (gDismiss) gDismiss.addEventListener('click', hideGroups);
+  if (gModal) {
+    gModal.addEventListener('click', (e) => {
+      if (e.target === gModal) hideGroups();
+    });
+  }
+</script>

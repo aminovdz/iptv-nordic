@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import ExitPopup from '../../components/ExitPopup.astro';
+import { BookOpen, Clock, Calendar, ArrowRight, Sparkles, Tv, ShieldCheck, Tag } from 'lucide-astro';
+import { getCollection } from 'astro:content';
+
+export const prerender = true;
+
+const allGuides = await getCollection('guides');
+// Sort by publication date descending
+const sortedGuides = allGuides.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout 
+  title="IPTV Nordic Guides & Tutorials — Scandinavian Streaming Knowledge Base" 
+  description="Explore expert IPTV setup tutorials, player configuration guides (TiviMate, Smarters), and optimization tips for Sweden, Norway, Denmark, and Finland."
+  keywords="iptv guides, smart iptv nordic setup, nordisk iptv guide, tivimate setup norden, iptv firestick tutorial"
+>
+  <StickyHeader />
+
+  <main class="py-16 md:py-24 bg-[#06060B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Page Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+          <BookOpen class="w-3.5 h-3.5" />
+          <span>Technical Knowledge Base</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+          IPTV Nordic <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Guides & Tutorials</span>
+        </h1>
+        <p class="text-base sm:text-lg text-gray-300">
+          Step-by-step walkthroughs, application setup instructions, and expert technical insights for Scandinavian streaming.
+        </p>
+      </div>
+
+      <!-- Featured Knowledge Hub Banner -->
+      <div class="glass-card-glow rounded-3xl p-8 sm:p-10 border border-secondary/40 mb-16 bg-gradient-to-r from-[#0c1322] via-surface to-[#0c1322] flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+        <div class="flex items-center gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-secondary/20 border border-secondary/40 flex items-center justify-center text-secondary shrink-0">
+            <Tv class="w-7 h-7" />
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-secondary bg-secondary/15 px-2.5 py-0.5 rounded-full border border-secondary/30">Official Recommended Provider</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1.5">Looking for the Fastest Nordic IPTV Subscription?</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1">Get 4K Ultra HD @ 60 FPS with instant 2-minute activation and a 24-hour money-back guarantee.</p>
+          </div>
+        </div>
+
+        <a 
+          href="/#pricing" 
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm hover:brightness-110 active:scale-95 transition-all shrink-0 shadow-lg shadow-secondary/20"
+        >
+          <span>View 12-Month Plan (€55)</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+      </div>
+
+      <!-- Articles Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        {sortedGuides.map((guide) => (
+          <article class="glass-card rounded-3xl overflow-hidden border border-white/10 hover:border-secondary/40 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
+            
+            <div class="p-6 sm:p-8">
+              <!-- Tags & Date Header -->
+              <div class="flex items-center justify-between gap-2 mb-4 text-xs text-gray-400">
+                <span class="px-2.5 py-1 rounded-full bg-secondary/10 text-secondary border border-secondary/20 font-bold uppercase tracking-wider text-[10px]">
+                  {guide.data.tags[0] || 'Tutorial'}
+                </span>
+                <span class="flex items-center gap-1">
+                  <Calendar class="w-3.5 h-3.5" />
+                  {guide.data.pubDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </span>
+              </div>
+
+              <!-- Title -->
+              <h2 class="text-xl font-bold text-white group-hover:text-secondary transition-colors mb-3 leading-snug">
+                <a href={`/guides/${guide.id}`}>
+                  {guide.data.title}
+                </a>
+              </h2>
+
+              <!-- Description Excerpt -->
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3 mb-6">
+                {guide.data.description}
+              </p>
+            </div>
+
+            <!-- Card Bottom Bar -->
+            <div class="px-6 sm:px-8 py-4 bg-white/5 border-t border-white/5 flex items-center justify-between text-xs font-bold text-secondary">
+              <span>Read Full Guide</span>
+              <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+
+          </article>
+        ))}
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+</Layout>

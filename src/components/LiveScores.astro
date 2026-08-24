@@ -1,0 +1,144 @@
+---
+import { Play, Trophy, Activity, ArrowRight, Sparkles } from 'lucide-astro';
+
+const matches = [
+  {
+    league: "Eredivisie",
+    home: "Ajax",
+    away: "PSV Eindhoven",
+    score: "2 - 1",
+    status: "LIVE 74'",
+    isLive: true,
+    flag: "🇳🇱"
+  },
+  {
+    league: "Allsvenskan",
+    home: "Malmö FF",
+    away: "AIK Stockholm",
+    score: "3 - 0",
+    status: "FT",
+    isLive: false,
+    flag: "🇸🇪"
+  },
+  {
+    league: "Eliteserien",
+    home: "Bodø/Glimt",
+    away: "Rosenborg BK",
+    score: "1 - 1",
+    status: "LIVE 62'",
+    isLive: true,
+    flag: "🇳🇴"
+  },
+  {
+    league: "Superliga",
+    home: "FC København",
+    away: "Brøndby IF",
+    score: "2 - 2",
+    status: "FT",
+    isLive: false,
+    flag: "🇩🇰"
+  },
+  {
+    league: "UEFA Champions League",
+    home: "Real Madrid",
+    away: "Manchester City",
+    score: "vs",
+    status: "Tonight 21:00",
+    isLive: false,
+    flag: "🏆"
+  },
+  {
+    league: "Eredivisie",
+    home: "Feyenoord",
+    away: "AZ Alkmaar",
+    score: "vs",
+    status: "Tomorrow 18:45",
+    isLive: false,
+    flag: "🇳🇱"
+  }
+];
+---
+
+<section class="py-16 relative bg-[#080812]" aria-label="Live Matchday Scores">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <Activity class="w-3.5 h-3.5 animate-pulse" />
+          <span>Live Match Center</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+          Live Scandinavian & European <span class="text-secondary">Sports Fixtures</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-400 mt-1">
+          Stream all matches in 4K Ultra HD @ 60 FPS with zero lag or regional blackouts.
+        </p>
+      </div>
+
+      <a 
+        href="#pricing" 
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-secondary hover:underline"
+      >
+        <span>Get Instant Pass to Watch Live</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <!-- Match Scores Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {matches.map((m) => (
+        <div class="glass-card rounded-2xl p-5 border border-white/10 hover:border-secondary/40 transition-all duration-300 group">
+          
+          <!-- Card Header -->
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/5 text-xs">
+            <span class="font-bold text-gray-300 flex items-center gap-1.5">
+              <span>{m.flag}</span>
+              <span>{m.league}</span>
+            </span>
+            <span class={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${
+              m.isLive 
+                ? 'bg-red-600/20 text-red-400 border border-red-500/30 animate-pulse' 
+                : 'bg-white/5 text-gray-400'
+            }`}>
+              {m.status}
+            </span>
+          </div>
+
+          <!-- Teams & Score Display -->
+          <div class="flex items-center justify-between my-2">
+            <div class="space-y-2 flex-1">
+              <p class="text-sm font-bold text-white group-hover:text-secondary transition-colors truncate">
+                {m.home}
+              </p>
+              <p class="text-sm font-bold text-white group-hover:text-secondary transition-colors truncate">
+                {m.away}
+              </p>
+            </div>
+
+            <div class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-center ml-3 shrink-0">
+              <span class="text-base font-black text-white font-mono tracking-wider">{m.score}</span>
+            </div>
+          </div>
+
+          <!-- Bottom Watch CTA -->
+          <div class="pt-3 mt-3 border-t border-white/5 flex items-center justify-between text-[11px]">
+            <span class="text-gray-400">Stream in Ultra HD 4K</span>
+            <a 
+              href="https://wa.me/18036582620?text=Hi%2C%20I%20want%20to%20watch%20live%20sports%20with%20IPTV%20Nordic"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-secondary font-bold hover:underline flex items-center gap-1"
+            >
+              <span>Watch Live</span>
+              <Play class="w-3 h-3 fill-secondary" />
+            </a>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

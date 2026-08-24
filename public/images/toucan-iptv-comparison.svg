@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" rx="16" fill="#080812"/>
+  <rect x="2" y="2" width="796" height="416" rx="14" stroke="rgba(0, 229, 255, 0.25)" stroke-width="1.5"/>
+  
+  <text x="400" y="45" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="900" text-anchor="middle">IPTV Nordic vs Toucan IPTV Benchmark</text>
+  
+  <!-- Left Box: IPTV Nordic (Winner) -->
+  <g transform="translate(40, 80)">
+    <rect x="0" y="0" width="340" height="300" rx="14" fill="#0E1222" stroke="#00E5FF" stroke-width="1.5"/>
+    <rect x="20" y="20" width="130" height="24" rx="6" fill="#00E5FF"/>
+    <text x="85" y="36" fill="#06060B" font-family="system-ui, sans-serif" font-size="10" font-weight="900" text-anchor="middle">LOWEST LATENCY</text>
+    <text x="20" y="75" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="900">IPTV Nordic</text>
+    <text x="20" y="100" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">€55 / 600 kr per year</text>
+    
+    <text x="20" y="140" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="12">✓ 0.4s Instant Channel Zapping</text>
+    <text x="20" y="170" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="12">✓ 4K UHD 60FPS Sports Streaming</text>
+    <text x="20" y="200" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="12">✓ Instant Automated Delivery</text>
+    <text x="20" y="230" fill="#10B981" font-family="system-ui, sans-serif" font-size="12" font-weight="700">✓ 24-Hour Strict Cash Refund</text>
+    <text x="20" y="260" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">✓ Multi-Device Sync (All Players)</text>
+  </g>
+
+  <!-- Right Box: Toucan IPTV -->
+  <g transform="translate(420, 80)">
+    <rect x="0" y="0" width="340" height="300" rx="14" fill="#0E0E18" stroke="rgba(255,255,255,0.08)"/>
+    <text x="20" y="75" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Toucan IPTV</text>
+    <text x="20" y="100" fill="#EF4444" font-family="system-ui, sans-serif" font-size="16" font-weight="700">€89 / 990 kr per year</text>
+    
+    <text x="20" y="140" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="12">✗ Slow 3.5s channel switching</text>
+    <text x="20" y="170" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="12">✗ Inconsistent bitrates on sports</text>
+    <text x="20" y="200" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="12">✗ 3–8 Hour activation delays</text>
+    <text x="20" y="230" fill="#EF4444" font-family="system-ui, sans-serif" font-size="12">✗ No cash refunds (store credit only)</text>
+    <text x="20" y="260" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="12">✗ Expensive annual rate</text>
+  </g>
+</svg>

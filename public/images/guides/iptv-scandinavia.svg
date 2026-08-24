@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#080812"/>
+  <circle cx="400" cy="150" r="200" fill="#10B981" fill-opacity="0.1" filter="blur(70px)"/>
+  <rect x="15" y="15" width="770" height="420" rx="18" stroke="rgba(16, 185, 129, 0.25)" stroke-width="1.5"/>
+  <rect x="230" y="50" width="340" height="32" rx="16" fill="rgba(16, 185, 129, 0.1)" stroke="rgba(16, 185, 129, 0.3)"/>
+  <text x="400" y="71" fill="#10B981" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="2">NETWORK &amp; ISP OPTIMIZATION</text>
+  <text x="400" y="180" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="38" font-weight="900" text-anchor="middle">IPTV Scandinavia</text>
+  <text x="400" y="230" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="18" font-weight="500" text-anchor="middle">Best Practices, Buffer-Free 4K Streaming &amp; Latency Guide</text>
+  <text x="400" y="280" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Telia • Telenor • Bahnhof • Elisa • Norlys</text>
+  <rect x="300" y="330" width="200" height="44" rx="12" fill="#0E0E18" stroke="rgba(16, 185, 129, 0.4)"/>
+  <text x="400" y="358" fill="#10B981" font-family="system-ui, sans-serif" font-size="13" font-weight="800" text-anchor="middle">IPTV NORDIC</text>
+</svg>

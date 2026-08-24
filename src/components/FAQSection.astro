@@ -1,0 +1,105 @@
+---
+import { HelpCircle, ChevronDown, MessageSquare } from 'lucide-astro';
+
+const faqs = [
+  {
+    question: "What is IPTV Nordic and how does Scandinavian streaming work?",
+    answer: "IPTV Nordic is a premium high-speed streaming service that delivers live television, sporting events, and on-demand Scandinavian entertainment directly over your internet connection. Using modern M3U playlist URLs or Xtream Codes API, it bypasses traditional cable and satellite dish requirements."
+  },
+  {
+    question: "Which devices and applications are supported by IPTV Nordic?",
+    answer: "IPTV Nordic is universally compatible with all popular hardware: Samsung & LG Smart TVs, Amazon Firestick 4K, Apple TV 4K, Android TV boxes, MAG boxes, Formuler, Windows PC, Mac, iPhone, and Android smartphones. We recommend players such as TiviMate, IPTV Smarters Pro, and IBO Player."
+  },
+  {
+    question: "How fast is my subscription activated after purchase?",
+    answer: "Activation is 100% automated and takes less than 2 minutes. As soon as you confirm your order via WhatsApp or email, your login credentials (M3U URL, Username, Password, and EPG link) are generated and delivered immediately."
+  },
+  {
+    question: "What internet speed is required for buffer-free 4K & Full HD streaming?",
+    answer: "For standard HD streaming, we recommend at least 15 Mbps. For crystal-clear 4K Ultra HD and 60 FPS sports broadcasts, a connection speed of 30 Mbps or higher ensures flawless, bufferless performance."
+  },
+  {
+    question: "Does IPTV Nordic include an Electronic Program Guide (EPG) and 7-day catch-up?",
+    answer: "Yes, all IPTV Nordic subscriptions include a dynamically updated Electronic Program Guide (EPG) synchronized to Scandinavian time zones, along with 7-day catch-up features so you never miss a match or primetime broadcast."
+  },
+  {
+    question: "What is your refund policy?",
+    answer: "We offer a strict 24-hour money-back guarantee. If you experience technical incompatibility within the first 24 hours of your initial subscription, our support team will promptly issue a full refund."
+  },
+  {
+    question: "Can I test IPTV Nordic with a free trial before ordering?",
+    answer: "Yes! We provide a free 24-hour test so you can verify our stream quality, server stability, and channel selection on your own device. Simply message our team on WhatsApp at +1 (803) 658-2620 to get instant test access."
+  },
+  {
+    question: "Can I watch Swedish, Norwegian, Danish, and Finnish TV abroad?",
+    answer: "Absolutely. IPTV Nordic operates on global CDN nodes without geo-blocking. Whether you are living or vacationing in Spain, the UK, the United States, Thailand, or anywhere else, your streams work seamlessly."
+  }
+];
+
+// Generate JSON-LD Schema for Google Rich Snippets
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<section id="faq" class="py-20 md:py-28 relative bg-[#06060B]" aria-label="Frequently Asked Questions">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+        <HelpCircle class="w-3.5 h-3.5" />
+        Got Questions?
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+        Frequently Asked <span class="text-secondary">Questions</span>
+      </h2>
+      <p class="text-base sm:text-lg text-gray-300">
+        Everything you need to know about IPTV Nordic subscriptions, setup, and streaming performance.
+      </p>
+    </div>
+
+    <!-- Accordion FAQ Items -->
+    <div class="space-y-4">
+      {faqs.map((faq, index) => (
+        <details class="group glass-card rounded-2xl border border-white/10 overflow-hidden transition-all duration-300 open:border-secondary/40 open:bg-[#0e0e1c]">
+          <summary class="flex items-center justify-between p-6 cursor-pointer list-none select-none text-left">
+            <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-secondary transition-colors pr-4">
+              {faq.question}
+            </h3>
+            <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:text-secondary group-open:rotate-180 group-open:bg-secondary/20 group-open:text-secondary transition-all shrink-0">
+              <ChevronDown class="w-4 h-4" />
+            </div>
+          </summary>
+          <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-gray-300 leading-relaxed border-t border-white/5">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <!-- Still Have Questions Box -->
+    <div class="mt-12 p-6 rounded-2xl bg-surface border border-white/10 text-center">
+      <p class="text-sm text-gray-300 mb-3">Still have a question not answered here?</p>
+      <a 
+        href="https://wa.me/18036582620?text=Hi%20IPTV%20Nordic%20Support%2C%20I%20have%20a%20question%20before%20ordering"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-secondary text-[#06060B] font-bold text-xs hover:brightness-110 transition-all shadow-md"
+      >
+        <MessageSquare class="w-4 h-4" />
+        <span>Ask on WhatsApp (Live Support)</span>
+      </a>
+    </div>
+
+  </div>
+</section>

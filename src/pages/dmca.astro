@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { FileWarning, Mail, ShieldAlert, CheckCircle2 } from 'lucide-astro';
+---
+
+<Layout 
+  title="DMCA Copyright Policy — IPTV Nordic (iptvnordic.club)" 
+  description="DMCA Copyright Infringement Notification and Take-Down procedures for IPTV Nordic."
+>
+  <StickyHeader />
+
+  <main class="py-16 md:py-24 relative bg-[#06060B]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Page Header -->
+      <div class="mb-12 text-center md:text-left border-b border-white/10 pb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+          <FileWarning class="w-3.5 h-3.5" />
+          Copyright Compliance
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+          DMCA Notice & Take-Down Policy
+        </h1>
+        <p class="text-sm text-gray-400">
+          Digital Millennium Copyright Act Notice • iptvnordic.club
+        </p>
+      </div>
+
+      <!-- Legal Content -->
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 space-y-8 text-gray-300 text-sm leading-relaxed">
+        
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <ShieldAlert class="w-5 h-5 text-secondary" />
+            1. Non-Hosting Declaration
+          </h2>
+          <p>
+            IPTV Nordic (<strong class="text-white">iptvnordic.club</strong>) respects the intellectual property rights of others. We strictly operate as an information portal and digital streaming middleware platform. We do not host, store, upload, broadcast, or transmit any media files, video streams, or copyright-protected video assets on our web servers.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <FileWarning class="w-5 h-5 text-secondary" />
+            2. Notice and Takedown Procedure
+          </h2>
+          <p class="mb-3">
+            If you are a copyright owner or an authorized agent thereof and believe that any link, index, or content made accessible via our website infringes upon your copyrights, you may submit a formal DMCA notification containing:
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-gray-300">
+            <li>A physical or electronic signature of a person authorized to act on behalf of the copyright owner.</li>
+            <li>Clear identification of the copyrighted work claimed to have been infringed.</li>
+            <li>Identification of the material or URL that is claimed to be infringing.</li>
+            <li>Information reasonably sufficient to permit us to contact you (Email, Phone, Physical address).</li>
+            <li>A statement that you have a good faith belief that the disputed use is not authorized.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <Mail class="w-5 h-5 text-secondary" />
+            3. Designated DMCA Agent Contact
+          </h2>
+          <p class="mb-4">All official notices should be sent to our designated compliance desk:</p>
+          
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1 text-xs">
+            <p><strong class="text-white">Email:</strong> <a href="mailto:contact@iptvnordic.club" class="text-secondary hover:underline">contact@iptvnordic.club</a></p>
+            <p><strong class="text-white">Network Support:</strong> <a href="mailto:support@castvera.com" class="text-secondary hover:underline">support@castvera.com</a></p>
+            <p class="text-gray-400 mt-2">Expected review timeframe: 24–48 business hours.</p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Host
+Host: https://iptvnordic.club
+
+# Sitemaps
+Sitemap: https://iptvnordic.club/sitemap-index.xml

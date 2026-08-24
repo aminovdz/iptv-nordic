@@ -1,0 +1,133 @@
+---
+import { CheckCircle2, Tv, Sparkles, X } from 'lucide-astro';
+---
+
+<div 
+  id="social-proof-toast" 
+  class="fixed bottom-6 left-6 z-40 max-w-xs sm:max-w-sm rounded-2xl bg-[#0c0c16]/95 border border-secondary/40 p-4 shadow-2xl shadow-secondary/15 backdrop-blur-xl transition-all duration-500 transform translate-y-24 opacity-0 pointer-events-none"
+  aria-live="polite"
+>
+  <div class="flex items-start gap-3 relative">
+    
+    <!-- User Avatar / Icon -->
+    <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/40 flex items-center justify-center text-secondary shrink-0 mt-0.5">
+      <Tv class="w-5 h-5" />
+    </div>
+
+    <!-- Notification Details -->
+    <div class="flex-1 pr-4">
+      <div class="flex items-center gap-1 mb-0.5">
+        <span id="sp-name" class="text-xs font-bold text-white">Mikael L.</span>
+        <span id="sp-location" class="text-[11px] text-gray-400">🇸🇪 Stockholm</span>
+      </div>
+      <p id="sp-action" class="text-xs font-semibold text-secondary mb-1">
+        Subscribed to 12 Months VIP Pass
+      </p>
+      <div class="flex items-center gap-1.5 text-[10px] text-gray-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="sp-time">2 minutes ago</span>
+        <span>•</span>
+        <span class="text-emerald-400 font-medium">Verified Order</span>
+      </div>
+    </div>
+
+    <!-- Close Button -->
+    <button 
+      id="sp-close-btn" 
+      type="button" 
+      class="absolute -top-1 -right-1 text-gray-400 hover:text-white p-1"
+      aria-label="Dismiss notification"
+    >
+      <X class="w-3.5 h-3.5" />
+    </button>
+  </div>
+</div>
+
+<script>
+  const SP_KEY = 'iptv_nordic_social_proof_dismissed';
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+  function isSocialDismissed(): boolean {
+    try {
+      const last = localStorage.getItem(SP_KEY);
+      if (!last) return false;
+      return Date.now() - parseInt(last, 10) < ONE_DAY_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  function markSocialDismissed() {
+    try {
+      localStorage.setItem(SP_KEY, Date.now().toString());
+    } catch (e) {}
+  }
+
+  const socialEvents = [
+    { name: "Mikael L.", location: "🇸🇪 Stockholm, Sweden", action: "Subscribed to 12 Months VIP Pass", time: "2 minutes ago" },
+    { name: "Henrik B.", location: "🇳🇴 Oslo, Norway", action: "Activated 24h Free Trial", time: "5 minutes ago" },
+    { name: "Sofie M.", location: "🇩🇰 Copenhagen, Denmark", action: "Subscribed to 6 Months Plan", time: "8 minutes ago" },
+    { name: "Mikko K.", location: "🇫🇮 Helsinki, Finland", action: "Renewed 12 Months VIP Pass", time: "11 minutes ago" },
+    { name: "Elin S.", location: "🇸🇪 Göteborg, Sweden", action: "Subscribed to 12 Months VIP Pass", time: "15 minutes ago" },
+    { name: "Jonas T.", location: "🇳🇴 Bergen, Norway", action: "Subscribed to 3 Months Plan", time: "18 minutes ago" }
+  ];
+
+  let currentIndex = 0;
+  let cycleCount = 0;
+  const toast = document.getElementById('social-proof-toast');
+  const nameEl = document.getElementById('sp-name');
+  const locEl = document.getElementById('sp-location');
+  const actEl = document.getElementById('sp-action');
+  const timeEl = document.getElementById('sp-time');
+  const closeBtn = document.getElementById('sp-close-btn');
+
+  function showSocialProof() {
+    if (isSocialDismissed() || cycleCount >= 4 || !toast || !nameEl || !locEl || !actEl || !timeEl) return;
+    
+    const ev = socialEvents[currentIndex];
+    nameEl.textContent = ev.name;
+    locEl.textContent = ev.location;
+    actEl.textContent = ev.action;
+    timeEl.textContent = ev.time;
+
+    toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+    setTimeout(() => {
+      hideSocialProof();
+    }, 5000);
+
+    currentIndex = (currentIndex + 1) % socialEvents.length;
+    cycleCount++;
+    if (cycleCount >= 4) {
+      markSocialDismissed();
+    }
+  }
+
+  function hideSocialProof() {
+    if (!toast) return;
+    toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+    toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+  }
+
+  // Initial trigger after 8s, capped per session
+  if (!isSocialDismissed()) {
+    setTimeout(() => {
+      showSocialProof();
+      const interval = setInterval(() => {
+        if (cycleCount >= 4 || isSocialDismissed()) {
+          clearInterval(interval);
+        } else {
+          showSocialProof();
+        }
+      }, 25000);
+    }, 8000);
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      markSocialDismissed();
+      hideSocialProof();
+    });
+  }
+</script>

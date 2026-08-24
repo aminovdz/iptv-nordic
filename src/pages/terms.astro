@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { Scale, CheckCircle2, AlertCircle, FileCheck, Zap } from 'lucide-astro';
+---
+
+<Layout 
+  title="Terms of Service — IPTV Nordic (iptvnordic.club)" 
+  description="Review the terms, conditions, and user service agreement for IPTV Nordic subscriptions and streaming infrastructure."
+>
+  <StickyHeader />
+
+  <main class="py-16 md:py-24 relative bg-[#06060B]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Page Header -->
+      <div class="mb-12 text-center md:text-left border-b border-white/10 pb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+          <Scale class="w-3.5 h-3.5" />
+          User Agreement
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+          Terms of Service
+        </h1>
+        <p class="text-sm text-gray-400">
+          Last revised: August 18, 2026 • By subscribing to or accessing <strong class="text-white">iptvnordic.club</strong>, you agree to the following terms.
+        </p>
+      </div>
+
+      <!-- Terms Content -->
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 space-y-8 text-gray-300 text-sm leading-relaxed">
+        
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <CheckCircle2 class="w-5 h-5 text-secondary" />
+            1. Service Description & Access Provision
+          </h2>
+          <p>
+            IPTV Nordic provides temporary digital subscriptions allowing users to connect their compatible media software (e.g. TiviMate, IPTV Smarters Pro) to streaming server gateways. Subscriptions are issued on a prepaid basis for terms of 1, 3, 6, or 12 months.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <Zap class="w-5 h-5 text-secondary" />
+            2. Single Connection & Account Sharing Rules
+          </h2>
+          <p>
+            Standard subscription plans are configured for <strong>one active simultaneous connection</strong> at any given moment unless an explicit multi-screen package has been purchased. Simultaneous streaming from multiple distinct IP locations on a single line may trigger automatic server rate-limiting.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <AlertCircle class="w-5 h-5 text-secondary" />
+            3. Network Performance & Bandwidth
+          </h2>
+          <p>
+            While IPTV Nordic guarantees a 99.9% server uptime commitment, smooth playback of 4K and Full HD streams requires an adequate end-user internet connection (minimum 15–30 Mbps recommended). IPTV Nordic is not responsible for local ISP throttling or home Wi-Fi signal degradation.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <FileCheck class="w-5 h-5 text-secondary" />
+            4. 24-Hour Refund Limitation Clause
+          </h2>
+          <p>
+            All refund requests are strictly governed by our <a href="/refund" class="text-secondary underline font-bold">24-Hour Refund Policy</a>. Due to the immediate delivery of digital server access credentials, refund requests submitted after the initial 24 hours from purchase will not be honored.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <Scale class="w-5 h-5 text-secondary" />
+            5. Governing Contact
+          </h2>
+          <p>
+            For legal inquiries, dispute resolution, or billing clarifications, contact our administration desk at <a href="mailto:contact@iptvnordic.club" class="text-secondary">contact@iptvnordic.club</a> or <a href="mailto:support@castvera.com" class="text-secondary">support@castvera.com</a>.
+          </p>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

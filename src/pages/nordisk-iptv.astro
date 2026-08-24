@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import CitiesList from '../components/CitiesList.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+import { ShieldCheck, Zap, Tv, CheckCircle2, Sparkles, Star, ArrowRight, Play, Server, Clock, MessageSquare, Flame } from 'lucide-astro';
+
+export const prerender = true;
+---
+
+<Layout 
+  title="Nordisk IPTV — Alla Nordiska Kanaler i Ett Abonnemang | IPTV Nordic" 
+  description="Nordisk IPTV med alla svenska, norska, danska och finska kanaler i 4K UHD. Ingen bindningstid, 7 dagars catch-up och 24h pengarna tillbaka-garanti."
+  keywords="nordisk iptv, iptv norden, iptv nordiska kanaler, gratis nordisk iptv, smart iptv sverige"
+>
+  <StickyHeader lang="sv" />
+
+  <main class="bg-[#06060B]">
+    
+    <!-- Hero Sektion -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden" aria-label="Nordisk IPTV Hero">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,229,255,0.15),rgba(6,6,11,0))] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-6">
+              <Sparkles class="w-3.5 h-3.5" />
+              <span>Komplett Skandinaviskt Paket</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
+              Nordisk IPTV — Alla Nordiska Kanaler i Ett Abonnemang
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+              Sluta betala för flera separata TV-abonnemang. Med Nordisk IPTV från IPTV Nordic samlar du hela Skandinaviens underhållning, direktsänd sport och filmer i en enda stabil 4K-strömtjänst.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+              <a 
+                href="#pricing" 
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-base shadow-xl shadow-secondary/25 hover:brightness-110 active:scale-98 transition-all"
+              >
+                <span>Skaffa Årskort (600 kr / €55)</span>
+                <ArrowRight class="w-5 h-5" />
+              </a>
+
+              <a 
+                href="https://wa.me/18036582620?text=Hej%2C%20jag%20vill%20testa%20Nordisk%20IPTV%20gratis" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-surface hover:bg-surface-hover text-white font-bold text-base border border-white/15 hover:border-secondary/50 transition-all"
+              >
+                <MessageSquare class="w-5 h-5 text-secondary" />
+                <span>Testa Gratis i 24h</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative text-center">
+            <img 
+              src="/images/iptv-nordic-player-mockup.svg" 
+              alt="Nordisk IPTV 4K Spelare med SVT TV4 NRK och DR kanaler i 60 FPS" 
+              class="w-full h-auto rounded-2xl border border-white/10 shadow-2xl"
+              width="900"
+              height="520"
+              loading="eager"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Device Mockups with Keyword-Rich Alt Text -->
+    <section class="py-12 bg-[#080812] border-y border-white/5 text-center">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Enheter och Appar för Nordisk IPTV</h2>
+        <img 
+          src="/images/nordisk-iptv-devices.svg" 
+          alt="Nordisk IPTV på Smart TV Samsung LG webOS Apple TV 4K och Amazon Firestick" 
+          class="w-full max-w-4xl mx-auto rounded-2xl border border-white/10 shadow-2xl mb-8"
+          width="900"
+          height="500"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- Pricing, Reviews, Process, Devices, Cities, Contact, FAQ, CTA -->
+    <PricingCard />
+    <ReferralBanner />
+    <UserReviewsSection />
+    <ProcessSteps />
+    <SupportedDevices />
+    <CitiesList />
+    <ContactForm />
+    <FAQSection />
+    <CTASection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+  <SocialPopup />
+</Layout>

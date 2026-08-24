@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { ShieldCheck, Lock, Eye, FileText, CheckCircle2 } from 'lucide-astro';
+---
+
+<Layout 
+  title="Privacy Policy — IPTV Nordic (iptvnordic.club)" 
+  description="Read the official Privacy Policy of IPTV Nordic. Understand how we handle, process, and protect your user data in full compliance with European data privacy standards."
+>
+  <StickyHeader />
+
+  <main class="py-16 md:py-24 relative bg-[#06060B]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Page Header -->
+      <div class="mb-12 text-center md:text-left border-b border-white/10 pb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+          <ShieldCheck class="w-3.5 h-3.5" />
+          Data Protection & Privacy
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+          Privacy Policy
+        </h1>
+        <p class="text-sm text-gray-400">
+          Last updated: August 18, 2026 • Effective immediately for all visitors and subscribers of <strong class="text-white">iptvnordic.club</strong>.
+        </p>
+      </div>
+
+      <!-- Legal Content -->
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 space-y-8 text-gray-300 text-sm leading-relaxed">
+        
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <Lock class="w-5 h-5 text-secondary" />
+            1. Commitment to Privacy & Anonymity
+          </h2>
+          <p>
+            At IPTV Nordic (<a href="https://iptvnordic.club" class="text-secondary hover:underline">iptvnordic.club</a>), your digital privacy is our highest priority. We operate under strict European privacy principles and adhere to a zero-unnecessary-data policy. We only collect the minimal technical parameters required to deliver and authenticate your active streaming subscription.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <Eye class="w-5 h-5 text-secondary" />
+            2. Information We Collect
+          </h2>
+          <p class="mb-3">When you interact with our website or order an IPTV Nordic subscription, we may collect:</p>
+          <ul class="list-disc pl-6 space-y-2 text-gray-300">
+            <li><strong>Contact Information:</strong> Your email address or WhatsApp handle used exclusively for delivery of login credentials (M3U links and Xtream Codes) and critical server updates.</li>
+            <li><strong>Technical Device Identifiers:</strong> MAC addresses or app IDs (e.g. for MAG or Smart STB activation) strictly provided by you for routing.</li>
+            <li><strong>Transaction Records:</strong> Confirmation reference IDs for order validation and 24-hour refund eligibility. We do NOT store credit card numbers on our servers.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <FileText class="w-5 h-5 text-secondary" />
+            3. Zero Activity Logging (No-Log Protocol)
+          </h2>
+          <p>
+            We strictly enforce a <strong>No-Log Protocol</strong>. We do not monitor, record, or store records of the specific TV channels, streams, programs, or video-on-demand files you access. Your streaming activity remains entirely confidential.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <ShieldCheck class="w-5 h-5 text-secondary" />
+            4. Cookies & Session Frequency Capping
+          </h2>
+          <p>
+            Our website uses minimal local storage (`localStorage` and essential session cookies) exclusively to remember UI preferences and prevent popup fatigue (capping promotional notifications to once every 24 hours). We do not sell tracking cookies to third-party ad networks.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <CheckCircle2 class="w-5 h-5 text-secondary" />
+            5. Contacting the Data Protection Officer
+          </h2>
+          <p class="mb-3">
+            If you have questions regarding your data or wish to request complete deletion of your account records, contact our privacy team:
+          </p>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1 text-xs">
+            <p><strong class="text-white">Email:</strong> <a href="mailto:contact@iptvnordic.club" class="text-secondary">contact@iptvnordic.club</a> or <a href="mailto:support@castvera.com" class="text-secondary">support@castvera.com</a></p>
+            <p><strong class="text-white">WhatsApp:</strong> <a href="https://wa.me/18036582620" class="text-secondary">+1 (803) 658-2620</a></p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

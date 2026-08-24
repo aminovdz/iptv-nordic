@@ -1,0 +1,236 @@
+---
+import { Check, Sparkles, ShieldCheck, Zap, MessageSquare, ArrowRight, Star } from 'lucide-astro';
+
+interface PricingPlan {
+  id: string;
+  name: string;
+  duration: string;
+  priceEur: string;
+  priceSek: string;
+  monthlyEquivalent: string;
+  isPopular?: boolean;
+  savingsBadge?: string;
+  features: string[];
+  ctaText: string;
+  whatsappMessage: string;
+}
+
+const plans: PricingPlan[] = [
+  {
+    id: "12-months",
+    name: "12 Months VIP Pass",
+    duration: "Full Year Access + 1 Month Free",
+    priceEur: "€55",
+    priceSek: "600 kr",
+    monthlyEquivalent: "Only €4.58 / mo",
+    isPopular: true,
+    savingsBadge: "BEST VALUE — SAVE 55%",
+    features: [
+      "Ultra 4K & Full HD 60FPS Streams",
+      "All Nordic & Scandinavian Channels",
+      "Complete Live Sports Coverage",
+      "Auto-Updating 7-Day EPG Guide",
+      "Anti-Freeze Server Mesh v9.4",
+      "Multi-Device Compatibility (All OS)",
+      "Instant 2-Minute Setup & M3U / Xtream",
+      "Priority 24/7 VIP WhatsApp Support",
+      "Bonus: 1 Month Extra Free Included"
+    ],
+    ctaText: "Get 12-Month VIP Pass",
+    whatsappMessage: "Hello%20IPTV%20Nordic%2C%20I%20would%20like%20to%20order%20the%2012-Month%20Plan%20(%E2%82%AC55%20/%20600%20kr)"
+  },
+  {
+    id: "6-months",
+    name: "6 Months Plan",
+    duration: "Half-Year Subscription",
+    priceEur: "€30",
+    priceSek: "330 kr",
+    monthlyEquivalent: "Only €5.00 / mo",
+    isPopular: false,
+    savingsBadge: "SAVE 35%",
+    features: [
+      "Ultra 4K & Full HD 60FPS Streams",
+      "All Nordic & Scandinavian Channels",
+      "Complete Live Sports Coverage",
+      "Auto-Updating 7-Day EPG Guide",
+      "Anti-Freeze Server Mesh v9.4",
+      "Multi-Device Compatibility",
+      "Instant M3U & Xtream Codes Access",
+      "24/7 Dedicated Customer Support"
+    ],
+    ctaText: "Get 6-Month Plan",
+    whatsappMessage: "Hello%20IPTV%20Nordic%2C%20I%20would%20like%20to%20order%20the%206-Month%20Plan%20(%E2%82%AC30%20/%20330%20kr)"
+  },
+  {
+    id: "3-months",
+    name: "3 Months Plan",
+    duration: "Quarterly Access",
+    priceEur: "€20",
+    priceSek: "220 kr",
+    monthlyEquivalent: "Only €6.66 / mo",
+    isPopular: false,
+    savingsBadge: "SAVE 20%",
+    features: [
+      "Ultra 4K & Full HD 60FPS Streams",
+      "All Nordic & Scandinavian Channels",
+      "Live Sports & Event Access",
+      "Auto-Updating 7-Day EPG Guide",
+      "Anti-Freeze Server Mesh v9.4",
+      "Multi-Device Compatibility",
+      "Instant Setup Information",
+      "Standard Customer Support"
+    ],
+    ctaText: "Get 3-Month Plan",
+    whatsappMessage: "Hello%20IPTV%20Nordic%2C%20I%20would%20like%20to%20order%20the%203-Month%20Plan%20(%E2%82%AC20%20/%20220%20kr)"
+  },
+  {
+    id: "1-month",
+    name: "1 Month Trial",
+    duration: "Monthly Access",
+    priceEur: "€8",
+    priceSek: "88 kr",
+    monthlyEquivalent: "Standard Rate",
+    isPopular: false,
+    features: [
+      "Ultra 4K & Full HD 60FPS Streams",
+      "All Nordic & Scandinavian Channels",
+      "Live Sports Access",
+      "Auto-Updating 7-Day EPG Guide",
+      "Anti-Freeze Server Mesh v9.4",
+      "Multi-Device Compatibility",
+      "Instant 2-Minute Activation",
+      "Standard Support"
+    ],
+    ctaText: "Get 1-Month Access",
+    whatsappMessage: "Hello%20IPTV%20Nordic%2C%20I%20would%20like%20to%20order%20the%201-Month%20Plan%20(%E2%82%AC8%20/%2088%20kr)"
+  }
+];
+---
+
+<section id="pricing" class="py-20 md:py-32 relative bg-[#06060B]" aria-label="Subscription Pricing Plans">
+  <!-- Glowing Atmospheric Background Elements -->
+  <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-secondary/10 blur-[150px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+        <Sparkles class="w-3.5 h-3.5" />
+        Transparent Nordic Pricing
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+        Choose the Perfect <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">IPTV Nordic Plan</span>
+      </h2>
+      <p class="text-base sm:text-lg text-gray-300">
+        No hidden activation fees, zero contracts, and instant automated delivery to your WhatsApp or Email in under 2 minutes.
+      </p>
+    </div>
+
+    <!-- Pricing Grid (12-Month Plan Featured First) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      {plans.map((plan) => {
+        const isFeatured = plan.isPopular;
+        return (
+          <div class={`relative rounded-2xl flex flex-col justify-between transition-all duration-300 ${
+            isFeatured 
+              ? 'glass-card-glow border-2 border-secondary bg-[#0e101f] shadow-2xl shadow-secondary/20 lg:-translate-y-2' 
+              : 'glass-card border border-white/10 bg-surface/80 hover:border-secondary/40 hover:bg-[#101020]'
+          } p-6 sm:p-8 group`}>
+            
+            {/* Featured Badge */}
+            {isFeatured && (
+              <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-secondary to-accent text-[#06060B] font-black text-xs uppercase tracking-wider shadow-md shadow-secondary/30 flex items-center gap-1.5 whitespace-nowrap">
+                <Star class="w-3.5 h-3.5 fill-[#06060B]" />
+                <span>MOST POPULAR • BEST DEAL</span>
+              </div>
+            )}
+
+            <div>
+              {/* Savings Tag */}
+              {plan.savingsBadge && (
+                <div class="inline-block mb-3">
+                  <span class={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
+                    isFeatured ? 'bg-secondary/20 text-secondary border border-secondary/40' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                  }`}>
+                    {plan.savingsBadge}
+                  </span>
+                </div>
+              )}
+
+              <!-- Plan Title & Duration -->
+              <h3 class="text-xl font-black text-white mb-1">{plan.name}</h3>
+              <p class="text-xs text-gray-400 mb-6">{plan.duration}</p>
+
+              <!-- Price Box -->
+              <div class="mb-6 pb-6 border-b border-white/10">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-4xl sm:text-5xl font-black text-white tracking-tight">{plan.priceEur}</span>
+                  <span class="text-sm font-semibold text-gray-400">/ {plan.priceSek}</span>
+                </div>
+                <p class="text-xs font-semibold text-secondary mt-1">{plan.monthlyEquivalent}</p>
+              </div>
+
+              <!-- Feature List -->
+              <ul class="space-y-3 mb-8 text-xs sm:text-sm text-gray-300">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start gap-2.5">
+                    <div class={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                      isFeatured ? 'bg-secondary text-[#06060B]' : 'bg-secondary/20 text-secondary'
+                    }`}>
+                      <Check class="w-3 h-3 stroke-[3]" />
+                    </div>
+                    <span class={feature.includes('Bonus') ? 'font-bold text-secondary' : 'font-medium'}>
+                      {feature}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Action Button -->
+            <div>
+              <a 
+                href={`https://wa.me/18036582620?text=${plan.whatsappMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-sm transition-all focus:outline-none focus:ring-2 focus:ring-secondary ${
+                  isFeatured
+                    ? 'bg-gradient-to-r from-secondary to-accent text-[#06060B] shadow-lg shadow-secondary/30 hover:shadow-secondary/50 hover:brightness-110 active:scale-95'
+                    : 'bg-white/10 hover:bg-secondary hover:text-[#06060B] text-white border border-white/10'
+                }`}
+                aria-label={`Order ${plan.name} on WhatsApp`}
+              >
+                <MessageSquare class="w-4 h-4" />
+                <span>{plan.ctaText}</span>
+              </a>
+              
+              <p class="text-[11px] text-center text-gray-500 mt-2.5 flex items-center justify-center gap-1">
+                <ShieldCheck class="w-3.5 h-3.5 text-emerald-400" />
+                <span>24-Hour Refund Guarantee</span>
+              </p>
+            </div>
+
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Security & Compatibility Strip -->
+    <div class="mt-14 p-6 rounded-2xl bg-surface border border-white/10 max-w-4xl mx-auto flex flex-wrap items-center justify-around gap-6 text-center text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <Zap class="w-4 h-4 text-secondary" />
+        <span class="font-semibold text-gray-200">Instant Delivery via WhatsApp & Email</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <ShieldCheck class="w-4 h-4 text-emerald-400" />
+        <span class="font-semibold text-gray-200">Strict 24-Hour Money-Back Policy</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <Sparkles class="w-4 h-4 text-amber-400" />
+        <span class="font-semibold text-gray-200">Zero Contract Commitment</span>
+      </div>
+    </div>
+
+  </div>
+</section>

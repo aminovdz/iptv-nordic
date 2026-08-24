@@ -1,0 +1,169 @@
+---
+import { Gift, X, MessageSquare, Sparkles, CheckCircle2, Clock } from 'lucide-astro';
+---
+
+<div 
+  id="exit-popup-modal" 
+  class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="exit-popup-title"
+>
+  <div 
+    id="exit-popup-content" 
+    class="relative w-full max-w-lg rounded-3xl bg-[#0c0c16] border-2 border-secondary/60 p-6 sm:p-8 text-center shadow-2xl shadow-secondary/30 transform scale-95 transition-transform duration-300"
+  >
+    
+    <!-- Close Button -->
+    <button 
+      id="exit-popup-close-btn" 
+      type="button" 
+      class="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-secondary"
+      aria-label="Close special offer modal"
+    >
+      <X class="w-5 h-5" />
+    </button>
+
+    <!-- Top Badge -->
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/20 border border-secondary/40 text-secondary text-xs font-black uppercase tracking-wider mb-4">
+      <Sparkles class="w-3.5 h-3.5" />
+      <span>Exclusive Exit Opportunity</span>
+    </div>
+
+    <!-- Icon Graphic -->
+    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-secondary to-accent flex items-center justify-center mx-auto mb-5 p-0.5 shadow-lg shadow-secondary/30">
+      <div class="w-full h-full bg-[#06060B] rounded-[14px] flex items-center justify-center">
+        <Gift class="w-8 h-8 text-secondary animate-bounce" />
+      </div>
+    </div>
+
+    <!-- Main Title -->
+    <h3 id="exit-popup-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+      Wait! Don't Leave Empty Handed
+    </h3>
+
+    <!-- Mandatory Offer Requirement -->
+    <p class="text-base sm:text-lg font-bold text-secondary mb-4">
+      Subscribe now and get 1 month free on any annual pass!
+    </p>
+
+    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
+      Lock in the 12-Month VIP Pass for just €55 / 600 kr and claim your extra 30 days of buffer-free 4K Scandinavian streaming instantly via WhatsApp.
+    </p>
+
+    <!-- Benefits Checklist -->
+    <div class="grid grid-cols-2 gap-2 text-left text-xs text-gray-300 mb-6 bg-white/5 p-3.5 rounded-xl border border-white/5">
+      <div class="flex items-center gap-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5 text-secondary shrink-0" />
+        <span>Instant WhatsApp Key</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5 text-secondary shrink-0" />
+        <span>24h Money-Back Security</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5 text-secondary shrink-0" />
+        <span>4K UHD 60FPS Quality</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5 text-secondary shrink-0" />
+        <span>Zero Contract Locked</span>
+      </div>
+    </div>
+
+    <!-- Direct WhatsApp Action Button -->
+    <a 
+      id="exit-popup-cta-btn"
+      href="https://wa.me/18036582620?text=Hi%2C%20I%20want%20to%20claim%20the%201%20Month%20Free%20offer%20for%20IPTV%20Nordic" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      class="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-base shadow-xl shadow-secondary/30 hover:shadow-secondary/50 hover:brightness-110 active:scale-95 transition-all"
+    >
+      <MessageSquare class="w-5 h-5" />
+      <span>Claim 1 Month Free on WhatsApp</span>
+    </a>
+
+    <div class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-gray-400">
+      <Clock class="w-3 h-3 text-secondary" />
+      <span>Offer reserved for your current session</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // 24-Hour Session Frequency Capping Logic
+  const STORAGE_KEY = 'iptv_nordic_exit_popup_seen';
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+  function hasSeenRecently(): boolean {
+    try {
+      const lastSeen = localStorage.getItem(STORAGE_KEY);
+      if (!lastSeen) return false;
+      const timeDiff = Date.now() - parseInt(lastSeen, 10);
+      return timeDiff < ONE_DAY_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  function markAsSeen() {
+    try {
+      localStorage.setItem(STORAGE_KEY, Date.now().toString());
+    } catch (e) {
+      // fallback
+    }
+  }
+
+  const modal = document.getElementById('exit-popup-modal');
+  const content = document.getElementById('exit-popup-content');
+  const closeBtn = document.getElementById('exit-popup-close-btn');
+  const ctaBtn = document.getElementById('exit-popup-cta-btn');
+
+  let popupTriggered = false;
+
+  function showPopup() {
+    if (popupTriggered || hasSeenRecently() || !modal || !content) return;
+    popupTriggered = true;
+    markAsSeen();
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
+    content.classList.remove('scale-95');
+    content.classList.add('scale-100');
+  }
+
+  function hidePopup() {
+    if (!modal || !content) return;
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100', 'pointer-events-auto');
+    content.classList.add('scale-95');
+    content.classList.remove('scale-100');
+  }
+
+  // Trigger 1: Mouse leaves top of viewport (Desktop Intent)
+  document.addEventListener('mouseleave', (e) => {
+    if (e.clientY <= 10) {
+      showPopup();
+    }
+  });
+
+  // Trigger 2: Fallback 45-second engagement timer
+  setTimeout(() => {
+    showPopup();
+  }, 45000);
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', hidePopup);
+  }
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hidePopup();
+    });
+  }
+
+  if (ctaBtn) {
+    ctaBtn.addEventListener('click', hidePopup);
+  }
+</script>

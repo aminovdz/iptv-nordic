@@ -1,0 +1,21 @@
+{
+  "name": "iptv-nordic",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.2.4",
+    "astro": "^7.1.3",
+    "lucide-astro": "^0.556.0",
+    "tailwindcss": "^4.2.4"
+  }
+}

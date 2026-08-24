@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { AlertCircle, HelpCircle, Shield, FileText } from 'lucide-astro';
+---
+
+<Layout 
+  title="Legal Disclaimer — IPTV Nordic (iptvnordic.club)" 
+  description="Read the official service and technical disclaimer for IPTV Nordic streaming software and subscription services."
+>
+  <StickyHeader />
+
+  <main class="py-16 md:py-24 relative bg-[#06060B]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Page Header -->
+      <div class="mb-12 text-center md:text-left border-b border-white/10 pb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+          <AlertCircle class="w-3.5 h-3.5" />
+          Technical & Legal Notice
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+          Legal Disclaimer
+        </h1>
+        <p class="text-sm text-gray-400">
+          Last revised: August 18, 2026 • Official operational terms for <strong class="text-white">iptvnordic.club</strong>.
+        </p>
+      </div>
+
+      <!-- Legal Content -->
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 space-y-8 text-gray-300 text-sm leading-relaxed">
+        
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <Shield class="w-5 h-5 text-secondary" />
+            1. Software & Compatibility Notice
+          </h2>
+          <p>
+            IPTV Nordic provides network connectivity middleware, playlist configurations, and support services for compatible media players (such as TiviMate, IPTV Smarters Pro, VLC, and IBO Player). We do not develop, own, or license third-party media player applications. Users are responsible for procuring their preferred playback software.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <AlertCircle class="w-5 h-5 text-secondary" />
+            2. Content Availability & EPG Schedules
+          </h2>
+          <p>
+            Channel feeds, broadcast schedules, and Electronic Program Guides (EPG) are provided as dynamic real-time streams. Channel line-ups and stream bitrates may be updated periodically to optimize server performance and eliminate downtime during peak sporting events.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <FileText class="w-5 h-5 text-secondary" />
+            3. End-User Responsibility & Local Compliance
+          </h2>
+          <p>
+            Subscribers are solely responsible for ensuring that their use of streaming middleware complies with all local laws, telecommunication regulations, and internet service provider terms of service in their respective jurisdictions.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <HelpCircle class="w-5 h-5 text-secondary" />
+            4. Contact
+          </h2>
+          <p>
+            For questions regarding this disclaimer or technical capabilities, reach our team at <a href="mailto:contact@iptvnordic.club" class="text-secondary hover:underline">contact@iptvnordic.club</a> or on WhatsApp at <a href="https://wa.me/18036582620" class="text-secondary hover:underline">+1 (803) 658-2620</a>.
+          </p>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

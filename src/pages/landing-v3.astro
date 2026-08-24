@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Hero from '../components/Hero.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import CitiesList from '../components/CitiesList.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+import { Film, Heart, Sparkles, RefreshCw, Users, Tv } from 'lucide-astro';
+---
+
+<Layout 
+  title="IPTV Nordic Family & Cinema Edition — Scandinavian 4K Entertainment" 
+  description="Upgrade your home entertainment with IPTV Nordic. Enjoy Scandinavian movies, series, documentaries, kids shows, and 7-day catch-up in 4K HDR quality."
+  keywords="nordisk iptv familj, smart iptv nordic bio, iptv serier norden, scandinavian iptv family, 4k iptv nordic"
+>
+  <StickyHeader />
+
+  <main class="bg-[#06060B]">
+    <!-- 1. Hero Section (Tailored for Family & Cinema) -->
+    <Hero 
+      headline="The Ultimate 4K Home Cinema & Family Streaming Hub"
+      subheadline="Bring your entire household together with IPTV Nordic. Access premium Scandinavian series, blockbuster movies, kids entertainment, and 7-day catch-up with zero buffering, multi-screen compatibility, and crystal-clear Dolby surround sound."
+    />
+
+    <!-- Family & Cinema Highlights -->
+    <section class="py-16 md:py-24 bg-[#080812] border-y border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+            <Heart class="w-3.5 h-3.5 fill-secondary" />
+            Designed for Every Family Member
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+            Endless Entertainment for the Living Room, Bedroom & On the Go
+          </h2>
+          <p class="text-base sm:text-lg text-gray-300">
+            Say goodbye to expensive multi-subscription clutter. IPTV Nordic gives your entire family instant access to Scandinavian television, children's animated programming, nature documentaries, and 4K cinema releases.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-7 border border-white/10 hover:border-secondary/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mb-4">
+              <Film class="w-6 h-6" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">4K Cinema & HDR Experience</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Immerse yourself in rich colors and high dynamic range picture quality with multi-language subtitle tracks and Dolby 5.1 audio support.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-7 border border-white/10 hover:border-secondary/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mb-4">
+              <RefreshCw class="w-6 h-6" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Full 7-Day Catch-Up Replay</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Missed your favorite Nordic drama series or evening news? Rewind and stream any broadcast from the past 7 days directly through your TV guide.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-7 border border-white/10 hover:border-secondary/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mb-4">
+              <Users class="w-6 h-6" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Child-Friendly & Intuitive UI</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Simple, clean EPG navigation that children and grandparents can use effortlessly on Samsung, LG, Firestick, and Apple TV.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. Features Grid -->
+    <FeatureGrid />
+
+    <!-- 3. Pricing Cards (12-Month Plan Featured First) -->
+    <PricingCard />
+
+    <!-- 4. Referral Banner -->
+    <ReferralBanner />
+
+    <!-- 5. Testimonials & User Reviews -->
+    <UserReviewsSection />
+
+    <!-- 6. How It Works (Process Steps) -->
+    <ProcessSteps />
+
+    <!-- 7. Supported Devices -->
+    <SupportedDevices />
+
+    <!-- 8. Regional Nordic Cities -->
+    <CitiesList />
+
+    <!-- 9. Contact Section -->
+    <ContactForm />
+
+    <!-- 10. Frequently Asked Questions -->
+    <FAQSection />
+
+    <!-- 11. Final Conversion CTA -->
+    <CTASection />
+  </main>
+
+  <Footer />
+  
+  <!-- Interactive Engagement Widgets -->
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+  <SocialPopup />
+</Layout>

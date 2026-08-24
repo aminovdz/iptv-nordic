@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import { Gift, Users, DollarSign, Sparkles, ArrowRight, CheckCircle2, MessageSquare, ShieldCheck, Zap } from 'lucide-astro';
+
+const perks = [
+  {
+    icon: Gift,
+    title: "1 Month Free Subscription",
+    desc: "For every friend who purchases an annual plan, you receive a free 30-day extension on your own subscription."
+  },
+  {
+    icon: DollarSign,
+    title: "Up to 30% Cash Payouts",
+    desc: "Prefer direct earnings? Receive instant PayPal or Crypto USDT commissions for every paid referral."
+  },
+  {
+    icon: Zap,
+    title: "Real-Time Tracking & Stats",
+    desc: "Monitor your clicks, orders, and pending payouts through our automated WhatsApp affiliate dashboard."
+  },
+  {
+    icon: Users,
+    title: "Unlimited Referral Potential",
+    desc: "No cap on earnings. Top Scandinavian partners earn over €1,200/month sharing IPTV Nordic."
+  }
+];
+---
+
+<Layout 
+  title="Referral & Affiliate Partner Program — IPTV Nordic" 
+  description="Join the IPTV Nordic Referral Partner Program. Earn free subscription months and generous cash commissions by recommending Scandinavia's top IPTV service."
+>
+  <StickyHeader />
+
+  <main class="py-16 md:py-24 relative bg-[#06060B]">
+    
+    <!-- Atmospheric Glow -->
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-secondary/15 blur-[150px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Hero Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-black uppercase tracking-wider mb-4">
+          <Sparkles class="w-3.5 h-3.5" />
+          <span>High-Yield Affiliate Rewards</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight mb-4">
+          Earn With <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">IPTV Nordic</span>
+        </h1>
+        <p class="text-base sm:text-lg text-gray-300">
+          Share high-quality Scandinavian 4K streaming with your friends, family, or social media followers and get rewarded every single time.
+        </p>
+
+        <!-- Main CTA -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a 
+            href="https://wa.me/18036582620?text=Hi%2C%20I%20would%20like%20to%20register%20as%20an%20IPTV%20Nordic%20Affiliate%20Partner" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm shadow-xl shadow-secondary/25 hover:brightness-110 active:scale-95 transition-all"
+          >
+            <MessageSquare class="w-4 h-4" />
+            <span>Join Affiliate Program on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Perks Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        {perks.map((p) => {
+          const Icon = p.icon;
+          return (
+            <div class="glass-card rounded-2xl p-6 border border-white/10 hover:border-secondary/40 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mb-4">
+                <Icon class="w-6 h-6" />
+              </div>
+              <h3 class="text-base font-bold text-white mb-2">{p.title}</h3>
+              <p class="text-xs text-gray-300 leading-relaxed">{p.desc}</p>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- How it Works 3 Steps -->
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 mb-16">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-12">
+          How the Program Works in 3 Simple Steps
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-full bg-secondary text-[#06060B] font-black text-lg flex items-center justify-center mx-auto shadow-lg shadow-secondary/30">
+              1
+            </div>
+            <h3 class="text-lg font-bold text-white">Get Your Referral Code</h3>
+            <p class="text-xs text-gray-400">
+              Contact our team on WhatsApp to receive your personalized tracking link and promotional banners.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-full bg-secondary text-[#06060B] font-black text-lg flex items-center justify-center mx-auto shadow-lg shadow-secondary/30">
+              2
+            </div>
+            <h3 class="text-lg font-bold text-white">Share With Friends</h3>
+            <p class="text-xs text-gray-400">
+              Share your link in Sweden, Norway, Denmark, Finland, or across online expat forums and communities.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-full bg-secondary text-[#06060B] font-black text-lg flex items-center justify-center mx-auto shadow-lg shadow-secondary/30">
+              3
+            </div>
+            <h3 class="text-lg font-bold text-white">Collect Your Rewards</h3>
+            <p class="text-xs text-gray-400">
+              Receive free months added automatically or fast cash payouts sent straight to your preferred wallet.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+</Layout>

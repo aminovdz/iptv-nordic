@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+---
+
+<Layout 
+  title="Contact Us & 24/7 Support — IPTV Nordic (iptvnordic.club)" 
+  description="Get in touch with IPTV Nordic customer assistance. Contact our technicians via WhatsApp, Telegram, or email for instant activation and setup help."
+>
+  <StickyHeader />
+
+  <main class="bg-[#06060B]">
+    <ContactForm />
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+</Layout>

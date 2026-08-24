@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" fill="none">
+  <rect width="900" height="500" rx="20" fill="#080812"/>
+  <rect x="2" y="2" width="896" height="496" rx="18" stroke="rgba(0, 229, 255, 0.3)" stroke-width="1.5"/>
+  
+  <text x="450" y="55" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="900" text-anchor="middle">Scandinavian Edge Server Infrastructure</text>
+  <text x="450" y="85" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="13" font-weight="500" text-anchor="middle">Direct optical fiber peering with Telia, Telenor, Bahnhof, Elisa &amp; Norlys</text>
+
+  <!-- Server Node Stockholm -->
+  <g transform="translate(100, 130)">
+    <rect x="0" y="0" width="320" height="100" rx="14" fill="#0E0E1B" stroke="#00E5FF"/>
+    <circle cx="35" cy="50" r="16" fill="rgba(0,229,255,0.2)"/>
+    <text x="35" y="56" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">🇸🇪</text>
+    <text x="70" y="42" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Stockholm Edge Node</text>
+    <text x="70" y="64" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11">Telia / Bahnhof IXP Fiber Peering</text>
+    <rect x="230" y="35" width="75" height="30" rx="8" fill="rgba(16, 185, 129, 0.15)" stroke="#10B981"/>
+    <text x="267" y="55" fill="#10B981" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle">3.8ms</text>
+  </g>
+
+  <!-- Server Node Oslo -->
+  <g transform="translate(480, 130)">
+    <rect x="0" y="0" width="320" height="100" rx="14" fill="#0E0E1B" stroke="#00E5FF"/>
+    <circle cx="35" cy="50" r="16" fill="rgba(0,229,255,0.2)"/>
+    <text x="35" y="56" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">🇳🇴</text>
+    <text x="70" y="42" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Oslo Edge Node</text>
+    <text x="70" y="64" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11">Telenor / Altibox Direct Routing</text>
+    <rect x="230" y="35" width="75" height="30" rx="8" fill="rgba(16, 185, 129, 0.15)" stroke="#10B981"/>
+    <text x="267" y="55" fill="#10B981" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle">4.5ms</text>
+  </g>
+
+  <!-- Server Node Copenhagen -->
+  <g transform="translate(100, 260)">
+    <rect x="0" y="0" width="320" height="100" rx="14" fill="#0E0E1B" stroke="#00E5FF"/>
+    <circle cx="35" cy="50" r="16" fill="rgba(0,229,255,0.2)"/>
+    <text x="35" y="56" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">🇩🇰</text>
+    <text x="70" y="42" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Copenhagen Node</text>
+    <text x="70" y="64" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11">TDC Net / Norlys High-Speed CDN</text>
+    <rect x="230" y="35" width="75" height="30" rx="8" fill="rgba(16, 185, 129, 0.15)" stroke="#10B981"/>
+    <text x="267" y="55" fill="#10B981" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle">5.1ms</text>
+  </g>
+
+  <!-- Server Node Helsinki -->
+  <g transform="translate(480, 260)">
+    <rect x="0" y="0" width="320" height="100" rx="14" fill="#0E0E1B" stroke="#00E5FF"/>
+    <circle cx="35" cy="50" r="16" fill="rgba(0,229,255,0.2)"/>
+    <text x="35" y="56" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">🇫🇮</text>
+    <text x="70" y="42" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Helsinki Edge Node</text>
+    <text x="70" y="64" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11">Elisa / DNA Low Latency Mesh</text>
+    <rect x="230" y="35" width="75" height="30" rx="8" fill="rgba(16, 185, 129, 0.15)" stroke="#10B981"/>
+    <text x="267" y="55" fill="#10B981" font-family="system-ui, sans-serif" font-size="12" font-weight="800" text-anchor="middle">4.9ms</text>
+  </g>
+
+  <!-- Bottom Metric -->
+  <g transform="translate(250, 395)">
+    <rect x="0" y="0" width="400" height="60" rx="12" fill="#111827" stroke="rgba(255,255,255,0.1)"/>
+    <text x="200" y="27" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="11" font-weight="800" text-anchor="middle">ANTI-FREEZE SLA PROTOCOL</text>
+    <text x="200" y="48" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">99.9% Uptime Monitored 24/7</text>
+  </g>
+</svg>

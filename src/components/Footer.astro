@@ -1,0 +1,173 @@
+---
+import { Tv, Mail, MessageSquare, Send, ShieldCheck, MapPin, Globe, ArrowUpRight } from 'lucide-astro';
+
+const cities = [
+  { name: 'Stockholm', slug: 'stockholm', country: 'Sweden' },
+  { name: 'Oslo', slug: 'oslo', country: 'Norway' },
+  { name: 'Copenhagen', slug: 'copenhagen', country: 'Denmark' },
+  { name: 'Helsinki', slug: 'helsinki', country: 'Finland' },
+  { name: 'Göteborg', slug: 'goteborg', country: 'Sweden' },
+  { name: 'Malmö', slug: 'malmo', country: 'Sweden' },
+];
+
+const comparisons = [
+  { name: 'IPTV Nordic vs Viking IPTV', href: '/compare/iptv-nordic-vs-viking-iptv' },
+  { name: 'IPTV Nordic vs Monster IPTV', href: '/compare/iptv-nordic-vs-monster-iptv' },
+  { name: 'IPTV Nordic vs Toucan IPTV', href: '/compare/iptv-nordic-vs-toucan-iptv' },
+];
+---
+
+<footer class="bg-[#040407] border-t border-white/10 pt-16 pb-12 text-gray-400 text-sm" aria-label="Site Footer">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Top Section: Brand & Official Contact Channels -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      
+      <!-- Brand Summary -->
+      <div class="lg:col-span-4 flex flex-col justify-between">
+        <div>
+          <a href="/" class="flex items-center gap-3 mb-4" aria-label="IPTV Nordic Homepage">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-secondary to-accent flex items-center justify-center p-0.5 shadow-md">
+              <div class="w-full h-full bg-[#06060B] rounded-[10px] flex items-center justify-center">
+                <Tv class="w-5 h-5 text-secondary" />
+              </div>
+            </div>
+            <span class="text-xl font-black text-white tracking-tight">IPTV<span class="text-secondary">NORDIC</span></span>
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            The premier high-performance IPTV streaming provider across Scandinavia. Engineered with anti-freeze server infrastructure, 4K Ultra HD clarity, and 24/7 dedicated customer assistance.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a 
+            href="https://wa.me/18036582620" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-secondary/50 text-gray-300 hover:text-secondary transition-all"
+            aria-label="Chat on WhatsApp"
+            title="WhatsApp Support"
+          >
+            <MessageSquare class="w-5 h-5" />
+          </a>
+          <a 
+            href="https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-secondary/50 text-gray-300 hover:text-secondary transition-all"
+            aria-label="WhatsApp Channel"
+            title="Official WhatsApp Broadcast"
+          >
+            <Globe class="w-5 h-5" />
+          </a>
+          <a 
+            href="https://t.me/castvera_com" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-secondary/50 text-gray-300 hover:text-secondary transition-all"
+            aria-label="Telegram Channel"
+            title="Telegram Announcements"
+          >
+            <Send class="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Navigation & Landing Variants -->
+      <div class="lg:col-span-2">
+        <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">Navigation</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/" class="hover:text-secondary transition-colors">English Home</a></li>
+          <li><a href="/sv" class="text-secondary font-bold hover:underline flex items-center gap-1.5"><span>Svenska Sida</span> <span>🇸🇪</span></a></li>
+          <li><a href="/nordisk-iptv" class="hover:text-secondary transition-colors">Nordisk IPTV</a></li>
+          <li><a href="/landing-v2" class="hover:text-secondary transition-colors">Sports Edition (v2)</a></li>
+          <li><a href="/landing-v3" class="hover:text-secondary transition-colors">Family Edition (v3)</a></li>
+          <li><a href="/#pricing" class="hover:text-secondary transition-colors">Pricing Plans</a></li>
+          <li><a href="/#features" class="hover:text-secondary transition-colors">Features & Tech</a></li>
+        </ul>
+      </div>
+
+      <!-- SEO Guides & Comparisons -->
+      <div class="lg:col-span-3">
+        <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">Guides & Comparisons</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/guides" class="hover:text-secondary transition-colors">Knowledge Base Hub</a></li>
+          {comparisons.map((c) => (
+            <li>
+              <a href={c.href} class="hover:text-secondary transition-colors flex items-center justify-between group">
+                <span>{c.name}</span>
+                <ArrowUpRight class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:text-secondary" />
+              </a>
+            </li>
+          ))}
+          <li><a href="/referral" class="text-secondary hover:underline font-medium">Referral Affiliate Program</a></li>
+          <li><a href="/contact" class="hover:text-secondary transition-colors">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Direct Contact & Legal Policies -->
+      <div class="lg:col-span-3">
+        <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">Legal & Support</h3>
+        <ul class="space-y-2.5 text-sm mb-4">
+          <li><a href="/privacy" class="hover:text-secondary transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-secondary transition-colors">Terms of Service</a></li>
+          <li><a href="/refund" class="hover:text-secondary transition-colors font-semibold text-emerald-400">24-Hour Refund Policy</a></li>
+          <li><a href="/dmca" class="hover:text-secondary transition-colors">DMCA Notice</a></li>
+          <li><a href="/disclaimer" class="hover:text-secondary transition-colors">Disclaimer</a></li>
+        </ul>
+
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5 text-xs">
+          <div class="flex items-center gap-2 text-gray-300">
+            <Mail class="w-3.5 h-3.5 text-secondary" />
+            <a href="mailto:contact@iptvnordic.club" class="hover:underline">contact@iptvnordic.club</a>
+          </div>
+          <div class="flex items-center gap-2 text-gray-300">
+            <Mail class="w-3.5 h-3.5 text-secondary" />
+            <a href="mailto:support@castvera.com" class="hover:underline">support@castvera.com</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Middle Section: Programmatic Geo-Targeting Hub & Visual Map -->
+    <div class="py-8 border-b border-white/10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
+        <div>
+          <h3 class="text-white font-bold text-sm tracking-wider uppercase flex items-center gap-2">
+            <MapPin class="w-4 h-4 text-secondary" />
+            <span>Nordic Regional Streaming Hubs & Server Nodes</span>
+          </h3>
+          <p class="text-xs text-gray-400 mt-1">Dedicated edge servers deployed across major Scandinavian metropolitan areas for minimal latency.</p>
+        </div>
+        <span class="text-xs font-semibold text-secondary px-3 py-1 bg-secondary/10 rounded-full border border-secondary/20">
+          99.9% Uptime Monitored
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-2">
+        {cities.map((city) => (
+          <a 
+            href={`/locations/${city.slug}`}
+            class="flex items-center justify-between p-2.5 rounded-lg bg-surface hover:bg-[#151525] border border-white/5 hover:border-secondary/40 text-xs text-gray-300 hover:text-white transition-all group"
+          >
+            <div>
+              <span class="font-bold block">{city.name}</span>
+              <span class="text-[10px] text-gray-500">{city.country}</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 group-hover:shadow-[0_0_8px_#34d399] transition-shadow"></span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bottom Disclaimer & Copyright Notice -->
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <p>© 2026 IPTV Nordic (iptvnordic.club). All rights reserved. Registered under Castvera network.</p>
+      <p class="text-center md:text-right max-w-xl text-[11px] text-gray-400">
+        Disclaimer: IPTV Nordic operates as an index and streaming software optimization service. We do not host, store, or broadcast media files directly on our web infrastructure.
+      </p>
+    </div>
+
+  </div>
+</footer>

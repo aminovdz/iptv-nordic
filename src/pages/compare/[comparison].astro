@@ -1,0 +1,280 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import ExitPopup from '../../components/ExitPopup.astro';
+import { Check, X, ShieldCheck, Zap, Star, ArrowRight, MessageSquare, Award, AlertCircle } from 'lucide-astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const comparisons = [
+    {
+      slug: 'iptv-nordic-vs-viking-iptv',
+      competitorName: 'Viking IPTV',
+      shortName: 'Viking',
+      annualPrice: '€85 / 950 kr',
+      uptimeClaim: '97.5% (Frequent buffering reported during derby matches)',
+      activationTime: '4–12 Hours',
+      refundPolicy: 'No refunds once key is generated',
+      supportQuality: 'Slow email ticketing only',
+      fpsQuality: 'Standard 25/30 FPS (720p/1080i)',
+      ourPros: [
+        'Dedicated Nordic fiber server mesh with 99.9% uptime SLA',
+        'Crystal-clear 4K UHD @ 60 FPS sports streaming',
+        'Instant automated 2-minute activation via WhatsApp',
+        'Unconditional 24-hour money-back guarantee',
+        'Annual plan only €55 / 600 kr (includes 1 month free bonus)'
+      ],
+      competitorCons: [
+        'Higher yearly price (€85+)',
+        'Server overload and freeze during Scandinavian sports derbies',
+        'Strict no-refund policy leaves users stranded if incompatible',
+        'Outdated EPG guides that frequently de-synchronize'
+      ]
+    },
+    {
+      slug: 'iptv-nordic-vs-monster-iptv',
+      competitorName: 'Monster IPTV',
+      shortName: 'Monster',
+      annualPrice: '€79 / 890 kr',
+      uptimeClaim: '96.8% (Frequent channel dropouts)',
+      activationTime: '2–6 Hours',
+      refundPolicy: 'Discretionary / partial credits only',
+      supportQuality: 'Generic bot chatbot',
+      fpsQuality: 'Compressed 1080p',
+      ourPros: [
+        'True 4K UHD high-bitrate video feeds',
+        'Local Scandinavian IXP peering in Stockholm & Oslo',
+        'Full 7-day catch-up replay with time-synced TV schedule',
+        'Direct 24/7 human engineering assistance on WhatsApp',
+        'Transparent €55/year pricing'
+      ],
+      competitorCons: [
+        'Unrealistic marketing claims leading to frequent ISP blocks',
+        'High buffering latency during Sunday evening peak traffic',
+        'No direct phone or live WhatsApp communication',
+        'Difficult M3U playlist configuration on Apple TV'
+      ]
+    },
+    {
+      slug: 'iptv-nordic-vs-toucan-iptv',
+      competitorName: 'Toucan IPTV',
+      shortName: 'Toucan',
+      annualPrice: '€89 / 990 kr',
+      uptimeClaim: '98.0%',
+      activationTime: '3–8 Hours',
+      refundPolicy: '48-hour credit exchange (No cash return)',
+      supportQuality: 'Standard email',
+      fpsQuality: 'Mixed 720p/1080p',
+      ourPros: [
+        'Next-gen Anti-Freeze Protocol v9.4',
+        'Compatible with all modern players (TiviMate, Smarters, IBO)',
+        'Comprehensive live sports & Nordic movie catalogue',
+        '24-Hour strict cash money-back guarantee',
+        'Best value-to-performance ratio in Scandinavia (€55/yr)'
+      ],
+      competitorCons: [
+        'Most expensive annual price (€89+)',
+        'Sluggish channel zapping speed (> 3 seconds delay)',
+        'Occasional missing audio tracks on Scandinavian broadcasts',
+        'Complex renewal process'
+      ]
+    }
+  ];
+
+  return comparisons.map((comp) => ({
+    params: { comparison: comp.slug },
+    props: { comp }
+  }));
+}
+
+interface Props {
+  comp: {
+    slug: string;
+    competitorName: string;
+    shortName: string;
+    annualPrice: string;
+    uptimeClaim: string;
+    activationTime: string;
+    refundPolicy: string;
+    supportQuality: string;
+    fpsQuality: string;
+    ourPros: string[];
+    competitorCons: string[];
+  };
+}
+
+const { comp } = Astro.props;
+---
+
+<Layout 
+  title={`IPTV Nordic vs ${comp.competitorName} (2026 Comparison) — Which Is Better?`} 
+  description={`Honest, factual 2026 comparison between IPTV Nordic and ${comp.competitorName}. Compare prices, 4K picture quality, server stability, EPG guides, and refund policies.`}
+  keywords={`iptv nordic vs ${comp.competitorName.toLowerCase()}, ${comp.competitorName.toLowerCase()} review, ${comp.competitorName.toLowerCase()} alternativer, bästa iptv sverige, nordic iptv`}
+>
+  <StickyHeader />
+
+  <main class="py-16 md:py-24 bg-[#06060B]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Comparison Page Header -->
+      <div class="text-center max-w-4xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+          <Award class="w-3.5 h-3.5" />
+          <span>2026 Independent Streaming Benchmark</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+          IPTV Nordic <span class="text-secondary">vs.</span> {comp.competitorName}
+        </h1>
+        <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+          Evaluating server uptime, 4K 60FPS video quality, pricing transparency, and customer support to help Scandinavian viewers make an informed decision.
+        </p>
+      </div>
+
+      <!-- Comparison Infographic Image with Keyword Alt Text -->
+      <div class="mb-14 text-center">
+        <img 
+          src={`/images/${comp.shortName.toLowerCase()}-iptv-comparison.svg`}
+          alt={`IPTV Nordic vs ${comp.competitorName} benchmark chart — 4K video quality, server uptime and pricing comparison`}
+          class="w-full max-w-4xl mx-auto rounded-2xl border border-white/10 shadow-2xl"
+          width="800"
+          height="420"
+          loading="eager"
+        />
+      </div>
+
+      <!-- Side-by-Side Comparison Scorecard Table -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10 mb-16 shadow-2xl overflow-hidden">
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-6 flex items-center gap-2">
+          <span>Head-to-Head Specification Matrix</span>
+        </h2>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm text-gray-300">
+            <thead>
+              <tr class="border-b border-white/10 text-white font-bold uppercase tracking-wider text-[11px] bg-white/5">
+                <th class="p-4">Feature / Metric</th>
+                <th class="p-4 text-secondary font-black bg-secondary/10 border-x border-secondary/20">IPTV Nordic (Winner)</th>
+                <th class="p-4 text-gray-400">{comp.competitorName}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              <tr class="hover:bg-white/5">
+                <td class="p-4 font-bold text-white">Annual Subscription Price</td>
+                <td class="p-4 text-secondary font-extrabold bg-secondary/5 border-x border-secondary/20">€55 / 600 kr (+ 1 Mo Free)</td>
+                <td class="p-4 text-gray-400">{comp.annualPrice}</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-4 font-bold text-white">Video Resolution & Framerate</td>
+                <td class="p-4 text-emerald-400 font-bold bg-secondary/5 border-x border-secondary/20">Ultra 4K & Full HD @ 60 FPS</td>
+                <td class="p-4 text-gray-400">{comp.fpsQuality}</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-4 font-bold text-white">Server Uptime SLA</td>
+                <td class="p-4 text-emerald-400 font-bold bg-secondary/5 border-x border-secondary/20">99.9% Anti-Freeze Mesh</td>
+                <td class="p-4 text-gray-400">{comp.uptimeClaim}</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-4 font-bold text-white">Activation Speed</td>
+                <td class="p-4 text-emerald-400 font-bold bg-secondary/5 border-x border-secondary/20">Instant 2 Minutes (Automated)</td>
+                <td class="p-4 text-gray-400">{comp.activationTime}</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-4 font-bold text-white">Money-Back Refund Guarantee</td>
+                <td class="p-4 text-emerald-400 font-bold bg-secondary/5 border-x border-secondary/20">100% Cash Return in 24 Hours</td>
+                <td class="p-4 text-rose-400 font-semibold">{comp.refundPolicy}</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-4 font-bold text-white">Customer Support Channels</td>
+                <td class="p-4 text-secondary font-bold bg-secondary/5 border-x border-secondary/20">24/7 Live WhatsApp & Telegram</td>
+                <td class="p-4 text-gray-400">{comp.supportQuality}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pros and Cons Two-Column Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        
+        <!-- IPTV Nordic Advantages -->
+        <div class="glass-card rounded-3xl p-8 border border-emerald-500/30 bg-[#081410]/80">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <Check class="w-6 h-6 stroke-[3]" />
+            </div>
+            <h3 class="text-xl font-bold text-white">Why Choose IPTV Nordic?</h3>
+          </div>
+
+          <ul class="space-y-3.5 text-xs sm:text-sm text-gray-300">
+            {comp.ourPros.map((pro) => (
+              <li class="flex items-start gap-2.5">
+                <Check class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <span>{pro}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Competitor Weaknesses -->
+        <div class="glass-card rounded-3xl p-8 border border-rose-500/20 bg-[#160a0d]/80">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+              <X class="w-6 h-6 stroke-[3]" />
+            </div>
+            <h3 class="text-xl font-bold text-white">Drawbacks of {comp.competitorName}</h3>
+          </div>
+
+          <ul class="space-y-3.5 text-xs sm:text-sm text-gray-300">
+            {comp.competitorCons.map((con) => (
+              <li class="flex items-start gap-2.5">
+                <X class="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <span>{con}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Final Verdict Banner -->
+      <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-secondary/20 via-surface to-accent/20 border border-secondary/40 text-center mb-20 shadow-2xl">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          The Verdict: IPTV Nordic Delivers Superior Value
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+          While {comp.competitorName} charges higher prices with slower activation times and rigid refund terms, <strong>IPTV Nordic</strong> provides a smoother 4K 60FPS experience, 99.9% uptime SLA, and true peace of mind with a 24-hour refund guarantee.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a 
+            href="https://wa.me/18036582620?text=Hi%2C%20I%20am%20switching%20from%20a%20competitor%20and%20want%20to%20test%20IPTV%20Nordic" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm shadow-xl shadow-secondary/25 hover:brightness-110 active:scale-95 transition-all"
+          >
+            <MessageSquare class="w-4 h-4" />
+            <span>Test IPTV Nordic Free for 24 Hours</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pricing Table -->
+    <PricingCard />
+
+    <!-- FAQ & CTA -->
+    <FAQSection />
+    <CTASection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+</Layout>

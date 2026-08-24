@@ -1,0 +1,66 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  keywords?: string;
+  canonicalUrl?: string;
+}
+
+const {
+  title,
+  description,
+  image = '/images/nordic-hero-og.jpg',
+  keywords = 'iptv nordic, nordic iptv, nordisk iptv, iptv scandinavia, smart iptv nordic, iptv sverige, iptv norge',
+  canonicalUrl,
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvnordic.club';
+const currentCanonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#06060B" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Custom Brand Favicons (Zero Default Astro Assets) -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="mask-icon" href="/favicon.svg" color="#00E5FF" />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={currentCanonical} />
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+<!-- Google Fonts Preconnect -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="IPTV Nordic" />
+<meta property="og:url" content={currentCanonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="nb_NO" />
+
+<!-- Twitter / X -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:site" content="@iptvnordic" />
+<meta property="twitter:url" content={currentCanonical} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={ogImage} />

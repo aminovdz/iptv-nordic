@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E1222"/>
+      <stop offset="1" stop-color="#04060B"/>
+    </linearGradient>
+
+    <!-- Glowing Cyan/Blue Gradient -->
+    <linearGradient id="pro-cyan-blue" x1="14" y1="14" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E5FF"/>
+      <stop offset="0.5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+
+    <!-- Accent Violet Gradient -->
+    <linearGradient id="pro-accent" x1="20" y1="12" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E5FF" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <filter id="pro-glow" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Base Rounded Container -->
+  <rect width="64" height="64" rx="16" fill="url(#bg-grad)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="url(#pro-cyan-blue)" stroke-width="1.5" stroke-opacity="0.7"/>
+
+  <!-- Glowing Broadcast Signal Waves -->
+  <path d="M42 20C46.5 23.5 49 27.5 49 32C49 36.5 46.5 40.5 42 44" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" opacity="0.4" filter="url(#pro-glow)"/>
+  <path d="M48 14C54 19 57 25 57 32C57 39 54 45 48 50" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+
+  <!-- Diamond Shield Frame -->
+  <path d="M32 10L50 20V36C50 46 32 54 32 54C32 54 14 46 14 36V20L32 10Z" fill="url(#pro-accent)" stroke="url(#pro-cyan-blue)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- High-Tech Play Prism Icon -->
+  <path d="M26 22L42 32L26 42V22Z" fill="url(#pro-cyan-blue)" filter="url(#pro-glow)"/>
+  
+  <!-- Core Laser Highlight -->
+  <circle cx="32" cy="32" r="3.5" fill="#FFFFFF"/>
+  <circle cx="32" cy="32" r="6" fill="#00E5FF" fill-opacity="0.5"/>
+</svg>

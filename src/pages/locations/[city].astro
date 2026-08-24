@@ -1,0 +1,194 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import ReferralBanner from '../../components/ReferralBanner.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import CitiesList from '../../components/CitiesList.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import ExitPopup from '../../components/ExitPopup.astro';
+import GroupsPopup from '../../components/GroupsPopup.astro';
+import SocialPopup from '../../components/SocialPopup.astro';
+import { MapPin, Server, Zap, ShieldCheck, CheckCircle2, Tv, Sparkles } from 'lucide-astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const citiesData = [
+    { slug: 'stockholm', name: 'Stockholm', country: 'Sweden', ispHoster: 'Telia / Bahnhof', latency: '4ms', flag: '🇸🇪', pop: '980,000+' },
+    { slug: 'oslo', name: 'Oslo', country: 'Norway', ispHoster: 'Telenor / Telia Norge', latency: '5ms', flag: '🇳🇴', pop: '700,000+' },
+    { slug: 'copenhagen', name: 'Copenhagen', country: 'Denmark', ispHoster: 'TDC Net / Norlys', latency: '6ms', flag: '🇩🇰', pop: '650,000+' },
+    { slug: 'helsinki', name: 'Helsinki', country: 'Finland', ispHoster: 'Elisa / Telia Finland', latency: '5ms', flag: '🇫🇮', pop: '660,000+' },
+    { slug: 'goteborg', name: 'Göteborg', country: 'Sweden', ispHoster: 'Tele2 / Bredband2', latency: '4ms', flag: '🇸🇪', pop: '590,000+' },
+    { slug: 'malmo', name: 'Malmö', country: 'Sweden', ispHoster: 'Bahnhof / Ownit', latency: '5ms', flag: '🇸🇪', pop: '350,000+' },
+    { slug: 'bergen', name: 'Bergen', country: 'Norway', ispHoster: 'Telenor / Altibox', latency: '6ms', flag: '🇳🇴', pop: '280,000+' },
+    { slug: 'aarhus', name: 'Aarhus', country: 'Denmark', ispHoster: 'Norlys / Fastspeed', latency: '6ms', flag: '🇩🇰', pop: '340,000+' },
+    { slug: 'uppsala', name: 'Uppsala', country: 'Sweden', ispHoster: 'Telia / Bahnhof', latency: '4ms', flag: '🇸🇪', pop: '230,000+' },
+    { slug: 'trondheim', name: 'Trondheim', country: 'Norway', ispHoster: 'Altibox / NTE', latency: '7ms', flag: '🇳🇴', pop: '210,000+' },
+    { slug: 'tampere', name: 'Tampere', country: 'Finland', ispHoster: 'DNA / Elisa', latency: '6ms', flag: '🇫🇮', pop: '240,000+' },
+    { slug: 'vasteras', name: 'Västerås', country: 'Sweden', ispHoster: 'Fibra / Mälarenergi', latency: '5ms', flag: '🇸🇪', pop: '150,000+' },
+  ];
+
+  return citiesData.map((city) => ({
+    params: { city: city.slug },
+    props: { city },
+  }));
+}
+
+interface Props {
+  city: {
+    slug: string;
+    name: string;
+    country: string;
+    ispHoster: string;
+    latency: string;
+    flag: string;
+    pop: string;
+  };
+}
+
+const { city } = Astro.props;
+
+// LocalBusiness & Service JSON-LD Schema Markup for Programmatic Local SEO
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `https://iptvnordic.club/locations/${city.slug}#localbusiness`,
+  "name": `IPTV Nordic ${city.name}`,
+  "description": `Premium 4K Scandinavian IPTV streaming services in ${city.name}, ${city.country}. Local edge server caching for zero-buffer live television, sports, and movies.`,
+  "url": `https://iptvnordic.club/locations/${city.slug}`,
+  "telephone": "+1-803-658-2620",
+  "email": "contact@iptvnordic.club",
+  "priceRange": "€8 - €55",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": city.name,
+    "addressCountry": city.country
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "addressCountry": city.country
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "14850",
+    "bestRating": "5"
+  }
+};
+---
+
+<Layout 
+  title={`IPTV Nordic ${city.name} — Best 4K IPTV Streaming in ${city.country}`} 
+  description={`Looking for the best IPTV in ${city.name}? IPTV Nordic delivers ultra-fast 4K streaming with dedicated local caching on ${city.ispHoster} fiber. 24h money-back guarantee.`}
+  keywords={`iptv ${city.name.toLowerCase()}, iptv ${city.country.toLowerCase()}, nordisk iptv ${city.name.toLowerCase()}, smart iptv ${city.name.toLowerCase()}, bästa iptv ${city.name.toLowerCase()}`}
+  schema={localBusinessSchema}
+>
+  <StickyHeader />
+
+  <main class="bg-[#06060B]">
+    <!-- 1. Hero with City Injection -->
+    <Hero 
+      cityName={city.name}
+      headline={`IPTV Nordic in ${city.name} — Ultra 4K Streaming Node`}
+      subheadline={`Experience lightning-fast IPTV Nordic streaming across ${city.name}, ${city.country}. Connected directly to ${city.ispHoster} fiber exchanges for ultra-low ${city.latency} latency and 100% bufferless playback during peak sporting matches.`}
+    />
+
+    <!-- Local Server Edge Telemetry Badge Section -->
+    <section class="py-12 bg-[#080812] border-y border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-secondary/30 bg-gradient-to-r from-[#0a101f] via-[#0c1224] to-[#0a101f]">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+            
+            <div class="md:col-span-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/15 text-secondary text-xs font-bold uppercase tracking-wider mb-3">
+                <MapPin class="w-3.5 h-3.5" />
+                <span>{city.flag} {city.name} Regional Node Active</span>
+              </div>
+              <h2 class="text-2xl font-black text-white mb-2">
+                Dedicated Edge Server in {city.name}
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-300">
+                Subscribers in {city.name} ({city.country}) route traffic through our localized CDN cache, bypassing congested international hops and eliminating ISP packet throttling on {city.ispHoster}.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10">
+              <Zap class="w-8 h-8 text-secondary shrink-0" />
+              <div>
+                <span class="text-xs text-gray-400 font-medium block">Local Ping to Node:</span>
+                <span class="text-xl font-black text-emerald-400 font-mono">{city.latency}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10">
+              <Server class="w-8 h-8 text-secondary shrink-0" />
+              <div>
+                <span class="text-xs text-gray-400 font-medium block">Local Coverage:</span>
+                <span class="text-base font-bold text-white">{city.pop}</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- City Regional Server Node Graphic with Keyword-Rich Alt Text -->
+          <div class="mt-8 text-center border-t border-white/10 pt-8">
+            <img 
+              src="/images/iptv-nordic-map-servers.svg" 
+              alt={`IPTV Nordic in ${city.name}, ${city.country} — High-speed local edge server node with ${city.latency} ping on ${city.ispHoster}`}
+              class="w-full max-w-4xl mx-auto rounded-2xl border border-white/10 shadow-2xl"
+              width="900"
+              height="500"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Features Grid -->
+    <FeatureGrid />
+
+    <!-- 3. Pricing Cards (12-Month Plan Featured First) -->
+    <PricingCard />
+
+    <!-- 4. Referral Banner -->
+    <ReferralBanner />
+
+    <!-- 5. Testimonials & User Reviews -->
+    <UserReviewsSection />
+
+    <!-- 6. How It Works (Process Steps) -->
+    <ProcessSteps />
+
+    <!-- 7. Supported Devices -->
+    <SupportedDevices />
+
+    <!-- 8. Regional Nordic Cities -->
+    <CitiesList />
+
+    <!-- 9. Contact Section -->
+    <ContactForm />
+
+    <!-- 10. Frequently Asked Questions -->
+    <FAQSection />
+
+    <!-- 11. Final Conversion CTA -->
+    <CTASection />
+  </main>
+
+  <Footer />
+  
+  <FloatingWhatsApp />
+  <ExitPopup />
+  <GroupsPopup />
+  <SocialPopup />
+</Layout>
