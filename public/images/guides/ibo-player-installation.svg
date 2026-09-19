@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EAB308" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#EAB308" stop-opacity="0.8" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EAB308" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#EAB308" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg-grad)" />
+  
+  <circle cx="200" cy="500" r="400" fill="url(#glow)" />
+  <circle cx="1000" cy="100" r="500" fill="url(#glow)" />
+
+  <path d="M0 630 L1200 400 L1200 630 Z" fill="url(#accent-grad)" />
+
+  <g transform="translate(100, 150)">
+    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#EAB308">
+      <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z' /><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
+    </svg>
+  </g>
+
+  <text x="100" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" width="1000">
+    <tspan x="100" dy="0">How to Install and Configure IBO Player on LG</tspan>
+    <tspan x="100" dy="80"> webOS</tspan>
+  </text>
+
+  <text x="100" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="#a1a1aa" letter-spacing="2">
+    IPTV NORDIC TECHNICAL GUIDES
+  </text>
+</svg>

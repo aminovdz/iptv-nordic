@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06060B" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.8" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg-grad)" />
+  
+  <circle cx="200" cy="500" r="400" fill="url(#glow)" />
+  <circle cx="1000" cy="100" r="500" fill="url(#glow)" />
+
+  <path d="M0 630 L1200 400 L1200 630 Z" fill="url(#accent-grad)" />
+
+  <g transform="translate(100, 150)">
+    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#00E5FF">
+      <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' />
+    </svg>
+  </g>
+
+  <text x="100" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" width="1000">
+    <tspan x="100" dy="0">Best IPTV Sweden 2026: The Ultimate Guide to </tspan>
+    <tspan x="100" dy="80">4K Nordic Streaming</tspan>
+  </text>
+
+  <text x="100" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="#a1a1aa" letter-spacing="2">
+    IPTV NORDIC TECHNICAL GUIDES
+  </text>
+</svg>

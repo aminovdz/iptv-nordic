@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06060B" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.8" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg-grad)" />
+  
+  <circle cx="200" cy="500" r="400" fill="url(#glow)" />
+  <circle cx="1000" cy="100" r="500" fill="url(#glow)" />
+
+  <path d="M0 630 L1200 400 L1200 630 Z" fill="url(#accent-grad)" />
+
+  <g transform="translate(100, 150)">
+    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#00E5FF">
+      <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
+    </svg>
+  </g>
+
+  <text x="100" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" width="1000">
+    <tspan x="100" dy="0">How to Watch Swedish & Norwegian TV Abroad Wi</tspan>
+    <tspan x="100" dy="80">thout Geo-Blocks</tspan>
+  </text>
+
+  <text x="100" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="#a1a1aa" letter-spacing="2">
+    IPTV NORDIC TECHNICAL GUIDES
+  </text>
+</svg>
