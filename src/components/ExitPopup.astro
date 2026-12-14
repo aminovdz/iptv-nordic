@@ -4,7 +4,7 @@ import { Gift, X, MessageSquare, Sparkles, CheckCircle2, Clock } from 'lucide-as
 
 <div 
   id="exit-popup-modal" 
-  class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300"
+  class="hidden md:flex fixed inset-0 z-[100] items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300"
   role="dialog"
   aria-modal="true"
   aria-labelledby="exit-popup-title"
@@ -141,17 +141,14 @@ import { Gift, X, MessageSquare, Sparkles, CheckCircle2, Clock } from 'lucide-as
     content.classList.remove('scale-100');
   }
 
-  // Trigger 1: Mouse leaves top of viewport (Desktop Intent)
-  document.addEventListener('mouseleave', (e) => {
-    if (e.clientY <= 10) {
-      showPopup();
-    }
-  });
-
-  // Trigger 2: Fallback 45-second engagement timer
-  setTimeout(() => {
-    showPopup();
-  }, 45000);
+  // Desktop exit-intent only (no intrusive mobile or timed interstitials)
+  if (window.matchMedia('(min-width: 768px)').matches) {
+    document.addEventListener('mouseleave', (e) => {
+      if (e.clientY <= 10) {
+        showPopup();
+      }
+    });
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener('click', hidePopup);

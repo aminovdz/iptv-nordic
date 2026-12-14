@@ -2,7 +2,9 @@
 title: "Smart IPTV Nordic: Step-by-Step Setup on Smart TV, Firestick & Apple TV (2026)"
 description: "Master the complete Smart IPTV Nordic configuration. Detailed walkthroughs for Samsung, LG webOS, Amazon Fire TV Stick 4K, Apple TV, and Android devices."
 pubDate: 2026-08-16
-author: "IPTV Nordic Technical Architecture Team"
+updatedDate: 2026-12-14
+heroImage: "/images/guides/smart-iptv-setup.svg"
+author: "IPTV Nordic Technical Team"
 tags: ["Smart IPTV Nordic", "Setup Tutorial", "Firestick Setup", "Smart TV"]
 ---
 
@@ -29,7 +31,7 @@ The Amazon Fire TV Stick 4K and Fire TV Cube are among the most popular streamin
 ### Step 1: Install the "Downloader" Utility
 1. From your Firestick Home Screen, navigate to **Find** and search for **Downloader**.
 2. Click **Download** to install the orange Downloader application.
-3. Once installed, go to **Firestick Settings $\rightarrow$ My Fire TV $\rightarrow$ Developer Options**.
+3. Once installed, go to **Firestick Settings → My Fire TV → Developer Options**.
 4. Enable **Install Unknown Apps** for the Downloader application.
 
 ### Step 2: Download TiviMate or IPTV Smarters Pro
@@ -38,7 +40,7 @@ The Amazon Fire TV Stick 4K and Fire TV Cube are among the most popular streamin
 3. Select **Install**, then click **Open** once installation completes.
 
 ### Step 3: Connect Your IPTV Nordic Account
-1. Open TiviMate or IPTV Smarters and select **Add Playlist $\rightarrow$ Xtream Codes API**.
+1. Open TiviMate or IPTV Smarters and select **Add Playlist → Xtream Codes API**.
 2. Enter the parameters provided in your IPTV Nordic confirmation:
    * **Any Name:** IPTV Nordic
    * **Server URL:** `http://nordic-stream.club:8080` (or your assigned node)
@@ -107,7 +109,7 @@ To get the absolute best visual fidelity and stability out of **smart iptv nordi
 Double-check for any typos in your username or password. Ensure there are no accidental spaces before or after the text when typing on your TV remote.
 
 ### Can I use the same subscription on multiple TVs?
-Standard subscriptions are configured for one active stream at a time. If you wish to watch simultaneously in the living room and bedroom, you can upgrade to a multi-connection pass on our [Contact Support Page](/contact).
+Standard subscriptions are configured for one active stream at a time. If you wish to watch simultaneously in the living room and bedroom, you can upgrade to a multi-connection pass on our [Contact Support Page](/contact/).
 
 ### Do I need a VPN to use Smart IPTV Nordic?
 No. IPTV Nordic servers are fully optimized for direct connection on major Scandinavian ISPs like Telia, Telenor, Bahnhof, and Elisa with zero throttling.

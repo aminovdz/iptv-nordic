@@ -4,6 +4,7 @@ import StickyHeader from '../components/StickyHeader.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { ShieldCheck, Clock, CheckCircle2, AlertTriangle, MessageSquare, Mail } from 'lucide-astro';
+import { getLegalLastRevised } from '../utils/date';
 ---
 
 <Layout 
@@ -25,7 +26,7 @@ import { ShieldCheck, Clock, CheckCircle2, AlertTriangle, MessageSquare, Mail } 
           24-Hour Refund Policy
         </h1>
         <p class="text-sm text-gray-400">
-          Last revised: August 18, 2026 • Valid for all new subscriptions across Sweden, Norway, Denmark, Finland, and global orders.
+          Last revised: {getLegalLastRevised("August 18")} • Valid for all new subscriptions across Sweden, Norway, Denmark, Finland, and global orders.
         </p>
       </div>
 

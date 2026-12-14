@@ -15,15 +15,75 @@ import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import ExitPopup from '../components/ExitPopup.astro';
-import GroupsPopup from '../components/GroupsPopup.astro';
-import SocialPopup from '../components/SocialPopup.astro';
-import { ShieldCheck, Zap, Tv, CheckCircle2, Sparkles, Server, Globe, Cpu } from 'lucide-astro';
+import LiveScores from '../components/LiveScores.astro';
+import { ShieldCheck, Zap, Tv, Server, Globe, Cpu, BookOpen, ArrowRight } from 'lucide-astro';
+
+const alternates = [
+  { lang: 'en', href: 'https://iptvnordic.club/' },
+  { lang: 'sv', href: 'https://iptvnordic.club/sv/' },
+  { lang: 'x-default', href: 'https://iptvnordic.club/' },
+];
+
+const serviceSchema = {
+  "@type": "Service",
+  "@id": "https://iptvnordic.club/#service",
+  "name": "IPTV Nordic 4K Scandinavian Streaming Subscription",
+  "serviceType": "IPTV Streaming Service",
+  "provider": { "@id": "https://iptvnordic.club/#organization" },
+  "areaServed": ["SE", "NO", "DK", "FI"],
+  "description": "4K Ultra HD and 60 FPS Scandinavian IPTV streaming with synchronized Nordic EPG, 7-day catch-up, free 24-hour trial, and 24-hour refund guarantee.",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "IPTV Nordic Subscription Plans",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "12 Months VIP Pass (+ 1 Month Free)",
+        "price": "55.00",
+        "priceCurrency": "EUR",
+        "url": "https://iptvnordic.club/#pricing"
+      },
+      {
+        "@type": "Offer",
+        "name": "6 Months Subscription",
+        "price": "30.00",
+        "priceCurrency": "EUR",
+        "url": "https://iptvnordic.club/#pricing"
+      },
+      {
+        "@type": "Offer",
+        "name": "3 Months Subscription",
+        "price": "20.00",
+        "priceCurrency": "EUR",
+        "url": "https://iptvnordic.club/#pricing"
+      },
+      {
+        "@type": "Offer",
+        "name": "1 Month Subscription",
+        "price": "8.00",
+        "priceCurrency": "EUR",
+        "url": "https://iptvnordic.club/#pricing"
+      }
+    ]
+  }
+};
+
+const featuredResources = [
+  { title: 'IBO Player Setup on LG webOS & Samsung', href: '/guides/ibo-player-installation/', tag: 'Smart TV' },
+  { title: 'TiviMate Setup on Firestick & Google TV', href: '/guides/tivimate-setup-guide/', tag: 'Android / Firestick' },
+  { title: 'Formuler Z11 Pro Max vs Nvidia Shield TV Pro', href: '/guides/best-iptv-box-2026/', tag: 'Hardware' },
+  { title: 'Best IPTV Apps for Apple TV 4K (UHF, IPTVX)', href: '/guides/best-iptv-apple-tv/', tag: 'Apple TV' },
+  { title: 'IPTV Scandinavia: Fiber & ISP Optimization', href: '/guides/iptv-scandinavia-guide/', tag: 'Scandinavia' },
+  { title: 'IPTV Nordic vs Toucan IPTV Comparison', href: '/compare/iptv-nordic-vs-toucan-iptv/', tag: 'Comparison' },
+];
 ---
 
-<Layout 
-  title="IPTV Nordic — Premium Scandinavian Streaming & 4K Live TV" 
-  description="IPTV Nordic is the #1 rated Scandinavian IPTV streaming service in Sweden, Norway, Denmark, and Finland. Experience bufferless 4K UHD, anti-freeze servers, and 24/7 support."
-  keywords="iptv nordic, nordic iptv, nordisk iptv, iptv scandinavia, smart iptv nordic, bästa iptv sverige, iptv norge, iptv danmark"
+<Layout
+  title="IPTV Nordic — 4K 60FPS Scandinavian Streaming | Free 24h Trial"
+  description="Stream Swedish, Norwegian, Danish, and Finnish live TV & 60FPS sports in 4K UHD with IPTV Nordic. Instant 2-minute activation, 7-day EPG, 24h free trial & refund guarantee."
+  keywords="iptv nordic, nordic iptv, nordisk iptv, iptv scandinavia, nordic iptv free trial, smart iptv nordic"
+  alternates={alternates}
+  schema={serviceSchema}
 >
   <StickyHeader />
 
@@ -31,303 +91,143 @@ import { ShieldCheck, Zap, Tv, CheckCircle2, Sparkles, Server, Globe, Cpu } from
     <!-- 1. Hero Section -->
     <Hero />
 
-    <!-- In-Depth Editorial Authority & Comparison Table for High E-E-A-T & Keyword Density -->
+    <!-- 2. Evergreen Nordic Sports Coverage -->
+    <LiveScores />
+
+    <!-- 3. Technical Specification & Architecture Overview -->
     <section class="py-16 md:py-24 bg-[#080812] border-y border-white/5 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <div class="max-w-4xl mx-auto text-center mb-14">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
             <Server class="w-3.5 h-3.5" />
-            Next-Generation Streaming Architecture
+            <span>Next-Generation Streaming Architecture</span>
           </div>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-            Why IPTV Nordic Is the Gold Standard Across Scandinavia
+            Why Viewers Across Scandinavia Choose IPTV Nordic
           </h2>
           <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-            Traditional cable subscriptions and satellite dishes in Sweden, Norway, Denmark, and Finland often cost hundreds of euros per year while delivering inflexible packages. <strong>IPTV Nordic</strong> replaces obsolete infrastructure with ultra-low latency, cloud-routed fiber streaming that delivers crystal-clear 4K Ultra HD and 60 FPS sports broadcasts straight to your favorite display.
+            Traditional cable bundles and satellite packages in Sweden, Norway, Denmark, and Finland often cost €70–€120 per month with rigid lock-in contracts. <strong>IPTV Nordic</strong> delivers 4K Ultra HD and 50/60 FPS Scandinavian sports and live television over your existing fiber or broadband connection — with a free 24-hour test before you subscribe.
           </p>
         </div>
 
-        <!-- Technical Specification Architecture: Desktop Matrix & Mobile Cards Layout -->
+        <!-- Single Clean Responsive Comparison Matrix -->
         <div class="glass-card rounded-3xl p-5 sm:p-8 md:p-10 border border-white/10 mb-14 shadow-2xl">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
             <div>
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-2">
                 <Cpu class="w-3.5 h-3.5" />
-                Benchmark Analysis
+                <span>Technical Comparison</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-black text-white">
-                Technical Architecture: IPTV Nordic vs Standard Streaming
+                IPTV Nordic vs. Standard IPTV &amp; Traditional Cable
               </h3>
             </div>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 self-start sm:self-auto">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              99.9% Uptime Verified
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              24h Free Trial Available
             </span>
           </div>
 
-          <!-- 1. Desktop & Tablet Table View (md:block, hidden on mobile) -->
-          <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm text-gray-300">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-left text-xs sm:text-sm text-gray-300">
               <thead>
                 <tr class="border-b border-white/10 text-white font-bold uppercase tracking-wider text-[11px] bg-white/5">
                   <th class="p-4 rounded-tl-xl">Technical Feature</th>
-                  <th class="p-4 text-secondary font-black bg-secondary/10 border-x-2 border-secondary/30">
-                    <div class="flex items-center gap-1.5">
-                      <Sparkles class="w-4 h-4 text-secondary" />
-                      <span>IPTV Nordic Enterprise</span>
-                    </div>
-                  </th>
-                  <th class="p-4 text-gray-400">Legacy Competitors</th>
+                  <th class="p-4 text-secondary font-black bg-secondary/10 border-x-2 border-secondary/30">IPTV Nordic</th>
+                  <th class="p-4 text-gray-400">Generic Providers</th>
                   <th class="p-4 text-gray-400 rounded-tr-xl">Traditional Cable / Satellite</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/5">
                 <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white flex items-center gap-2">
-                    <Tv class="w-4 h-4 text-secondary shrink-0" />
-                    <span>Stream Encoding & Bitrate</span>
-                  </td>
+                  <td class="p-4 font-bold text-white">Stream Encoding &amp; Bitrate</td>
                   <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30">
-                    <span class="text-secondary font-extrabold block">H.265 4K UHD @ 60 FPS</span>
-                    <span class="text-[11px] text-gray-300 font-normal">18-25 Mbps Unthrottled</span>
+                    <span class="text-secondary font-extrabold block">H.265 4K UHD @ 50/60 FPS</span>
+                    <span class="text-[11px] text-gray-300 font-normal">High-bitrate HEVC streams</span>
                   </td>
-                  <td class="p-4 text-gray-400">Compressed 720p / 1080i (6-8 Mbps)</td>
-                  <td class="p-4 text-gray-400">Standard 1080i with high compression</td>
+                  <td class="p-4 text-gray-400">Compressed 720p / 1080i</td>
+                  <td class="p-4 text-gray-400">Standard HD with decoder box</td>
                 </tr>
                 <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white flex items-center gap-2">
-                    <Zap class="w-4 h-4 text-secondary shrink-0" />
-                    <span>Server Anti-Freeze Mesh</span>
-                  </td>
+                  <td class="p-4 font-bold text-white">Nordic Routing &amp; Stability</td>
                   <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30">
-                    <span class="text-emerald-400 font-extrabold block">Dedicated Nordic Edge Nodes</span>
-                    <span class="text-[11px] text-gray-300 font-normal">99.9% Uptime with local peering</span>
+                    <span class="text-emerald-400 font-extrabold block">Load-Balanced European CDN</span>
+                    <span class="text-[11px] text-gray-300 font-normal">Optimized for Nordic ISPs</span>
                   </td>
-                  <td class="p-4 text-amber-400">Overloaded single VPS servers</td>
-                  <td class="p-4 text-gray-400">Weather-dependent satellite dishes</td>
+                  <td class="p-4 text-amber-400">Single overloaded server</td>
+                  <td class="p-4 text-gray-400">Weather-sensitive satellite</td>
                 </tr>
                 <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white flex items-center gap-2">
-                    <Server class="w-4 h-4 text-secondary shrink-0" />
-                    <span>EPG & 7-Day Catch-Up</span>
-                  </td>
+                  <td class="p-4 font-bold text-white">EPG &amp; 7-Day Catch-Up</td>
                   <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30">
                     <span class="text-secondary font-extrabold block">Time-Synced Nordic EPG</span>
-                    <span class="text-[11px] text-gray-300 font-normal">Instant 7-day replay on all channels</span>
+                    <span class="text-[11px] text-gray-300 font-normal">7-day replay on major channels</span>
                   </td>
-                  <td class="p-4 text-gray-400">Broken or unsynced guide data</td>
-                  <td class="p-4 text-gray-400">Limited hardware box space</td>
+                  <td class="p-4 text-gray-400">Missing or out-of-sync EPG</td>
+                  <td class="p-4 text-gray-400">Limited DVR storage</td>
                 </tr>
                 <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white flex items-center gap-2">
-                    <Globe class="w-4 h-4 text-secondary shrink-0" />
-                    <span>Device Compatibility</span>
-                  </td>
+                  <td class="p-4 font-bold text-white">Device Compatibility</td>
                   <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30">
-                    <span class="text-white font-extrabold block">Universal Compatibility</span>
-                    <span class="text-[11px] text-secondary font-medium">Firestick, Apple TV, Smart TVs, Android</span>
+                    <span class="text-white font-extrabold block">Universal M3U &amp; Xtream Codes</span>
+                    <span class="text-[11px] text-secondary font-medium">Smart TV, Apple TV, Firestick, Android</span>
                   </td>
-                  <td class="p-4 text-gray-400">Restricted proprietary apps only</td>
-                  <td class="p-4 text-gray-400">Locked physical decoders</td>
+                  <td class="p-4 text-gray-400">Locked proprietary apps</td>
+                  <td class="p-4 text-gray-400">Proprietary rented hardware</td>
                 </tr>
                 <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white flex items-center gap-2">
-                    <Cpu class="w-4 h-4 text-secondary shrink-0" />
-                    <span>Activation Speed</span>
-                  </td>
+                  <td class="p-4 font-bold text-white">Activation &amp; Trial</td>
                   <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30">
-                    <span class="text-emerald-400 font-extrabold block">Instant 2-Minute Automated Key</span>
-                    <span class="text-[11px] text-gray-300 font-normal">Immediate WhatsApp & Email delivery</span>
+                    <span class="text-emerald-400 font-extrabold block">2-Minute Delivery + 24h Trial</span>
+                    <span class="text-[11px] text-gray-300 font-normal">WhatsApp &amp; Email setup support</span>
                   </td>
-                  <td class="p-4 text-gray-400">12–24 Hour manual email delay</td>
-                  <td class="p-4 text-gray-400">7-14 Days technician installation</td>
+                  <td class="p-4 text-gray-400">12–24 hour manual wait</td>
+                  <td class="p-4 text-gray-400">Days for shipping/installation</td>
                 </tr>
                 <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white flex items-center gap-2">
-                    <ShieldCheck class="w-4 h-4 text-secondary shrink-0" />
-                    <span>Pricing Model</span>
-                  </td>
+                  <td class="p-4 font-bold text-white">Annual Cost</td>
                   <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30 rounded-br-xl">
                     <span class="text-secondary font-black text-base block">€55 / 600 kr for 12 Months</span>
-                    <span class="text-[11px] text-emerald-400 font-bold">+ 1 Month Free Included</span>
+                    <span class="text-[11px] text-emerald-400 font-bold">+ 1 Month Free &amp; 24h Refund Policy</span>
                   </td>
-                  <td class="p-4 text-gray-400">€15-€25/mo without guarantee</td>
-                  <td class="p-4 text-gray-400">€70-€120/mo + 24-Month lock-in</td>
+                  <td class="p-4 text-gray-400">€15–€25/mo without refund</td>
+                  <td class="p-4 text-gray-400">€70–€120/mo + 12–24 mo lock-in</td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-          <!-- 2. Mobile-First Card View (block md:hidden) -->
-          <div class="block md:hidden space-y-4">
-            
-            <!-- Card 1: Encoding -->
-            <div class="p-4 rounded-2xl bg-[#0e0e18] border border-white/10">
-              <div class="flex items-center gap-2 text-white font-bold text-sm mb-3">
-                <Tv class="w-4 h-4 text-secondary shrink-0" />
-                <span>Stream Encoding & Bitrate</span>
-              </div>
-              <div class="p-3 rounded-xl bg-secondary/10 border border-secondary/30 mb-2.5">
-                <div class="flex items-center justify-between text-xs font-bold text-secondary mb-1">
-                  <span>IPTV Nordic Enterprise</span>
-                  <span class="text-[10px] bg-secondary text-[#06060B] px-1.5 py-0.5 rounded font-black">WINNER</span>
-                </div>
-                <p class="text-sm font-bold text-white">H.265 4K UHD @ 60 FPS</p>
-                <p class="text-xs text-gray-300">18-25 Mbps Unthrottled Bitrate</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-400 pt-1">
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Competitors:</span>
-                  <span>720p/1080i (6-8 Mbps)</span>
-                </div>
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Traditional Cable:</span>
-                  <span>Compressed 1080i</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 2: Anti-Freeze -->
-            <div class="p-4 rounded-2xl bg-[#0e0e18] border border-white/10">
-              <div class="flex items-center gap-2 text-white font-bold text-sm mb-3">
-                <Zap class="w-4 h-4 text-secondary shrink-0" />
-                <span>Server Anti-Freeze Mesh</span>
-              </div>
-              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 mb-2.5">
-                <div class="flex items-center justify-between text-xs font-bold text-emerald-400 mb-1">
-                  <span>IPTV Nordic Enterprise</span>
-                  <span class="text-[10px] bg-emerald-400 text-[#06060B] px-1.5 py-0.5 rounded font-black">99.9% UPTIME</span>
-                </div>
-                <p class="text-sm font-bold text-white">Dedicated Nordic Edge Nodes</p>
-                <p class="text-xs text-gray-300">Local fiber peering in Stockholm, Oslo, Copenhagen</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-400 pt-1">
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Competitors:</span>
-                  <span>Overloaded single VPS</span>
-                </div>
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Traditional Cable:</span>
-                  <span>Weather-sensitive dish</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 3: EPG & Catch-up -->
-            <div class="p-4 rounded-2xl bg-[#0e0e18] border border-white/10">
-              <div class="flex items-center gap-2 text-white font-bold text-sm mb-3">
-                <Server class="w-4 h-4 text-secondary shrink-0" />
-                <span>EPG & 7-Day Catch-Up</span>
-              </div>
-              <div class="p-3 rounded-xl bg-secondary/10 border border-secondary/30 mb-2.5">
-                <div class="flex items-center justify-between text-xs font-bold text-secondary mb-1">
-                  <span>IPTV Nordic Enterprise</span>
-                  <span class="text-[10px] bg-secondary text-[#06060B] px-1.5 py-0.5 rounded font-black">7-DAY REPLAY</span>
-                </div>
-                <p class="text-sm font-bold text-white">Time-Synced Nordic EPG</p>
-                <p class="text-xs text-gray-300">Instant replay on all Scandinavian channels</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-400 pt-1">
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Competitors:</span>
-                  <span>Broken guide data</span>
-                </div>
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Traditional Cable:</span>
-                  <span>Hardware box limit</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 4: Device Compatibility -->
-            <div class="p-4 rounded-2xl bg-[#0e0e18] border border-white/10">
-              <div class="flex items-center gap-2 text-white font-bold text-sm mb-3">
-                <Globe class="w-4 h-4 text-secondary shrink-0" />
-                <span>Device Compatibility</span>
-              </div>
-              <div class="p-3 rounded-xl bg-secondary/10 border border-secondary/30 mb-2.5">
-                <div class="flex items-center justify-between text-xs font-bold text-secondary mb-1">
-                  <span>IPTV Nordic Enterprise</span>
-                  <span class="text-[10px] bg-secondary text-[#06060B] px-1.5 py-0.5 rounded font-black">ALL DEVICES</span>
-                </div>
-                <p class="text-sm font-bold text-white">Universal Compatibility</p>
-                <p class="text-xs text-gray-300">Samsung, LG, Firestick, Apple TV, Android, TiviMate</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-400 pt-1">
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Competitors:</span>
-                  <span>Restricted apps only</span>
-                </div>
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Traditional Cable:</span>
-                  <span>Locked decoder box</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 5: Pricing -->
-            <div class="p-4 rounded-2xl bg-[#0e0e18] border border-white/10">
-              <div class="flex items-center gap-2 text-white font-bold text-sm mb-3">
-                <ShieldCheck class="w-4 h-4 text-secondary shrink-0" />
-                <span>Pricing & Money-Back Security</span>
-              </div>
-              <div class="p-3 rounded-xl bg-secondary/15 border border-secondary/40 mb-2.5">
-                <div class="flex items-center justify-between text-xs font-bold text-secondary mb-1">
-                  <span>IPTV Nordic Enterprise</span>
-                  <span class="text-[10px] bg-emerald-400 text-[#06060B] px-1.5 py-0.5 rounded font-black">BEST VALUE</span>
-                </div>
-                <p class="text-base font-black text-white">€55 / 600 kr for 12 Months</p>
-                <p class="text-xs text-emerald-400 font-bold">+ 1 Month Free Bonus & 24h Refund</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-400 pt-1">
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Competitors:</span>
-                  <span>€15–€25/mo</span>
-                </div>
-                <div class="p-2 rounded-lg bg-white/5 border border-white/5">
-                  <span class="font-semibold text-gray-300 block">Traditional Cable:</span>
-                  <span>€70–€120/mo (Lock-in)</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
         </div>
 
-        <!-- Visual Multi-Device Ecosystem Infographic with Keyword-Rich Alt Text -->
-        <div class="mb-14 text-center">
-          <img 
-            src="/images/nordisk-iptv-devices.svg" 
-            alt="IPTV Nordic multi-device ecosystem — Stream 4K IPTV on Samsung Smart TV, LG webOS, Apple TV 4K, Amazon Firestick, and TiviMate"
-            class="w-full max-w-4xl mx-auto rounded-3xl border border-white/10 shadow-2xl"
+        <!-- Visual Multi-Device Ecosystem -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+          <img
+            src="/images/nordisk-iptv-devices.svg"
+            alt="IPTV Nordic multi-device ecosystem for Samsung Smart TV, LG webOS, Apple TV 4K, Amazon Firestick, and TiviMate"
+            class="w-full rounded-3xl border border-white/10 shadow-2xl"
+            width="900"
+            height="500"
+            loading="lazy"
+          />
+          <img
+            src="/images/iptv-nordic-map-servers.svg"
+            alt="IPTV Nordic Scandinavian network coverage across Sweden, Norway, Denmark, and Finland"
+            class="w-full rounded-3xl border border-white/10 shadow-2xl"
             width="900"
             height="500"
             loading="lazy"
           />
         </div>
 
-        <!-- Edge Server Network Map with Keyword-Rich Alt Text -->
-        <div class="mb-14 text-center">
-          <img 
-            src="/images/iptv-nordic-map-servers.svg" 
-            alt="IPTV Nordic Scandinavian low-latency edge server map across Stockholm, Oslo, Copenhagen, and Helsinki"
-            class="w-full max-w-4xl mx-auto rounded-3xl border border-white/10 shadow-2xl"
-            width="900"
-            height="500"
-            loading="lazy"
-          />
-        </div>
-
-        <!-- 3 In-Depth Strategic Pillars -->
+        <!-- 3 Strategic Pillars -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-gray-300">
           <div class="p-6 rounded-2xl bg-surface border border-white/10">
             <div class="w-10 h-10 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary mb-4">
               <Zap class="w-5 h-5" />
             </div>
-            <h4 class="text-base font-bold text-white mb-2">Zero-Buffer Nordic Edge Network</h4>
+            <h4 class="text-base font-bold text-white mb-2">Smooth 50/60 FPS Nordic Sports</h4>
             <p class="leading-relaxed text-xs sm:text-sm text-gray-400">
-              By placing caching nodes directly at IXPs in Stockholm, Oslo, Copenhagen, and Helsinki, <strong>nordic iptv</strong> streams travel through optimized fiber backbones. This results in under 5ms ping and eliminates annoying buffering wheels during prime time.
+              High-framerate HEVC streams tuned for fast-paced Scandinavian sports — from Allsvenskan and Eliteserien to SHL hockey, Liiga, and UEFA Champions League.
             </p>
           </div>
 
@@ -335,19 +235,19 @@ import { ShieldCheck, Zap, Tv, CheckCircle2, Sparkles, Server, Globe, Cpu } from
             <div class="w-10 h-10 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary mb-4">
               <Globe class="w-5 h-5" />
             </div>
-            <h4 class="text-base font-bold text-white mb-2">Unrestricted Global Expat Freedom</h4>
+            <h4 class="text-base font-bold text-white mb-2">Watch Nordic TV Abroad</h4>
             <p class="leading-relaxed text-xs sm:text-sm text-gray-400">
-              Nordic citizens living or traveling abroad often encounter frustrating geo-blocks. With <strong>nordisk iptv</strong> from IPTV Nordic, you can access your native Scandinavian news, drama series, and live domestic football leagues anywhere on the planet with zero VPN restrictions.
+              Traveling or living in Spain, Thailand, the UK, or the US? Access your Scandinavian channels anywhere without geo-blocking. <a href="/guides/watch-swedish-tv-abroad/" class="text-secondary hover:underline">Read our expat guide →</a>
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-surface border border-white/10">
-            <div class="w-10 h-10 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary mb-4">
-              <ShieldCheck class="w-5 h-5 text-emerald-400" />
+            <div class="w-10 h-10 rounded-xl bg-secondary/15 flex items-center justify-center text-emerald-400 mb-4">
+              <ShieldCheck class="w-5 h-5" />
             </div>
-            <h4 class="text-base font-bold text-white mb-2">Strict 24-Hour Consumer Protection</h4>
+            <h4 class="text-base font-bold text-white mb-2">Free 24h Trial &amp; Refund Guarantee</h4>
             <p class="leading-relaxed text-xs sm:text-sm text-gray-400">
-              We operate transparently. If our service does not meet your high standards within the first 24 hours of ordering, our dedicated team will instantly refund your transaction with zero questions asked.
+              Test IPTV Nordic on your own TV or streaming box for 24 hours before paying. Paid plans are also backed by our <a href="/refund/" class="text-secondary hover:underline">24-hour money-back policy</a>.
             </p>
           </div>
         </div>
@@ -355,42 +255,79 @@ import { ShieldCheck, Zap, Tv, CheckCircle2, Sparkles, Server, Globe, Cpu } from
       </div>
     </section>
 
-    <!-- 2. Features Grid -->
+    <!-- 4. Features Grid -->
     <FeatureGrid />
 
-    <!-- 3. Pricing Cards (12-Month Plan First) -->
+    <!-- 5. Pricing Cards -->
     <PricingCard />
 
-    <!-- 4. Referral Banner -->
+    <!-- 6. Referral Banner -->
     <ReferralBanner />
 
-    <!-- 5. Testimonials & User Reviews -->
+    <!-- 7. Customer Testimonials -->
     <UserReviewsSection />
 
-    <!-- 6. How It Works (Process Steps) -->
+    <!-- 8. How It Works -->
     <ProcessSteps />
 
-    <!-- 7. Supported Devices -->
+    <!-- 9. Supported Devices -->
     <SupportedDevices />
 
-    <!-- 8. Regional Nordic Cities -->
+    <!-- 10. Nordic Country Guides -->
     <CitiesList />
 
-    <!-- 9. Contact Section -->
+    <!-- 11. Popular Setup Guides & Comparisons (Internal Link Hub) -->
+    <section class="py-16 md:py-20 bg-[#06060B] border-t border-white/5" aria-label="Popular IPTV Setup Guides">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-3">
+              <BookOpen class="w-3.5 h-3.5" />
+              <span>Technical Knowledge Base</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Popular Setup Guides &amp; Comparisons</h2>
+          </div>
+          <a href="/guides/" class="text-sm font-bold text-secondary hover:underline inline-flex items-center gap-1.5">
+            <span>Browse All Guides</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {featuredResources.map((item) => (
+            <a
+              href={item.href}
+              class="glass-card rounded-2xl p-5 border border-white/10 hover:border-secondary/50 transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full border border-secondary/20">
+                  {item.tag}
+                </span>
+                <h3 class="text-base font-bold text-white group-hover:text-secondary transition-colors mt-3 mb-2">
+                  {item.title}
+                </h3>
+              </div>
+              <span class="text-xs font-semibold text-gray-400 group-hover:text-secondary inline-flex items-center gap-1 mt-2">
+                <span>Read Tutorial</span>
+                <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Contact Section -->
     <ContactForm />
 
-    <!-- 10. Frequently Asked Questions -->
-    <FAQSection />
+    <!-- 13. Frequently Asked Questions (with FAQPage Schema) -->
+    <FAQSection includeSchema={true} />
 
-    <!-- 11. Final Conversion CTA -->
+    <!-- 14. Final CTA -->
     <CTASection />
   </main>
 
   <Footer />
-  
-  <!-- Interactive Engagement Widgets -->
   <FloatingWhatsApp />
   <ExitPopup />
-  <GroupsPopup />
-  <SocialPopup />
 </Layout>

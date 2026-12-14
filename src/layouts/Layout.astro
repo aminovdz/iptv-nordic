@@ -1,5 +1,5 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
+import BaseHead, { type HreflangAlternate } from '../components/BaseHead.astro';
 
 interface Props {
   title: string;
@@ -8,6 +8,9 @@ interface Props {
   keywords?: string;
   canonicalUrl?: string;
   lang?: string;
+  noindex?: boolean;
+  alternates?: HreflangAlternate[];
+  ogType?: 'website' | 'article';
   schema?: Record<string, any> | Record<string, any>[];
 }
 
@@ -15,30 +18,31 @@ const {
   title,
   description,
   image = '/images/nordic-hero-og.jpg',
-  keywords = 'iptv nordic, nordic iptv, nordisk iptv, iptv scandinavia, smart iptv nordic, bästa iptv sverige, iptv norge',
+  keywords,
   canonicalUrl,
   lang = 'en',
+  noindex = false,
+  alternates = [],
+  ogType = 'website',
   schema
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvnordic.club';
-const pageUrl = canonicalUrl || Astro.url.href;
 
-// 1. Organization & Service Entity
+// Clean global Organization & WebSite entities (no sitewide self-serving Product/AggregateRating spam)
 const organizationEntity = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
   "name": "IPTV Nordic",
-  "url": siteUrl,
-  "logo": `${siteUrl}/favicon.svg`,
+  "url": `${siteUrl}/`,
+  "logo": `${siteUrl}/images/nordic-hero-og.jpg`,
   "email": "contact@iptvnordic.club",
   "contactPoint": [
     {
       "@type": "ContactPoint",
       "telephone": "+1-803-658-2620",
-      "contactType": "customer service",
-      "availableLanguage": ["English", "Swedish", "Norwegian", "Danish", "Finnish"],
-      "contactOption": "TollFree"
+      "contactType": "customer support",
+      "availableLanguage": ["English", "Swedish", "Norwegian", "Danish", "Finnish"]
     }
   ],
   "sameAs": [
@@ -47,11 +51,10 @@ const organizationEntity = {
   ]
 };
 
-// 2. WebSite Entity
 const websiteEntity = {
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
-  "url": siteUrl,
+  "url": `${siteUrl}/`,
   "name": "IPTV Nordic",
   "publisher": {
     "@id": `${siteUrl}/#organization`
@@ -59,78 +62,20 @@ const websiteEntity = {
   "inLanguage": lang === 'sv' ? 'sv-SE' : 'en-US'
 };
 
-// 3. Product & Multi-Tier Pricing Entity
-const productEntity = {
-  "@type": "Product",
-  "@id": `${siteUrl}/#product`,
-  "name": "IPTV Nordic Premium Subscription",
-  "description": "Premium 4K Ultra HD Scandinavian IPTV streaming service with 60 FPS sports, anti-freeze technology, full EPG guides, and 24-hour money-back guarantee.",
-  "brand": {
-    "@type": "Brand",
-    "name": "IPTV Nordic"
-  },
-  "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "EUR",
-    "lowPrice": "8.00",
-    "highPrice": "55.00",
-    "offerCount": "4",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "12 Months VIP Pass (1 Month Free Bonus)",
-        "price": "55.00",
-        "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock",
-        "url": `${siteUrl}/#pricing`
-      },
-      {
-        "@type": "Offer",
-        "name": "6 Months Subscription",
-        "price": "30.00",
-        "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock",
-        "url": `${siteUrl}/#pricing`
-      },
-      {
-        "@type": "Offer",
-        "name": "3 Months Subscription",
-        "price": "20.00",
-        "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock",
-        "url": `${siteUrl}/#pricing`
-      },
-      {
-        "@type": "Offer",
-        "name": "1 Month Subscription",
-        "price": "8.00",
-        "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock",
-        "url": `${siteUrl}/#pricing`
-      }
-    ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "14850",
-    "bestRating": "5",
-    "worstRating": "1"
-  }
-};
-
-// Compile all structured data objects purely on the SERVER side
-const graphItems: any[] = [organizationEntity, websiteEntity, productEntity];
+const graphItems: any[] = [organizationEntity, websiteEntity];
 
 if (schema) {
+  const pushClean = (item: Record<string, any>) => {
+    const { ['@context']: _ctx, ...rest } = item;
+    graphItems.push(rest);
+  };
+
   if (Array.isArray(schema)) {
-    graphItems.push(...schema);
+    schema.forEach(pushClean);
+  } else if (schema['@graph'] && Array.isArray(schema['@graph'])) {
+    schema['@graph'].forEach(pushClean);
   } else {
-    if (schema['@graph'] && Array.isArray(schema['@graph'])) {
-      graphItems.push(...schema['@graph']);
-    } else {
-      graphItems.push(schema);
-    }
+    pushClean(schema);
   }
 }
 
@@ -143,16 +88,21 @@ const serverStructuredData = {
 <!doctype html>
 <html lang={lang} class="scroll-smooth dark overflow-x-hidden w-full max-w-full">
   <head>
-    <BaseHead 
-      title={title} 
-      description={description} 
-      image={image} 
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
       keywords={keywords}
       canonicalUrl={canonicalUrl}
+      lang={lang}
+      noindex={noindex}
+      alternates={alternates}
+      ogType={ogType}
     />
-    
-    <!-- Server-Side Executed Schema.org JSON-LD -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(serverStructuredData)} />
+
+    {!noindex && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(serverStructuredData)} />
+    )}
   </head>
   <body class="bg-[#06060b] text-gray-100 antialiased selection:bg-secondary selection:text-black min-h-screen flex flex-col font-sans overflow-x-hidden w-full max-w-full relative">
     <slot />
@@ -182,7 +132,6 @@ const serverStructuredData = {
     --color-border-glow: var(--color-border-glow);
   }
 
-  /* Universal Responsive Safety Resets */
   *, *::before, *::after {
     box-sizing: border-box;
     max-width: 100%;
@@ -207,7 +156,6 @@ const serverStructuredData = {
     vertical-align: middle;
   }
 
-  /* Fluid typography and card styling */
   .glass-card {
     background: rgba(14, 14, 24, 0.75);
     backdrop-filter: blur(12px);
@@ -226,7 +174,6 @@ const serverStructuredData = {
     backdrop-filter: blur(16px);
   }
 
-  /* Mobile scrollbar prevention */
   pre, code, table {
     max-width: 100%;
     word-break: break-word;

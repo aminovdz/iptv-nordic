@@ -1,7 +1,43 @@
 ---
-import { Tv, Smartphone, Monitor, Cpu, Radio, Check, ArrowRight } from 'lucide-astro';
+import { Tv, Smartphone, Monitor, Cpu, ArrowRight } from 'lucide-astro';
 
-const devices = [
+interface Props {
+  lang?: 'en' | 'sv';
+}
+
+const { lang = 'en' } = Astro.props;
+const isSv = lang === 'sv';
+
+const devices = isSv ? [
+  {
+    icon: Tv,
+    category: "Smart TV",
+    items: "Samsung (Tizen OS), LG (webOS), Sony, Philips & Android TV",
+    apps: "TiviMate, IBO Player, Smart IPTV, IPTV Smarters",
+    highlight: "4K HDR"
+  },
+  {
+    icon: Cpu,
+    category: "Streamingboxar & Stickor",
+    items: "Apple TV 4K, Amazon Firestick 4K Max, Nvidia Shield, Formuler Z11, MAG",
+    apps: "TiviMate Premium, UHF, IPTVX, MYTVOnline3",
+    highlight: "Plug & Play"
+  },
+  {
+    icon: Smartphone,
+    category: "Mobil & Surfplatta",
+    items: "iPhone, iPad (iOS) samt Android-mobiler & surfplattor",
+    apps: "UHF, GSE Smart IPTV, IPTV Smarters, VLC",
+    highlight: "På Resan"
+  },
+  {
+    icon: Monitor,
+    category: "Dator & Webb",
+    items: "Windows 10/11, macOS (Apple Silicon & Intel), Linux",
+    apps: "IPTV Smarters PC, VLC Media Player, Kodi",
+    highlight: "Flexibelt"
+  }
+] : [
   {
     icon: Tv,
     category: "Smart TVs",
@@ -12,22 +48,22 @@ const devices = [
   {
     icon: Cpu,
     category: "Streaming Sticks & Boxes",
-    items: "Amazon Firestick 4K Max, Apple TV 4K, Nvidia Shield, MAG 322/424, Formuler Z",
-    apps: "TiviMate Premium, XCIPTV, OTT Navigator, Stalker Portal",
+    items: "Amazon Firestick 4K Max, Apple TV 4K, Nvidia Shield, MAG 322/424, Formuler Z11",
+    apps: "TiviMate Premium, UHF, IPTVX, MYTVOnline3, Stalker Portal",
     highlight: "Plug & Play"
   },
   {
     icon: Smartphone,
     category: "Mobile & Tablets",
     items: "Apple iOS (iPhone & iPad), Android Smartphones & Tablets",
-    apps: "GSE Smart IPTV, IPTV Smarters, VLC Player, 247 IPTV",
+    apps: "UHF, GSE Smart IPTV, IPTV Smarters, VLC Player",
     highlight: "Stream on the Go"
   },
   {
     icon: Monitor,
     category: "Computers & Web",
-    items: "Windows 10 / 11, macOS (Intel & Apple Silicon M-Series), Linux, Browser Web Player",
-    apps: "IPTV Smarters Pro PC, VLC Media Player, PotPlayer",
+    items: "Windows 10 / 11, macOS (Intel & Apple Silicon), Linux",
+    apps: "IPTV Smarters Pro PC, VLC Media Player, Kodi",
     highlight: "Multi-Screen"
   }
 ];
@@ -36,33 +72,36 @@ const players = [
   "TiviMate",
   "IPTV Smarters Pro",
   "IBO Player",
-  "XCIPTV",
+  "UHF (Apple TV)",
+  "IPTVX",
   "GSE Smart IPTV",
-  "Smart IPTV (SIPTV)",
-  "NET IPTV",
-  "SS IPTV",
+  "MYTVOnline3",
+  "XCIPTV",
   "Stalker Portal",
   "VLC Media Player"
 ];
 ---
 
-<section id="devices" class="py-20 md:py-28 relative bg-[#06060B]" aria-label="Supported Devices">
+<section id="devices" class="py-20 md:py-28 relative bg-[#06060B]" aria-label={isSv ? "Enheter som stöds" : "Supported Devices"}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    
-    <!-- Header -->
     <div class="text-center max-w-3xl mx-auto mb-16">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
-        Universal Compatibility
+        {isSv ? "Kompatibel med Alla Enheter" : "Universal Compatibility"}
       </div>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
-        Watch on Any Screen, <span class="text-secondary">Anywhere in the World</span>
+        {isSv ? (
+          <>Titta på Valfri Skärm, <span class="text-secondary">Var du Än Är</span></>
+        ) : (
+          <>Watch on Any Screen, <span class="text-secondary">Anywhere in the World</span></>
+        )}
       </h2>
       <p class="text-base sm:text-lg text-gray-300">
-        IPTV Nordic seamlessly connects with your favorite applications and streaming hardware with zero restrictions.
+        {isSv
+          ? "IPTV Nordic fungerar smidigt med dina favoritappar via M3U-spellista eller Xtream Codes API."
+          : "IPTV Nordic seamlessly connects with your favorite applications and streaming hardware via M3U or Xtream Codes API."}
       </p>
     </div>
 
-    <!-- Device Categories Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
       {devices.map((d) => {
         const Icon = d.icon;
@@ -83,7 +122,9 @@ const players = [
             </div>
 
             <div class="pt-3 border-t border-white/5">
-              <span class="text-[11px] font-bold text-gray-400 block mb-1">Recommended Apps:</span>
+              <span class="text-[11px] font-bold text-gray-400 block mb-1">
+                {isSv ? "Rekommenderade Appar:" : "Recommended Apps:"}
+              </span>
               <p class="text-xs text-gray-300 font-medium">{d.apps}</p>
             </div>
           </div>
@@ -91,12 +132,17 @@ const players = [
       })}
     </div>
 
-    <!-- Compatible Player Tags Strip -->
     <div class="p-8 rounded-2xl bg-[#0e0e18] border border-white/10">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
-          <h4 class="text-base font-bold text-white mb-1">Supports All Industry-Standard IPTV Players</h4>
-          <p class="text-xs text-gray-400">Compatible with both M3U Playlist URLs and Xtream Codes API protocols.</p>
+          <h4 class="text-base font-bold text-white mb-1">
+            {isSv ? "Stöder Alla Ledande IPTV-Spelare" : "Supports All Industry-Standard IPTV Players"}
+          </h4>
+          <p class="text-xs text-gray-400">
+            {isSv
+              ? "Kompatibel med både M3U-spellistor och Xtream Codes API."
+              : "Compatible with both M3U Playlist URLs and Xtream Codes API protocols."}
+          </p>
         </div>
 
         <div class="flex flex-wrap gap-2 justify-center md:justify-end">
@@ -109,16 +155,18 @@ const players = [
       </div>
     </div>
 
-    <!-- Link to Setup Tutorials -->
     <div class="mt-8 text-center">
-      <a 
-        href="/guides" 
+      <a
+        href="/guides/"
         class="inline-flex items-center gap-2 text-sm font-bold text-secondary hover:underline"
       >
-        <span>View Step-by-Step Installation Guides for Firestick, Smart TV & Apple TV</span>
+        <span>
+          {isSv
+            ? "Läs Våra Installationsguider för Firestick, Smart TV & Apple TV"
+            : "View Step-by-Step Installation Guides for Firestick, Smart TV & Apple TV"}
+        </span>
         <ArrowRight class="w-4 h-4" />
       </a>
     </div>
-
   </div>
 </section>

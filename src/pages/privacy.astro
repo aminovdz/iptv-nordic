@@ -4,6 +4,7 @@ import StickyHeader from '../components/StickyHeader.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { ShieldCheck, Lock, Eye, FileText, CheckCircle2 } from 'lucide-astro';
+import { getLegalLastRevised } from '../utils/date';
 ---
 
 <Layout 
@@ -25,7 +26,7 @@ import { ShieldCheck, Lock, Eye, FileText, CheckCircle2 } from 'lucide-astro';
           Privacy Policy
         </h1>
         <p class="text-sm text-gray-400">
-          Last updated: August 18, 2026 • Effective immediately for all visitors and subscribers of <strong class="text-white">iptvnordic.club</strong>.
+          Last updated: {getLegalLastRevised("August 18")} • Effective immediately for all visitors and subscribers of <strong class="text-white">iptvnordic.club</strong>.
         </p>
       </div>
 

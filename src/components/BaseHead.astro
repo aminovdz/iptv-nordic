@@ -1,23 +1,51 @@
 ---
+export interface HreflangAlternate {
+  lang: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   description: string;
   image?: string;
   keywords?: string;
   canonicalUrl?: string;
+  lang?: string;
+  noindex?: boolean;
+  alternates?: HreflangAlternate[];
+  ogType?: 'website' | 'article';
 }
 
 const {
   title,
   description,
   image = '/images/nordic-hero-og.jpg',
-  keywords = 'iptv nordic, nordic iptv, nordisk iptv, iptv scandinavia, smart iptv nordic, iptv sverige, iptv norge',
+  keywords,
   canonicalUrl,
+  lang = 'en',
+  noindex = false,
+  alternates = [],
+  ogType = 'website',
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvnordic.club';
-const currentCanonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href;
+
+// Clean pathname: strip query params & ensure strict trailing slash alignment
+let cleanPath = Astro.url.pathname.split('?')[0];
+if (!cleanPath.endsWith('/') && !cleanPath.includes('.')) {
+  cleanPath = `${cleanPath}/`;
+}
+
+const computedCanonical = `${siteUrl}${cleanPath}`;
+const currentCanonical = canonicalUrl
+  ? (canonicalUrl.endsWith('/') || canonicalUrl.includes('.') ? canonicalUrl : `${canonicalUrl}/`)
+  : computedCanonical;
+
 const ogImage = image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
+const ogLocale = lang === 'sv' ? 'sv_SE' : 'en_US';
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 
 <!-- Global Metadata -->
@@ -26,20 +54,23 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image.startsWith
 <meta name="theme-color" content="#06060B" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Custom Brand Favicons (Zero Default Astro Assets) -->
+<!-- Brand Favicons -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
 <link rel="mask-icon" href="/favicon.svg" color="#00E5FF" />
 
-<!-- Canonical URL -->
-<link rel="canonical" href={currentCanonical} />
+<!-- Canonical & Hreflang -->
+{!noindex && <link rel="canonical" href={currentCanonical} />}
+{alternates.map((alt) => (
+  <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+))}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
-<meta name="title" content={title} />
 <meta name="description" content={description} />
-<meta name="keywords" content={keywords} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+{keywords && <meta name="keywords" content={keywords} />}
+<meta name="robots" content={robotsContent} />
 
 <!-- Google Fonts Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,20 +78,19 @@ const ogImage = image.startsWith('http') ? image : `${siteUrl}${image.startsWith
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content="IPTV Nordic" />
 <meta property="og:url" content={currentCanonical} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="sv_SE" />
-<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={ogLocale} />
 
 <!-- Twitter / X -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:site" content="@iptvnordic" />
-<meta property="twitter:url" content={currentCanonical} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={currentCanonical} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />

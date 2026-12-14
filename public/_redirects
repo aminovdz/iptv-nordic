@@ -1,0 +1,50 @@
+# Consolidated duplicate landing pages
+/landing-v2 / 301
+/landing-v2/ / 301
+/landing-v3 / 301
+/landing-v3/ / 301
+
+# Consolidated Swedish cannibalizing page
+/nordisk-iptv /sv/ 301
+/nordisk-iptv/ /sv/ 301
+
+# Legacy livescore path to evergreen sports guide
+/livescore /sports/ 301
+/livescore/ /sports/ 301
+
+# Renamed placeholder guide slugs
+/guides/keyword-1 /guides/nordisk-iptv-guide/ 301
+/guides/keyword-1/ /guides/nordisk-iptv-guide/ 301
+/guides/keyword-2 /guides/smart-iptv-nordic-setup/ 301
+/guides/keyword-2/ /guides/smart-iptv-nordic-setup/ 301
+/guides/keyword-3 /guides/iptv-scandinavia-guide/ 301
+/guides/keyword-3/ /guides/iptv-scandinavia-guide/ 301
+
+# Consolidated city doorway pages -> 4 Nordic country hubs
+/locations/stockholm /locations/sweden/ 301
+/locations/stockholm/ /locations/sweden/ 301
+/locations/goteborg /locations/sweden/ 301
+/locations/goteborg/ /locations/sweden/ 301
+/locations/malmo /locations/sweden/ 301
+/locations/malmo/ /locations/sweden/ 301
+/locations/uppsala /locations/sweden/ 301
+/locations/uppsala/ /locations/sweden/ 301
+/locations/vasteras /locations/sweden/ 301
+/locations/vasteras/ /locations/sweden/ 301
+
+/locations/oslo /locations/norway/ 301
+/locations/oslo/ /locations/norway/ 301
+/locations/bergen /locations/norway/ 301
+/locations/bergen/ /locations/norway/ 301
+/locations/trondheim /locations/norway/ 301
+/locations/trondheim/ /locations/norway/ 301
+
+/locations/copenhagen /locations/denmark/ 301
+/locations/copenhagen/ /locations/denmark/ 301
+/locations/aarhus /locations/denmark/ 301
+/locations/aarhus/ /locations/denmark/ 301
+
+/locations/helsinki /locations/finland/ 301
+/locations/helsinki/ /locations/finland/ 301
+/locations/tampere /locations/finland/ 301
+/locations/tampere/ /locations/finland/ 301

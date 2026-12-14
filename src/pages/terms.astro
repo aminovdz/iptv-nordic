@@ -4,6 +4,7 @@ import StickyHeader from '../components/StickyHeader.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { Scale, CheckCircle2, AlertCircle, FileCheck, Zap } from 'lucide-astro';
+import { getLegalLastRevised } from '../utils/date';
 ---
 
 <Layout 
@@ -25,7 +26,7 @@ import { Scale, CheckCircle2, AlertCircle, FileCheck, Zap } from 'lucide-astro';
           Terms of Service
         </h1>
         <p class="text-sm text-gray-400">
-          Last revised: August 18, 2026 • By subscribing to or accessing <strong class="text-white">iptvnordic.club</strong>, you agree to the following terms.
+          Last revised: {getLegalLastRevised("August 18")} • By subscribing to or accessing <strong class="text-white">iptvnordic.club</strong>, you agree to the following terms.
         </p>
       </div>
 
@@ -68,7 +69,7 @@ import { Scale, CheckCircle2, AlertCircle, FileCheck, Zap } from 'lucide-astro';
             4. 24-Hour Refund Limitation Clause
           </h2>
           <p>
-            All refund requests are strictly governed by our <a href="/refund" class="text-secondary underline font-bold">24-Hour Refund Policy</a>. Due to the immediate delivery of digital server access credentials, refund requests submitted after the initial 24 hours from purchase will not be honored.
+            All refund requests are strictly governed by our <a href="/refund/" class="text-secondary underline font-bold">24-Hour Refund Policy</a>. Due to the immediate delivery of digital server access credentials, refund requests submitted after the initial 24 hours from purchase will not be honored.
           </p>
         </section>
 

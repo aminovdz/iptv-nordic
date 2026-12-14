@@ -1,144 +1,147 @@
 ---
-import { Play, Trophy, Activity, ArrowRight, Sparkles } from 'lucide-astro';
+import { Trophy, ArrowRight, Tv, Zap } from 'lucide-astro';
 
-const matches = [
+interface Props {
+  lang?: 'en' | 'sv';
+  title?: string;
+  subtitle?: string;
+}
+
+const { lang = 'en', title, subtitle } = Astro.props;
+const isSv = lang === 'sv';
+
+const leagues = [
   {
-    league: "Eredivisie",
-    home: "Ajax",
-    away: "PSV Eindhoven",
-    score: "2 - 1",
-    status: "LIVE 74'",
-    isLive: true,
-    flag: "🇳🇱"
+    id: "allsvenskan",
+    name: "Allsvenskan",
+    region: isSv ? "Sverige • Fotboll" : "Sweden • Football",
+    flag: "🇸🇪",
+    channels: "Max / TV4 Fotboll",
+    quality: "4K / 60 FPS",
   },
   {
-    league: "Allsvenskan",
-    home: "Malmö FF",
-    away: "AIK Stockholm",
-    score: "3 - 0",
-    status: "FT",
-    isLive: false,
-    flag: "🇸🇪"
+    id: "eliteserien",
+    name: "Eliteserien",
+    region: isSv ? "Norge • Fotboll" : "Norway • Football",
+    flag: "🇳🇴",
+    channels: "TV2 Sport Premium",
+    quality: "Full HD 60 FPS",
   },
   {
-    league: "Eliteserien",
-    home: "Bodø/Glimt",
-    away: "Rosenborg BK",
-    score: "1 - 1",
-    status: "LIVE 62'",
-    isLive: true,
-    flag: "🇳🇴"
+    id: "superliga",
+    name: "Superligaen",
+    region: isSv ? "Danmark • Fotboll" : "Denmark • Football",
+    flag: "🇩🇰",
+    channels: "Viaplay / TV3+",
+    quality: "Full HD 60 FPS",
   },
   {
-    league: "Superliga",
-    home: "FC København",
-    away: "Brøndby IF",
-    score: "2 - 2",
-    status: "FT",
-    isLive: false,
-    flag: "🇩🇰"
+    id: "shl-hockey",
+    name: "SHL & Liiga",
+    region: isSv ? "Sverige & Finland • Ishockey" : "Sweden & Finland • Ice Hockey",
+    flag: "🏒",
+    channels: "TV4 Hockey / MTV Katsomo",
+    quality: "60 FPS Smooth",
   },
   {
-    league: "UEFA Champions League",
-    home: "Real Madrid",
-    away: "Manchester City",
-    score: "vs",
-    status: "Tonight 21:00",
-    isLive: false,
-    flag: "🏆"
+    id: "champions-league",
+    name: "UEFA Champions League",
+    region: isSv ? "Europa • Fotboll" : "Europe • Football",
+    flag: "🏆",
+    channels: "Viaplay 4K / TNT Sports",
+    quality: "4K UHD HDR",
   },
   {
-    league: "Eredivisie",
-    home: "Feyenoord",
-    away: "AZ Alkmaar",
-    score: "vs",
-    status: "Tomorrow 18:45",
-    isLive: false,
-    flag: "🇳🇱"
-  }
+    id: "premier-league",
+    name: "Premier League",
+    region: isSv ? "England • Fotboll" : "England • Football",
+    flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    channels: "Viaplay Premier League",
+    quality: "4K UHD 60 FPS",
+  },
+  {
+    id: "f1-motorsport",
+    name: "Formula 1 & Winter Sports",
+    region: isSv ? "Motorsport & Skidor" : "Motorsport & Skiing",
+    flag: "🏁",
+    channels: "V Sport Motor / NRK / SVT",
+    quality: "60 FPS Low Latency",
+  },
+  {
+    id: "la-liga-serie-a",
+    name: "La Liga, Serie A & Bundesliga",
+    region: isSv ? "Europa • Toppligor" : "Europe • Top Leagues",
+    flag: "⚽",
+    channels: "TV4 Play+ / Viaplay",
+    quality: "Full HD & 4K",
+  },
 ];
 ---
 
-<section class="py-16 relative bg-[#080812]" aria-label="Live Matchday Scores">
+<section
+  id="sports-coverage"
+  class="py-12 sm:py-16 relative bg-[#070710] border-y border-white/10"
+  aria-label={isSv ? "Nordisk och europeisk sporttäckning" : "Nordic and European Sports Coverage"}
+>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    
-    <!-- Section Header -->
-    <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 gap-4">
+    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-8">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-2">
-          <Activity class="w-3.5 h-3.5 animate-pulse" />
-          <span>Live Match Center</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-2.5">
+          <Trophy class="w-3.5 h-3.5" />
+          <span>{isSv ? "60 FPS Sportpaket" : "60 FPS Sports Lineup"}</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-          Live Scandinavian & European <span class="text-secondary">Sports Fixtures</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          {title || (
+            isSv ? (
+              <>Nordiska &amp; Europeiska <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Sportligor i 4K</span></>
+            ) : (
+              <>Scandinavian &amp; European <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Sports Leagues in 4K</span></>
+            )
+          )}
         </h2>
         <p class="text-xs sm:text-sm text-gray-400 mt-1">
-          Stream all matches in 4K Ultra HD @ 60 FPS with zero lag or regional blackouts.
+          {subtitle || (
+            isSv
+              ? "Hög bildfrekvens (60 FPS) och tidssynkad nordisk EPG för fotboll, ishockey, skidor och motorsport."
+              : "High-framerate 60 FPS broadcasts with synchronized Nordic EPG schedules across football, ice hockey, skiing, and motorsport."
+          )}
         </p>
       </div>
 
-      <a 
-        href="#pricing" 
-        class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-secondary hover:underline"
+      <a
+        href="/sports/"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface hover:bg-white/10 text-white font-bold text-xs sm:text-sm border border-white/15 hover:border-secondary/50 shadow-md transition-all shrink-0 group"
       >
-        <span>Get Instant Pass to Watch Live</span>
-        <ArrowRight class="w-4 h-4" />
+        <Tv class="w-4 h-4 text-secondary" />
+        <span>{isSv ? "Utforska Sportguiden" : "View Full Sports Guide"}</span>
+        <ArrowRight class="w-4 h-4 text-secondary group-hover:translate-x-1 transition-transform" />
       </a>
     </div>
 
-    <!-- Match Scores Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {matches.map((m) => (
-        <div class="glass-card rounded-2xl p-5 border border-white/10 hover:border-secondary/40 transition-all duration-300 group">
-          
-          <!-- Card Header -->
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/5 text-xs">
-            <span class="font-bold text-gray-300 flex items-center gap-1.5">
-              <span>{m.flag}</span>
-              <span>{m.league}</span>
-            </span>
-            <span class={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${
-              m.isLive 
-                ? 'bg-red-600/20 text-red-400 border border-red-500/30 animate-pulse' 
-                : 'bg-white/5 text-gray-400'
-            }`}>
-              {m.status}
-            </span>
-          </div>
-
-          <!-- Teams & Score Display -->
-          <div class="flex items-center justify-between my-2">
-            <div class="space-y-2 flex-1">
-              <p class="text-sm font-bold text-white group-hover:text-secondary transition-colors truncate">
-                {m.home}
-              </p>
-              <p class="text-sm font-bold text-white group-hover:text-secondary transition-colors truncate">
-                {m.away}
-              </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {leagues.map((league) => (
+        <a
+          href={`/sports/#${league.id}`}
+          class="rounded-2xl p-4 sm:p-5 bg-[#0e0e18]/90 hover:bg-[#141428] border border-white/10 hover:border-secondary/50 transition-all duration-300 flex flex-col justify-between group"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-2xl" aria-hidden="true">{league.flag}</span>
+              <span class="px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary text-[10px] font-bold uppercase tracking-wider">
+                {league.quality}
+              </span>
             </div>
-
-            <div class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-center ml-3 shrink-0">
-              <span class="text-base font-black text-white font-mono tracking-wider">{m.score}</span>
-            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-secondary transition-colors mb-1">
+              {league.name}
+            </h3>
+            <p class="text-xs text-gray-400 mb-3">{league.region}</p>
           </div>
-
-          <!-- Bottom Watch CTA -->
-          <div class="pt-3 mt-3 border-t border-white/5 flex items-center justify-between text-[11px]">
-            <span class="text-gray-400">Stream in Ultra HD 4K</span>
-            <a 
-              href="https://wa.me/18036582620?text=Hi%2C%20I%20want%20to%20watch%20live%20sports%20with%20IPTV%20Nordic"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-secondary font-bold hover:underline flex items-center gap-1"
-            >
-              <span>Watch Live</span>
-              <Play class="w-3 h-3 fill-secondary" />
-            </a>
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-400">
+            <span class="truncate pr-2 font-mono">{league.channels}</span>
+            <Zap class="w-3.5 h-3.5 text-secondary shrink-0" />
           </div>
-
-        </div>
+        </a>
       ))}
     </div>
-
   </div>
 </section>

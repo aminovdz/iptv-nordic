@@ -1,5 +1,6 @@
 ---
 import { Play, ShieldCheck, Zap, Star, Sparkles, Tv, CheckCircle2, ArrowRight, MessageSquare, Flame } from 'lucide-astro';
+import { currentYear } from '../utils/date';
 
 interface Props {
   headline?: string;
@@ -40,7 +41,7 @@ const defaultDescription = cityName
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
           </span>
           <span class="text-xs font-semibold text-gray-200 tracking-wide">
-            #1 Rated Scandinavian IPTV Network • 2026 Edition
+            #1 Rated Scandinavian IPTV Network • {currentYear} Edition
           </span>
         </div>
 

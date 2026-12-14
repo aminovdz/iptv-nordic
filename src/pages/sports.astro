@@ -1,0 +1,256 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import { Trophy, Tv, Zap, ShieldCheck, ArrowRight, MessageSquare, CheckCircle2, Globe } from 'lucide-astro';
+import { currentYear } from '../utils/date';
+
+export const prerender = true;
+
+const leagues = [
+  {
+    id: "allsvenskan",
+    name: "Allsvenskan & Superettan",
+    country: "Sweden",
+    flag: "🇸🇪",
+    sport: "Football",
+    channels: ["Max / Discovery+ SE", "TV4 Fotboll HD", "TV4 Sport Live"],
+    fps: "50/60 FPS Full HD & 4K",
+    notes: "Complete coverage of every Swedish top-flight round, Stockholm derbies, and relegation playoffs with Swedish commentary and synchronized EPG."
+  },
+  {
+    id: "eliteserien",
+    name: "Eliteserien & OBOS-ligaen",
+    country: "Norway",
+    flag: "🇳🇴",
+    sport: "Football",
+    channels: ["TV2 Sport Premium 1–3", "TV2 Play Sport HD", "TV2 Direkte"],
+    fps: "50/60 FPS Full HD",
+    notes: "Follow Bodø/Glimt, Rosenborg, Molde, and Brann live with low-latency Norwegian peering and 7-day catch-up replay."
+  },
+  {
+    id: "superliga",
+    name: "3F Superliga",
+    country: "Denmark",
+    flag: "🇩🇰",
+    sport: "Football",
+    channels: ["TV3+ HD", "TV3 Sport", "Viaplay Sport News DK"],
+    fps: "50/60 FPS Full HD",
+    notes: "Every FC København vs Brøndby derby and championship round match with Danish commentary and full EPG program listings."
+  },
+  {
+    id: "shl-hockey",
+    name: "SHL, HockeyAllsvenskan & Liiga",
+    country: "Sweden & Finland",
+    flag: "🏒",
+    sport: "Ice Hockey",
+    channels: ["TV4 Hockey", "TV4 Sport Live 1–4", "MTV Katsomo Urheilu"],
+    fps: "60 FPS High-Bitrate",
+    notes: "Fast-moving hockey requires smooth motion handling. High-bitrate 50/60 FPS feeds eliminate puck blur on large 4K Smart TVs."
+  },
+  {
+    id: "champions-league",
+    name: "UEFA Champions League & Europa League",
+    country: "Europe",
+    flag: "🏆",
+    sport: "Football",
+    channels: ["Viaplay Ultra HD 4K", "TV4 Sport", "TNT Sports Ultimate 4K"],
+    fps: "4K UHD HDR 60 FPS",
+    notes: "Multi-language audio feeds (Swedish, Norwegian, Danish, Finnish, and English) with load-balanced servers built for peak European matchnights."
+  },
+  {
+    id: "premier-league",
+    name: "English Premier League",
+    country: "United Kingdom",
+    flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    sport: "Football",
+    channels: ["V Sport Premier League 4K", "Viaplay PL 1–5", "Sky Sports Main Event 4K"],
+    fps: "4K UHD 60 FPS",
+    notes: "Nordic studio broadcasts plus native UK 4K feeds for every weekend fixture and midweek matchday."
+  },
+  {
+    id: "f1-motorsport",
+    name: "Formula 1, Cross-Country Skiing & Biathlon",
+    country: "Nordics & Global",
+    flag: "🏁",
+    sport: "Motorsport & Winter Sports",
+    channels: ["V Sport Motor", "SVT1 / SVT2", "NRK1 / Yle TV2"],
+    fps: "50/60 FPS Full HD & 4K",
+    notes: "Uninterrupted coverage of FIS World Cup skiing, biathlon, Formula 1 Grand Prix weekends, and MotoGP."
+  },
+  {
+    id: "la-liga-serie-a",
+    name: "La Liga, Serie A & Bundesliga",
+    country: "Europe",
+    flag: "⚽",
+    sport: "Football",
+    channels: ["TV4 Play+ Sport", "V Sport Football", "V Sport Extra"],
+    fps: "Full HD & 4K",
+    notes: "El Clásico, Der Klassiker, and Serie A matchdays included alongside domestic Nordic competitions in one playlist."
+  }
+];
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://iptvnordic.club/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Nordic Sports Channels & Leagues Guide",
+      "item": "https://iptvnordic.club/sports/"
+    }
+  ]
+};
+---
+
+<Layout
+  title={`Nordic Sports IPTV Guide (${currentYear}) — 4K 60FPS Football, Hockey & Winter Sports | IPTV Nordic`}
+  description={`Explore Scandinavian and European sports leagues on IPTV Nordic in ${currentYear}: Allsvenskan, Eliteserien, Superliga, SHL hockey, Champions League, Premier League, and F1 in 4K 60FPS.`}
+  keywords="iptv nordic sports, allsvenskan iptv, eliteserien iptv, shl hockey iptv, premier league 4k iptv, nordic sports streaming"
+  schema={breadcrumbSchema}
+>
+  <StickyHeader />
+
+  <main class="py-14 sm:py-20 bg-[#06060B] min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <nav aria-label="Breadcrumb" class="mb-8 text-xs text-gray-400">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="hover:text-secondary transition-colors">Home</a></li>
+          <li>/</li>
+          <li class="text-white font-semibold">Sports Coverage Guide</li>
+        </ol>
+      </nav>
+
+      <header class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+          <Trophy class="w-4 h-4" />
+          <span>{currentYear} Scandinavian Sports Broadcast Guide</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+          Nordic &amp; European <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">4K 60FPS Sports Coverage</span>
+        </h1>
+        <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+          A complete breakdown of Scandinavian domestic leagues, European football, ice hockey, and winter sports available through one unified IPTV Nordic playlist — engineered for smooth 50/60 FPS playback.
+        </p>
+      </header>
+
+      <!-- Key Technical Specs for Sports -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <Zap class="w-6 h-6 text-secondary mb-3" />
+          <h2 class="text-base font-bold text-white mb-1.5">50/60 FPS Motion Clarity</h2>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Standard 25/30 FPS streams introduce stutter during fast football passes and SHL hockey pucks. Our sports feeds prioritize native 50/60 FPS encoding.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <Globe class="w-6 h-6 text-secondary mb-3" />
+          <h2 class="text-base font-bold text-white mb-1.5">Multi-Country Commentary</h2>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Switch between Swedish, Norwegian, Danish, Finnish, and English broadcast feeds for major UEFA and Premier League fixtures.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <ShieldCheck class="w-6 h-6 text-emerald-400 mb-3" />
+          <h2 class="text-base font-bold text-white mb-1.5">Test Before Matchday</h2>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Request a 24-hour free trial on your own TV or streaming box to verify picture quality and stability before committing to a plan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Leagues Directory -->
+      <section aria-label="Supported Leagues and Channels" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        {leagues.map((league) => (
+          <article id={league.id} class="glass-card rounded-2xl p-6 border border-white/10 hover:border-secondary/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl" aria-hidden="true">{league.flag}</span>
+                  <div>
+                    <h2 class="text-lg font-extrabold text-white">{league.name}</h2>
+                    <p class="text-xs text-gray-400">{league.country} • {league.sport}</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-secondary/10 border border-secondary/25 text-secondary text-[11px] font-bold shrink-0">
+                  {league.fps}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+                {league.notes}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-white/5">
+              <span class="text-[10px] uppercase tracking-wider font-bold text-gray-400 block mb-2">Typical Broadcast Feeds</span>
+              <div class="flex flex-wrap gap-1.5">
+                {league.channels.map((ch) => (
+                  <span class="text-[11px] font-mono bg-white/5 border border-white/10 px-2 py-0.5 rounded text-secondary">
+                    {ch}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <!-- Setup Tips for Zero-Buffer Matchdays -->
+      <section class="glass-card rounded-3xl p-8 sm:p-10 border border-white/10 mb-14">
+        <h2 class="text-2xl font-extrabold text-white mb-4">Recommended Matchday Setup for Zero Buffering</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-300 mb-6">
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
+            <span>Use wired Cat6 Ethernet on Smart TVs, Apple TV 4K, or Formuler/Shield boxes for sub-10ms ping.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
+            <span>Connect via <a href="/guides/xtream-codes-api-explained/" class="text-secondary hover:underline">Xtream Codes API</a> for faster EPG syncing and 7-day catch-up support.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
+            <span>Set your player buffer to Medium/Large in <a href="/guides/tivimate-setup-guide/" class="text-secondary hover:underline">TiviMate</a> or <a href="/guides/ibo-player-installation/" class="text-secondary hover:underline">IBO Player</a>.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
+            <span>Having router congestion? Follow our <a href="/guides/fix-iptv-buffering/" class="text-secondary hover:underline">5-step buffering troubleshooting guide</a>.</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="/#pricing"
+            class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm shadow-lg hover:brightness-110 transition-all inline-flex items-center gap-2"
+          >
+            <span>View Subscription Plans (€8 – €55)</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+          <a
+            href="https://wa.me/18036582620?text=Hi%2C%20I%20would%20like%20to%20request%20a%2024h%20free%20trial%20for%20Nordic%20sports"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/15 transition-all inline-flex items-center gap-2"
+          >
+            <MessageSquare class="w-4 h-4 text-secondary" />
+            <span>Request 24h Free Trial</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+  <ExitPopup />
+</Layout>

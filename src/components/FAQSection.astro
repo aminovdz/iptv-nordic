@@ -1,6 +1,12 @@
 ---
 import { HelpCircle, ChevronDown, MessageSquare } from 'lucide-astro';
 
+interface Props {
+  includeSchema?: boolean;
+}
+
+const { includeSchema = false } = Astro.props;
+
 const faqs = [
   {
     question: "What is IPTV Nordic and how does Scandinavian streaming work?",
@@ -50,6 +56,10 @@ const faqSchema = {
   }))
 };
 ---
+
+{includeSchema && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}
 
 <section id="faq" class="py-20 md:py-28 relative bg-[#06060B]" aria-label="Frequently Asked Questions">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
