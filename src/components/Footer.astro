@@ -1,5 +1,5 @@
 ---
-import { Tv, Mail, MessageSquare, Send, MapPin, Globe, ArrowUpRight } from 'lucide-astro';
+import { Tv, Mail, MapPin, ArrowUpRight } from 'lucide-astro';
 import { currentYear } from '../utils/date';
 
 interface Props {
@@ -10,16 +10,10 @@ const { lang = 'en' } = Astro.props;
 const isSv = lang === 'sv';
 
 const countries = [
-  { name: isSv ? 'IPTV Sverige' : 'IPTV Sweden', slug: 'sweden', sub: 'Stockholm • Göteborg • Malmö', flag: '🇸🇪' },
-  { name: isSv ? 'IPTV Norge' : 'IPTV Norway', slug: 'norway', sub: 'Oslo • Bergen • Trondheim', flag: '🇳🇴' },
-  { name: isSv ? 'IPTV Danmark' : 'IPTV Denmark', slug: 'denmark', sub: 'Copenhagen • Aarhus • Odense', flag: '🇩🇰' },
-  { name: isSv ? 'IPTV Finland' : 'IPTV Finland', slug: 'finland', sub: 'Helsinki • Tampere • Turku', flag: '🇫🇮' },
-];
-
-const comparisons = [
-  { name: 'IPTV Nordic vs Viking IPTV', href: '/compare/iptv-nordic-vs-viking-iptv/' },
-  { name: 'IPTV Nordic vs Monster IPTV', href: '/compare/iptv-nordic-vs-monster-iptv/' },
-  { name: 'IPTV Nordic vs Toucan IPTV', href: '/compare/iptv-nordic-vs-toucan-iptv/' },
+  { name: isSv ? 'Sverige' : 'Sweden', slug: 'sweden', sub: 'Telia • Bahnhof • SVT Play', flag: '🇸🇪' },
+  { name: isSv ? 'Norge' : 'Norway', slug: 'norway', sub: 'Altibox • Telenor • NRK TV', flag: '🇳🇴' },
+  { name: isSv ? 'Danmark' : 'Denmark', slug: 'denmark', sub: 'TDC Net • Norlys • DRTV', flag: '🇩🇰' },
+  { name: isSv ? 'Finland' : 'Finland', slug: 'finland', sub: 'Elisa • DNA • Yle Areena', flag: '🇫🇮' },
 ];
 ---
 
@@ -28,132 +22,70 @@ const comparisons = [
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
 
-      <!-- Brand Summary -->
-      <div class="lg:col-span-4 flex flex-col justify-between">
-        <div>
-          <a href={isSv ? '/sv/' : '/'} class="flex items-center gap-3 mb-4" aria-label="IPTV Nordic Homepage">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-secondary to-accent flex items-center justify-center p-0.5 shadow-md">
-              <div class="w-full h-full bg-[#06060B] rounded-[10px] flex items-center justify-center">
-                <Tv class="w-5 h-5 text-secondary" />
-              </div>
+      <!-- Publication Summary -->
+      <div class="lg:col-span-4">
+        <a href={isSv ? '/sv/' : '/en/'} class="flex items-center gap-3 mb-4" aria-label="Nordic Streaming Tech Guide Home">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-secondary to-accent flex items-center justify-center p-0.5 shadow-md">
+            <div class="w-full h-full bg-[#06060B] rounded-[10px] flex items-center justify-center">
+              <Tv class="w-5 h-5 text-secondary" />
             </div>
-            <span class="text-xl font-black text-white tracking-tight">IPTV<span class="text-secondary">NORDIC</span></span>
-          </a>
-          <p class="text-gray-400 text-sm leading-relaxed mb-6">
-            {isSv
-              ? 'Stabil 4K-streaming för Sverige, Norge, Danmark och Finland med 60 FPS livesport, tidssynkad EPG och snabb kundsupport dygnet runt.'
-              : 'High-performance IPTV streaming across Scandinavia. Engineered for 4K Ultra HD clarity, 60 FPS sports, synchronized Nordic EPG, and responsive 24/7 support.'}
-          </p>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <a
-            href="https://wa.me/18036582620"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-secondary/50 text-gray-300 hover:text-secondary transition-all"
-            aria-label="Chat on WhatsApp"
-            title="WhatsApp Support"
-          >
-            <MessageSquare class="w-5 h-5" />
-          </a>
-          <a
-            href="https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-secondary/50 text-gray-300 hover:text-secondary transition-all"
-            aria-label="WhatsApp Channel"
-            title="Official WhatsApp Broadcast"
-          >
-            <Globe class="w-5 h-5" />
-          </a>
-          <a
-            href="https://t.me/castvera_com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-secondary/50 text-gray-300 hover:text-secondary transition-all"
-            aria-label="Telegram Channel"
-            title="Telegram Announcements"
-          >
-            <Send class="w-5 h-5" />
-          </a>
+          </div>
+          <span class="text-xl font-black text-white tracking-tight">NORDIC<span class="text-secondary">TECH</span></span>
+        </a>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+          {isSv
+            ? 'Oberoende teknisk guide för streaminghårdvara, hemmets fibernätverk och officiella licensierade TV-tjänster i Skandinavien.'
+            : 'Independent technical publication covering 4K streaming hardware, Scandinavian fiber networking, media-player software, and official licensed broadcasters.'}
+        </p>
+        <div class="flex items-center gap-2 text-xs text-gray-300">
+          <Mail class="w-4 h-4 text-secondary" />
+          <a href="mailto:contact@iptvnordic.club" class="hover:text-secondary hover:underline">contact@iptvnordic.club</a>
         </div>
       </div>
 
-      <!-- Quick Navigation -->
+      <!-- Navigation -->
       <div class="lg:col-span-2">
         <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">{isSv ? 'Navigering' : 'Navigation'}</h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/" class="hover:text-secondary transition-colors">English Home</a></li>
-          <li><a href="/sv/" class="text-secondary font-bold hover:underline flex items-center gap-1.5"><span>Svenska (Nordisk IPTV)</span> <span>🇸🇪</span></a></li>
-          <li><a href="/sports/" class="hover:text-secondary transition-colors">{isSv ? 'Nordisk Sportguide' : 'Nordic Sports Guide'}</a></li>
-          <li><a href="/guides/" class="hover:text-secondary transition-colors">{isSv ? 'Guider & Installation' : 'Setup Guides & Tutorials'}</a></li>
-          <li><a href={isSv ? '/sv/#pricing' : '/#pricing'} class="hover:text-secondary transition-colors">{isSv ? 'Priser & Paket' : 'Pricing Plans'}</a></li>
-          <li><a href="/referral/" class="hover:text-secondary transition-colors">{isSv ? 'Värvningsprogram' : 'Referral Program'}</a></li>
+          <li><a href="/en/" class="hover:text-secondary transition-colors">English Hub</a></li>
+          <li><a href="/sv/" class="hover:text-secondary transition-colors">Svenska 🇸🇪</a></li>
+          <li><a href="/sports/" class="hover:text-secondary transition-colors">{isSv ? 'Officiella Tjänster' : 'Official Broadcasters'}</a></li>
+          <li><a href="/guides/" class="hover:text-secondary transition-colors">{isSv ? 'Alla Guider' : 'All Technical Guides'}</a></li>
+          <li><a href="/contact/" class="hover:text-secondary transition-colors">{isSv ? 'Kontakt' : 'Contact'}</a></li>
         </ul>
       </div>
 
-      <!-- Guides & Comparisons -->
+      <!-- Popular Tech Guides -->
       <div class="lg:col-span-3">
-        <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">{isSv ? 'Guider & Jämförelser' : 'Guides & Comparisons'}</h3>
+        <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">{isSv ? 'Populära Guider' : 'Popular Guides'}</h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/guides/tivimate-setup-guide/" class="hover:text-secondary transition-colors">TiviMate Firestick Setup</a></li>
-          <li><a href="/guides/ibo-player-installation/" class="hover:text-secondary transition-colors">IBO Player LG &amp; Samsung</a></li>
-          <li><a href="/guides/best-iptv-box-2026/" class="hover:text-secondary transition-colors">Formuler Z11 vs Nvidia Shield</a></li>
-          {comparisons.map((c) => (
-            <li>
-              <a href={c.href} class="hover:text-secondary transition-colors flex items-center justify-between group">
-                <span>{c.name}</span>
-                <ArrowUpRight class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:text-secondary" />
-              </a>
-            </li>
-          ))}
+          <li><a href="/guides/best-iptv-box-2026/" class="hover:text-secondary transition-colors">Formuler Z11 vs Nvidia Shield vs Apple TV</a></li>
+          <li><a href="/guides/best-iptv-apple-tv/" class="hover:text-secondary transition-colors">Apple TV 4K Media Players</a></li>
+          <li><a href="/guides/fix-iptv-buffering/" class="hover:text-secondary transition-colors">5 Fixes for Streaming Buffering</a></li>
+          <li><a href="/guides/watch-swedish-tv-abroad/" class="hover:text-secondary transition-colors">EU Portability &amp; Travel Guide</a></li>
         </ul>
       </div>
 
-      <!-- Legal & Support -->
+      <!-- Legal & Compliance -->
       <div class="lg:col-span-3">
-        <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">{isSv ? 'Support & Juridik' : 'Legal & Support'}</h3>
-        <ul class="space-y-2.5 text-sm mb-4">
-          <li><a href="/contact/" class="hover:text-secondary transition-colors">{isSv ? 'Kontakta Support' : 'Contact Support'}</a></li>
-          <li><a href="/refund/" class="hover:text-secondary transition-colors font-semibold text-emerald-400">{isSv ? '24h Återbetalningspolicy' : '24-Hour Refund Policy'}</a></li>
+        <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4">{isSv ? 'Juridik & Policy' : 'Legal & Compliance'}</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/dmca/" class="hover:text-secondary transition-colors font-semibold text-white">DMCA &amp; Copyright Policy</a></li>
+          <li><a href="/disclaimer/" class="hover:text-secondary transition-colors">{isSv ? 'Ansvarsfriskrivning' : 'Editorial Disclaimer'}</a></li>
           <li><a href="/privacy/" class="hover:text-secondary transition-colors">{isSv ? 'Integritetspolicy' : 'Privacy Policy'}</a></li>
-          <li><a href="/terms/" class="hover:text-secondary transition-colors">{isSv ? 'Användarvillkor' : 'Terms of Service'}</a></li>
-          <li><a href="/dmca/" class="hover:text-secondary transition-colors">DMCA</a></li>
-          <li><a href="/disclaimer/" class="hover:text-secondary transition-colors">{isSv ? 'Ansvarsfriskrivning' : 'Disclaimer'}</a></li>
+          <li><a href="/terms/" class="hover:text-secondary transition-colors">{isSv ? 'Användarvillkor' : 'Terms of Use'}</a></li>
         </ul>
-
-        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5 text-xs">
-          <div class="flex items-center gap-2 text-gray-300">
-            <Mail class="w-3.5 h-3.5 text-secondary" />
-            <a href="mailto:contact@iptvnordic.club" class="hover:underline">contact@iptvnordic.club</a>
-          </div>
-          <div class="flex items-center gap-2 text-gray-300">
-            <Mail class="w-3.5 h-3.5 text-secondary" />
-            <a href="mailto:support@castvera.com" class="hover:underline">support@castvera.com</a>
-          </div>
-        </div>
       </div>
 
     </div>
 
-    <!-- Nordic Country Guides -->
+    <!-- Country Guides -->
     <div class="py-8 border-b border-white/10">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
-        <div>
-          <h3 class="text-white font-bold text-sm tracking-wider uppercase flex items-center gap-2">
-            <MapPin class="w-4 h-4 text-secondary" />
-            <span>{isSv ? 'Regionala Guider för Norden' : 'Nordic Country Streaming Guides'}</span>
-          </h3>
-          <p class="text-xs text-gray-400 mt-1">
-            {isSv
-              ? 'Fiberoptimering, sportligor och kanalguider anpassade för varje nordiskt land.'
-              : 'ISP optimization tips, sports lineups, and setup recommendations for each Scandinavian country.'}
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-2">
+      <h3 class="text-white font-bold text-sm tracking-wider uppercase flex items-center gap-2 mb-4">
+        <MapPin class="w-4 h-4 text-secondary" />
+        <span>{isSv ? 'Nordiska Landsguider' : 'Nordic Broadband & Streaming Guides'}</span>
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
         {countries.map((country) => (
           <a
             href={`/locations/${country.slug}/`}
@@ -169,13 +101,13 @@ const comparisons = [
       </div>
     </div>
 
-    <!-- Copyright -->
+    <!-- Copyright & Editorial Notice -->
     <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-      <p>© {currentYear} IPTV Nordic (iptvnordic.club). {isSv ? 'Alla rättigheter förbehållna.' : 'All rights reserved.'}</p>
+      <p>© {currentYear} iptvnordic.club — Independent Streaming Hardware &amp; Networking Publication.</p>
       <p class="text-center md:text-right max-w-xl text-[11px] text-gray-400">
         {isSv
-          ? 'Ansvarsfriskrivning: IPTV Nordic tillhandahåller teknisk information och vägledning för IPTV-spelare. Vi lagrar eller sänder inte mediefiler på vår webbinfrastruktur.'
-          : 'Disclaimer: IPTV Nordic operates as an index and streaming software optimization service. We do not host, store, or broadcast media files directly on our web infrastructure.'}
+          ? 'Ansvarsfriskrivning: Denna webbplats är en rent informativ teknikblogg. Vi säljer inga TV-abonnemang, sänder inga kanaler och erbjuder inga olisensierade strömmar.'
+          : 'Editorial Disclaimer: This website is strictly an informational technology guide. We do not sell TV subscriptions, host media files, or provide access to copyrighted broadcasts.'}
       </p>
     </div>
 

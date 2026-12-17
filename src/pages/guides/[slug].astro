@@ -2,10 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
 import Footer from '../../components/Footer.astro';
-import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import ExitPopup from '../../components/ExitPopup.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { Calendar, User, ArrowLeft, ArrowRight, Tv, Sparkles, MessageSquare } from 'lucide-astro';
+import { Calendar, User, ArrowLeft, ArrowRight, ShieldCheck, BookOpen } from 'lucide-astro';
 
 export const prerender = true;
 
@@ -51,8 +49,8 @@ const guideSchemas = [
     "dateModified": (entry.data.updatedDate || entry.data.pubDate).toISOString(),
     "author": {
       "@type": "Organization",
-      "name": entry.data.author || "IPTV Nordic Technical Team",
-      "url": "https://iptvnordic.club/"
+      "name": "Nordic Streaming Tech Editorial Team",
+      "url": "https://iptvnordic.club/en/"
     },
     "publisher": {
       "@id": "https://iptvnordic.club/#organization"
@@ -65,7 +63,7 @@ const guideSchemas = [
   {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iptvnordic.club/" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iptvnordic.club/en/" },
       { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://iptvnordic.club/guides/" },
       { "@type": "ListItem", "position": 3, "name": entry.data.title, "item": canonicalPage }
     ]
@@ -74,7 +72,7 @@ const guideSchemas = [
 ---
 
 <Layout
-  title={`${entry.data.title} — IPTV Nordic`}
+  title={`${entry.data.title} — Nordic Streaming Guide`}
   description={entry.data.description}
   keywords={entry.data.tags.join(', ')}
   ogType="article"
@@ -85,7 +83,6 @@ const guideSchemas = [
   <main class="py-14 md:py-20 bg-[#06060B]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Breadcrumb & Back Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4 mb-8 text-xs text-gray-400">
         <a
           href="/guides/"
@@ -95,13 +92,12 @@ const guideSchemas = [
           <span>Back to All Guides &amp; Tutorials</span>
         </a>
         <ol class="flex items-center gap-2">
-          <li><a href="/" class="hover:text-secondary">Home</a></li>
+          <li><a href="/en/" class="hover:text-secondary">Home</a></li>
           <li>/</li>
           <li><a href="/guides/" class="hover:text-secondary">Guides</a></li>
         </ol>
       </nav>
 
-      <!-- Article Header -->
       <header class="mb-10">
         <div class="flex flex-wrap items-center gap-3 mb-4 text-xs text-gray-400">
           <span class="px-3 py-1 rounded-full bg-secondary/15 text-secondary border border-secondary/30 font-bold uppercase tracking-wider text-[11px]">
@@ -116,7 +112,7 @@ const guideSchemas = [
           <span>•</span>
           <span class="flex items-center gap-1">
             <User class="w-3.5 h-3.5 text-secondary" />
-            {entry.data.author}
+            Editorial Team
           </span>
         </div>
 
@@ -128,10 +124,10 @@ const guideSchemas = [
           {entry.data.description}
         </p>
 
-        <div class="mb-10 text-center">
+        <div class="mb-8 text-center">
           <img
             src={heroSrc}
-            alt={entry.data.imageAlt || `${entry.data.title} — IPTV Nordic Tutorial`}
+            alt={entry.data.imageAlt || `${entry.data.title} — Technical Guide`}
             class="w-full max-w-3xl mx-auto rounded-3xl border border-white/10 shadow-2xl"
             width="800"
             height="450"
@@ -140,24 +136,12 @@ const guideSchemas = [
         </div>
       </header>
 
-      <!-- Solution Banner -->
-      <div class="glass-card-glow rounded-2xl p-6 border border-secondary/40 mb-12 bg-gradient-to-r from-[#0c1424] via-[#090e1a] to-[#0c1424] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center text-secondary shrink-0">
-            <Tv class="w-6 h-6" />
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">Test IPTV Nordic Free for 24 Hours</p>
-            <p class="text-xs text-gray-300">4K UHD &amp; 50/60 FPS sports, synchronized Nordic EPG &amp; 24h refund policy.</p>
-          </div>
-        </div>
-
-        <a
-          href="/#pricing"
-          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-xs hover:brightness-110 active:scale-95 transition-all shrink-0"
-        >
-          View Plans (€8 – €55)
-        </a>
+      <!-- Editorial Compliance Note -->
+      <div class="rounded-2xl p-5 border border-emerald-500/25 mb-12 bg-emerald-500/5 flex items-start gap-3.5">
+        <ShieldCheck class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+          <strong class="text-white">Editorial Notice:</strong> This guide is strictly educational and covers lawful hardware, home networking, and media-player software configuration. We do not sell TV subscriptions or provide access to copyrighted broadcasts. For licensed live TV and sports, visit our <a href="/sports/" class="text-secondary hover:underline font-semibold">Official Nordic Broadcasters Directory</a>.
+        </p>
       </div>
 
       <!-- Article Body -->
@@ -168,7 +152,7 @@ const guideSchemas = [
       <!-- Related Guides -->
       {relatedGuides.length > 0 && (
         <section class="mt-16 pt-10 border-t border-white/10" aria-label="Related Guides">
-          <h2 class="text-xl font-extrabold text-white mb-6">Related Setup Guides &amp; Tutorials</h2>
+          <h2 class="text-xl font-extrabold text-white mb-6">Related Technical Guides</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             {relatedGuides.map((rel) => (
               <a
@@ -193,31 +177,28 @@ const guideSchemas = [
         </section>
       )}
 
-      <!-- Post-Article CTA -->
+      <!-- Editorial Footer Navigation -->
       <div class="mt-14 p-8 rounded-3xl bg-[#0e0e1a] border border-white/10 text-center">
         <div class="w-12 h-12 rounded-2xl bg-secondary/15 flex items-center justify-center text-secondary mx-auto mb-4">
-          <Sparkles class="w-6 h-6" />
+          <BookOpen class="w-6 h-6" />
         </div>
-        <h3 class="text-2xl font-bold text-white mb-2">Ready to Test IPTV Nordic on Your Device?</h3>
+        <h3 class="text-2xl font-bold text-white mb-2">Explore More Scandinavian Tech Guides</h3>
         <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
-          Request a free 24-hour trial on WhatsApp or start directly with a 1, 3, 6, or 12-month subscription backed by our 24-hour refund guarantee.
+          Browse hardware benchmarks, Nordic ISP router guides, or find licensed streaming platforms for Sweden, Norway, Denmark, and Finland.
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="/#pricing"
-            class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm shadow-md hover:brightness-110 transition-all"
+            href="/guides/"
+            class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm hover:brightness-110 transition-all"
           >
-            Explore Pricing (€8 – €55)
+            All Technical Guides
           </a>
           <a
-            href="https://wa.me/18036582620?text=Hi%2C%20I%20read%20your%20guide%20and%20want%20to%20request%20a%2024h%20trial"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-7 py-3.5 rounded-xl bg-white/10 text-white font-bold text-sm hover:bg-white/15 transition-all flex items-center gap-2"
+            href="/sports/"
+            class="px-7 py-3.5 rounded-xl bg-white/10 text-white font-bold text-sm hover:bg-white/15 transition-all"
           >
-            <MessageSquare class="w-4 h-4 text-secondary" />
-            <span>Request 24h Trial on WhatsApp</span>
+            Official Broadcasters Directory
           </a>
         </div>
       </div>
@@ -226,6 +207,4 @@ const guideSchemas = [
   </main>
 
   <Footer />
-  <FloatingWhatsApp />
-  <ExitPopup />
 </Layout>

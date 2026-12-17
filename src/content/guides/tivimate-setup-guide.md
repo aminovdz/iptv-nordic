@@ -1,11 +1,11 @@
 ---
-title: "How to Setup TiviMate on Firestick & Google TV (2026 Step-by-Step Guide)"
-description: "Complete tutorial for installing TiviMate on Amazon Fire TV Stick 4K, Chromecast with Google TV, and Nvidia Shield, connecting Xtream Codes API, and tuning buffer & EPG settings."
+title: "How to Setup TiviMate on Firestick & Google TV (2026 Configuration Guide)"
+description: "Technical tutorial for installing and configuring TiviMate on Amazon Fire TV Stick 4K, Chromecast with Google TV, and Nvidia Shield for legal FTA/home-tuner playlists."
 pubDate: "2026-09-17"
-updatedDate: "2026-12-14"
+updatedDate: "2026-12-17"
 heroImage: "/images/guides/tivimate-setup-guide.svg"
-imageAlt: "TiviMate setup guide on Amazon Firestick and Google TV"
-author: "IPTV Nordic Technical Team"
+imageAlt: "TiviMate configuration guide on Amazon Firestick and Google TV"
+author: "Nordic Streaming Tech Editorial Team"
 tags:
   - TiviMate
   - Firestick Setup
@@ -15,7 +15,7 @@ tags:
 
 **TiviMate** is widely considered the gold-standard IPTV player for **Amazon Fire TV Stick**, **Chromecast with Google TV**, **Nvidia Shield**, and Android TV televisions (Sony, Philips, TCL). It delivers an instant cable-box TV guide (EPG), 7-day catch-up playback, multi-screen sports viewing, and clean channel group management.
 
-This 2026 guide walks through every step of installing TiviMate on Firestick or Google TV, adding your IPTV Nordic Xtream Codes login, and optimizing playback for 50/60 FPS Scandinavian sports.
+This 2026 guide walks through installing TiviMate on Firestick or Google TV, loading your own lawful free-to-air (FTA), local HDHomeRun/TVHeadend, or licensed playlist, and optimizing playback for 50 Hz European video output. *(Note: TiviMate is an empty media player — neither TiviMate nor this website provides TV channels.)*
 
 ---
 
@@ -47,25 +47,18 @@ Because TiviMate is not listed in the Amazon Appstore, Firestick users install i
 
 ---
 
-## 3. Connecting Your IPTV Nordic Account via Xtream Codes
-
-Always choose **Xtream Codes login** instead of a raw M3U URL — it automatically configures live channels, movies/series (VOD), 7-day catch-up, and EPG in one step.
+## 3. Connecting Your Lawful Playlist or Local Tuner Server
 
 1. On the TiviMate welcome screen, select **Add playlist**.
-2. Choose **Xtream codes** (not M3U playlist or Stalker portal).
-3. Enter the exact credentials sent to your WhatsApp or Email:
-   * **Server address:** Include `http://` (and port if specified), with no trailing space.
-   * **Username:** Your IPTV Nordic username.
-   * **Password:** Your IPTV Nordic password.
-   * Check **Include VOD** if you want Scandinavian movies and series loaded alongside live TV.
-4. Select **Next**. TiviMate will process your playlist and show the total channel and VOD counts.
-5. Give your playlist a friendly name (`IPTV Nordic`) and select **Done**.
+2. Choose **M3U playlist** (for legal free-to-air M3U links or local HDHomeRun / TVHeadend network tuners) or **Xtream codes** if your licensed operator provides API credentials.
+3. Enter your exact URL or server credentials with no trailing spaces and select **Next**.
+4. Name your playlist cleanly (e.g., `Local FTA TV`) and select **Done**.
 
 ---
 
-## 4. Essential TiviMate Settings for Nordic 4K & 60 FPS Sports
+## 4. Essential TiviMate Settings for 50 Hz European Broadcasts
 
-To get rock-solid matchday performance during Allsvenskan, Eliteserien, SHL, and Champions League games, adjust these four settings in **Settings (long-press Left / Gear icon)**:
+To keep live broadcasts smooth on European 50 FPS video feeds, adjust these four settings in **Settings (long-press Left / Gear icon)**:
 
 | Menu Path | Recommended Setting | Benefit |
 |---|---|---|
@@ -94,4 +87,4 @@ If you plan to use TiviMate daily on Firestick or Shield, **TiviMate Premium** i
 * **EPG Shows "No Information":** Go to **Settings → EPG → Clear EPG**, then click **Update EPG** and wait 60 seconds.
 * **Buffering During Live Matches:** Check our [5 Proven Fixes for IPTV Buffering](/guides/fix-iptv-buffering/) (DNS `1.1.1.1`, 5 GHz Wi-Fi or Ethernet adapter, and buffer tuning).
 
-Want to test TiviMate right now? Request a [free 24-hour IPTV Nordic trial](/#pricing) on WhatsApp and receive your Xtream Codes login in under 2 minutes.
+For licensed Nordic live TV and sports apps on Google TV / Fire TV, check our [Official Nordic Broadcasters Directory](/sports/).

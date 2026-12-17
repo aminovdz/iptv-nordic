@@ -1,0 +1,239 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import CitiesList from '../../components/CitiesList.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import Footer from '../../components/Footer.astro';
+import { BookOpen, Cpu, Wifi, Tv, ShieldCheck, ArrowRight, Globe, CheckCircle2 } from 'lucide-astro';
+import { currentYear } from '../../utils/date';
+
+export const prerender = true;
+
+const alternates = [
+  { lang: 'en', href: 'https://iptvnordic.club/en/' },
+  { lang: 'sv', href: 'https://iptvnordic.club/sv/' },
+  { lang: 'x-default', href: 'https://iptvnordic.club/en/' },
+];
+
+const featuredGuides = [
+  {
+    title: 'Formuler Z11 Pro Max vs Nvidia Shield TV Pro vs Apple TV 4K',
+    desc: 'Independent 2026 streaming box benchmark covering Gigabit Ethernet, HEVC/AV1 decoding, and Nordic app support.',
+    href: '/guides/best-iptv-box-2026/',
+    tag: 'Hardware Review'
+  },
+  {
+    title: 'Best Media Player Apps for Apple TV 4K (tvOS)',
+    desc: 'Comparing UHF, IPTVX, Swiptv, and iPlayTV for local/legal M3U playlists and Match Frame Rate settings.',
+    href: '/guides/best-iptv-apple-tv/',
+    tag: 'Apple TV 4K'
+  },
+  {
+    title: 'How to Fix Streaming Buffering on Nordic Fiber',
+    desc: '5 technical home-network fixes: Cat6 Ethernet vs 5 GHz Wi-Fi, Cloudflare DNS 1.1.1.1, and player buffer tuning.',
+    href: '/guides/fix-iptv-buffering/',
+    tag: 'Network Guide'
+  },
+  {
+    title: 'IBO Player Setup on LG webOS & Samsung Smart TV',
+    desc: 'Step-by-step installation and settings walkthrough for legal/free-to-air playlists on LG and Samsung TVs.',
+    href: '/guides/ibo-player-installation/',
+    tag: 'Smart TV'
+  },
+  {
+    title: 'TiviMate Configuration Guide for Android TV & Firestick',
+    desc: 'How to configure TiviMate, organize legal FTA/XMLTV guides, and enable hardware acceleration.',
+    href: '/guides/tivimate-setup-guide/',
+    tag: 'Android TV'
+  },
+  {
+    title: 'Official Nordic Broadcasters & Legal Sports Rights',
+    desc: 'Where to legally subscribe to Allsvenskan, Eliteserien, Superliga, SHL, Liiga, and European competitions.',
+    href: '/sports/',
+    tag: 'Official Directory'
+  }
+];
+---
+
+<Layout
+  title={`Nordic Streaming & Cord-Cutting Tech Guide (${currentYear}) — Hardware, Fiber & Official Apps`}
+  description={`Independent ${currentYear} technical guide to streaming hardware (Apple TV 4K, Nvidia Shield, Formuler), Nordic fiber optimization, media-player apps, and official Scandinavian broadcasters.`}
+  keywords="nordic streaming guide, apple tv 4k apps, nvidia shield vs formuler, fix streaming buffering, nordic fiber dns, official nordic tv apps"
+  lang="en"
+  alternates={alternates}
+>
+  <StickyHeader lang="en" />
+
+  <main class="bg-[#06060B]">
+
+    <!-- Editorial Hero -->
+    <section class="relative pt-14 pb-20 md:pt-24 md:pb-28 overflow-hidden" aria-label="Editorial Overview">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,229,255,0.14),rgba(6,6,11,0))] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/90 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-6">
+            <BookOpen class="w-3.5 h-3.5" />
+            <span>Independent Scandinavian Streaming Tech Publication • {currentYear}</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
+            Scandinavian Streaming <span class="bg-gradient-to-r from-secondary via-cyan-300 to-accent bg-clip-text text-transparent">Hardware, Network &amp; App Guides</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+            Practical, strictly informational tutorials for viewers in Sweden, Norway, Denmark, and Finland. Compare 4K streaming boxes, eliminate home Wi-Fi buffering on Nordic fiber, configure media-player software for legal/free-to-air playlists, and find official licensed broadcasters.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+            <a
+              href="/guides/"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-base shadow-xl shadow-secondary/20 hover:brightness-110 transition-all"
+            >
+              <span>Browse All Setup Guides</span>
+              <ArrowRight class="w-5 h-5" />
+            </a>
+            <a
+              href="/sports/"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-surface hover:bg-surface-hover text-white font-bold text-base border border-white/15 hover:border-secondary/50 transition-all"
+            >
+              <Tv class="w-5 h-5 text-secondary" />
+              <span>Official Broadcasters Directory</span>
+            </a>
+          </div>
+
+          <!-- Editorial Compliance Notice -->
+          <div class="inline-flex items-center gap-2 text-xs text-gray-400 bg-white/5 px-4 py-2 rounded-xl border border-white/10">
+            <ShieldCheck class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>100% informational tech publication — we do not sell TV subscriptions, host streams, or distribute copyrighted broadcasts.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Editorial Pillars -->
+    <section class="py-16 bg-[#080812] border-y border-white/5" aria-label="What We Cover">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-7 border border-white/10">
+            <div class="w-11 h-11 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary mb-4">
+              <Cpu class="w-5 h-5" />
+            </div>
+            <h2 class="text-lg font-bold text-white mb-2">4K Streaming Hardware Reviews</h2>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Objective benchmarks of Apple TV 4K, Nvidia Shield TV Pro, Formuler Z11, Fire TV Stick 4K Max, Samsung Tizen, and LG webOS TVs — focusing on 50/60 Hz motion handling and Ethernet throughput.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-7 border border-white/10">
+            <div class="w-11 h-11 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary mb-4">
+              <Wifi class="w-5 h-5" />
+            </div>
+            <h2 class="text-lg font-bold text-white mb-2">Nordic Fiber &amp; Wi-Fi Tuning</h2>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Home networking blueprints for Telia, Bahnhof, Altibox, Telenor, TDC Net, Norlys, Elisa, and DNA — covering wired Cat6, Wi-Fi 6 channels, DNS resolvers, and 4K HDR bitrate requirements.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-7 border border-white/10">
+            <div class="w-11 h-11 rounded-xl bg-secondary/15 flex items-center justify-center text-emerald-400 mb-4">
+              <Globe class="w-5 h-5" />
+            </div>
+            <h2 class="text-lg font-bold text-white mb-2">Official Broadcasters &amp; Legal Apps</h2>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Clear directories of licensed Scandinavian streaming services (SVT Play, TV4 Play, NRK TV, TV2 Play, DRTV, Yle Areena, Viaplay, Max) plus legal EU portability rules for travelers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Technical Guides -->
+    <section class="py-16 md:py-24 bg-[#06060B]" aria-label="Featured Technical Guides">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Editorial Library</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Featured Guides &amp; Benchmarks</h2>
+          </div>
+          <a href="/guides/" class="text-sm font-bold text-secondary hover:underline inline-flex items-center gap-1.5">
+            <span>View All 13 Technical Guides</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredGuides.map((g) => (
+            <a
+              href={g.href}
+              class="glass-card rounded-2xl p-6 border border-white/10 hover:border-secondary/50 transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full border border-secondary/20 mb-3">
+                  {g.tag}
+                </span>
+                <h3 class="text-lg font-bold text-white group-hover:text-secondary transition-colors mb-2 leading-snug">
+                  {g.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                  {g.desc}
+                </p>
+              </div>
+              <span class="text-xs font-bold text-secondary inline-flex items-center gap-1">
+                <span>Read Guide</span>
+                <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Architecture Diagrams -->
+    <section class="py-14 bg-[#080812] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+              How Home Hardware &amp; Bandwidth Affect 4K Streaming Quality
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+              Even on gigabit Scandinavian fiber, smooth 4K HDR and 50/60 FPS sports playback on official apps like Viaplay, TV4 Play, SVT Play, and NRK TV depends heavily on your streaming box's hardware decoder, HDMI frame-rate matching, and router placement.
+            </p>
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
+                <span><strong>HEVC / H.265 &amp; AV1 Decoding:</strong> Dedicated boxes like Apple TV 4K and Nvidia Shield decode high-bitrate 4K streams cooler and faster than built-in TV processors.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
+                <span><strong>50 Hz Match Frame Rate:</strong> European broadcasters stream at 50 FPS; enabling Match Frame Rate eliminates panning stutter on 60 Hz TVs.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
+                <span><strong>Wired Cat6 Ethernet:</strong> Eliminates apartment 2.4 GHz Wi-Fi packet loss during peak evening viewing.</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <img
+              src="/images/nordisk-iptv-devices.svg"
+              alt="Supported 4K streaming hardware ecosystem including Samsung Smart TV, LG webOS, Apple TV 4K, Fire TV, and Android TV"
+              class="w-full rounded-2xl border border-white/10 shadow-2xl"
+              width="900"
+              height="500"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <SupportedDevices lang="en" />
+    <CitiesList lang="en" />
+    <FAQSection includeSchema={true} />
+  </main>
+
+  <Footer lang="en" />
+</Layout>

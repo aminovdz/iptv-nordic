@@ -2,9 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
 import Footer from '../../components/Footer.astro';
-import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import ExitPopup from '../../components/ExitPopup.astro';
-import { Globe, Wifi, Tv, Trophy, ShieldCheck, CheckCircle2, ArrowRight, MessageSquare, HelpCircle } from 'lucide-astro';
+import { Globe, Wifi, Tv, ShieldCheck, CheckCircle2, ArrowRight, HelpCircle } from 'lucide-astro';
 import { currentYear } from '../../utils/date';
 
 export const prerender = true;
@@ -21,11 +19,8 @@ interface CountryGuide {
   heroSummary: string;
   majorCities: string[];
   localISPs: { name: string; tip: string }[];
-  popularLeagues: string[];
-  popularChannels: string[];
-  annualLocalPrice: string;
-  monthlyLocalPrice: string;
-  cableComparison: string;
+  officialServices: { name: string; role: string }[];
+  recommendedHardware: string[];
   faqs: { q: string; a: string }[];
   relatedGuideSlug: string;
   relatedGuideLabel: string;
@@ -39,29 +34,35 @@ export async function getStaticPaths() {
       name: 'Sweden',
       nativeName: 'Sverige',
       flag: '🇸🇪',
-      title: `IPTV Sweden (${currentYear}) — 4K Swedish Channels, Allsvenskan & SHL | IPTV Nordic`,
-      description: `Complete guide to IPTV Nordic in Sweden (${currentYear}). Stream SVT, TV4, Allsvenskan, and SHL hockey in 4K 60FPS on Telia, Bahnhof, Tele2, and Bredband2 fiber with a 24h free trial.`,
-      keywords: 'iptv sweden, iptv sverige, best iptv sweden, nordisk iptv sverige, iptv stockholm, iptv göteborg, iptv malmö',
-      heroHeadline: 'IPTV Nordic for Sweden — 4K Swedish TV, Allsvenskan & SHL',
-      heroSummary: 'Optimized for Swedish fiber households across Stockholm, Göteborg, Malmö, Uppsala, and Västerås. Enjoy Swedish news, drama, Allsvenskan football, and SHL hockey in smooth 50/60 FPS with Swedish EPG.',
+      title: `Streaming & Fiber Guide Sweden (${currentYear}) — Official Apps & ISP Tips`,
+      description: `Independent ${currentYear} guide to 4K streaming in Sweden: Telia, Bahnhof, and Tele2 fiber router optimization, recommended hardware, and official Swedish streaming platforms.`,
+      keywords: 'streaming sweden, svt play 4k, telia fiber streaming tips, bahnhof dns, apple tv sweden, official swedish streaming',
+      heroHeadline: 'Streaming & Home Fiber Guide for Sweden',
+      heroSummary: 'How to get smooth 4K HDR and 50 Hz sports playback across Stockholm, Göteborg, Malmö, Uppsala, and Västerås using official Swedish streaming apps and properly configured home fiber.',
       majorCities: ['Stockholm', 'Göteborg', 'Malmö', 'Uppsala', 'Västerås', 'Örebro', 'Linköping'],
       localISPs: [
-        { name: 'Telia & Halebop Fiber', tip: 'Works reliably out of the box. Switching router DNS to Cloudflare (1.1.1.1) improves channel zapping times during Sunday Allsvenskan kickoffs.' },
-        { name: 'Bahnhof & Ownit', tip: 'Known for neutral peering and high throughput — pair with a wired Cat6 connection to Apple TV 4K or Nvidia Shield for 4K HDR sports.' },
-        { name: 'Tele2 & Bredband2', tip: 'Use Xtream Codes API over HTTPS/standard port and enable hardware video decoding in TiviMate or IBO Player.' }
+        { name: 'Telia & Halebop Fiber', tip: 'Pair Telia fiber with wired Cat6 Ethernet on living-room TVs or Apple TV 4K, and test Cloudflare DNS (1.1.1.1) if app menus feel sluggish.' },
+        { name: 'Bahnhof & Ownit', tip: 'Neutral peering and low jitter make Bahnhof ideal for 4K HDR streaming on Apple TV 4K and Nvidia Shield TV Pro.' },
+        { name: 'Tele2 & Bredband2', tip: 'On coax or apartment fiber, separate 2.4 GHz and 5 GHz Wi-Fi SSIDs so your TV stays locked onto the cleaner 5 GHz band.' }
       ],
-      popularLeagues: ['Allsvenskan & Superettan', 'SHL & HockeyAllsvenskan', 'UEFA Champions League', 'English Premier League', 'FIS Cross-Country Skiing & Biathlon'],
-      popularChannels: ['SVT1, SVT2 & SVT Barn', 'TV4, TV4 Fotboll & TV4 Hockey', 'Kanal 5 & Kanal 9', 'V Sport Ultra HD & V Sport Premium', 'C More / TV4 Play+ Sports'],
-      annualLocalPrice: '600 kr (€55)',
-      monthlyLocalPrice: '88 kr (€8)',
-      cableComparison: 'Bundling separate Swedish sports and cable packages (Telia TV + TV4 Play+ Sport + Viaplay Total) typically exceeds 1,100–1,400 kr/month. One IPTV Nordic annual pass is 600 kr for the entire year.',
+      officialServices: [
+        { name: 'SVT Play', role: 'Free Swedish public-service live TV, news, drama, documentaries, and winter sports.' },
+        { name: 'TV4 Play', role: 'Licensed Swedish commercial TV, SHL ice hockey, and entertainment.' },
+        { name: 'Max (Warner Bros. Discovery)', role: 'Official home of Allsvenskan, Superettan, and international drama series.' },
+        { name: 'Viaplay Sweden', role: 'Official Scandinavian sports rights holder for select European leagues, F1, and golf.' }
+      ],
+      recommendedHardware: [
+        'Apple TV 4K (128 GB Ethernet) — full native support for SVT Play, TV4 Play, Max, and Viaplay with 50 Hz Match Frame Rate.',
+        'Nvidia Shield TV Pro — strong 4K upscaling for Android TV households.',
+        'Samsung Tizen & LG webOS Smart TVs — all major official Swedish apps available in native TV stores.'
+      ],
       faqs: [
-        { q: 'Does IPTV Nordic work with Swedish fiber providers like Telia and Bahnhof?', a: 'Yes. IPTV Nordic runs on standard M3U and Xtream Codes protocols that work across Telia, Bahnhof, Tele2, Ownit, Bredband2, and mobile 5G networks.' },
-        { q: 'Are Swedish EPG schedules and subtitles included?', a: 'Yes, Swedish Electronic Program Guides (CET/CEST time zone) and 7-day catch-up are included on major Nordic channels.' },
-        { q: 'Can Swedish expats in Spain or Thailand use IPTV Nordic?', a: 'Yes. There are no geographic blocks, so you can watch Swedish broadcasts while traveling or living abroad without needing complex VPN routing.' }
+        { q: 'Does this website sell Swedish TV subscriptions?', a: 'No. We publish independent technical guides on streaming hardware, home fiber optimization, and official licensed services in Sweden.' },
+        { q: 'Why do Swedish live sports apps stutter on a 60 Hz TV?', a: 'Swedish broadcasts run at 50 FPS (PAL standard). Enable Match Frame Rate on Apple TV 4K or Auto Frame Rate on Android TV so your display switches cleanly to 50 Hz.' },
+        { q: 'What internet speed is recommended for 4K HDR streaming in Sweden?', a: 'Official 4K HDR streams typically require 25–35 Mbps of steady throughput per TV, best delivered via wired Ethernet or 5 GHz Wi-Fi.' }
       ],
       relatedGuideSlug: 'best-iptv-sweden',
-      relatedGuideLabel: 'Read our Best IPTV Sweden Technical Guide',
+      relatedGuideLabel: 'Read our Sweden Fiber & 4K Streaming Technical Guide',
       svLink: true
     },
     {
@@ -69,87 +70,105 @@ export async function getStaticPaths() {
       name: 'Norway',
       nativeName: 'Norge',
       flag: '🇳🇴',
-      title: `IPTV Norway (${currentYear}) — 4K Norwegian Channels, Eliteserien & Winter Sports | IPTV Nordic`,
-      description: `Stream Norwegian TV, NRK, TV2 Sport, Eliteserien, and Premier League in 4K 60FPS across Oslo, Bergen, Trondheim, and Stavanger. Compatible with Telenor and Altibox fiber.`,
-      keywords: 'iptv norway, iptv norge, norsk iptv, best iptv norway, iptv oslo, iptv bergen, eliteserien iptv',
-      heroHeadline: 'IPTV Nordic for Norway — Norwegian TV, Eliteserien & 4K Sports',
-      heroSummary: 'Built for Norwegian viewers in Oslo, Bergen, Trondheim, Stavanger, and Tromsø — plus Norwegians abroad. Stream NRK, TV2, V Sport, Eliteserien football, and winter sports in crisp 50/60 FPS.',
+      title: `Streaming & Fiber Guide Norway (${currentYear}) — Official Apps & ISP Tips`,
+      description: `Independent ${currentYear} guide to 4K streaming in Norway: Altibox and Telenor fiber tuning, Apple TV 4K settings, and official Norwegian streaming platforms.`,
+      keywords: 'streaming norway, nrk tv 4k, tv2 play tips, altibox fiber streaming, telenor wifi optimization, apple tv norway',
+      heroHeadline: 'Streaming & Home Fiber Guide for Norway',
+      heroSummary: 'Technical optimization for Norwegian viewers in Oslo, Bergen, Trondheim, Stavanger, and Tromsø — covering Altibox/Telenor fiber setups, 50 Hz sports playback, and official Norwegian apps.',
       majorCities: ['Oslo', 'Bergen', 'Trondheim', 'Stavanger', 'Drammen', 'Kristiansand', 'Tromsø'],
       localISPs: [
-        { name: 'Altibox (Lyse / Viken Fiber)', tip: 'Excellent low-jitter fiber backbone. Connect your Formuler Z11, Apple TV 4K, or Smart TV via Ethernet rather than 2.4 GHz Wi-Fi.' },
-        { name: 'Telenor & Telia Norge', tip: 'If you experience peak-hour slowdown during Premier League weekends, set device DNS to 1.1.1.1 / 1.0.0.1 and use a medium buffer in TiviMate.' },
-        { name: 'NextGenTel & GlobalConnect', tip: 'Full compatibility with Xtream Codes API and 50/60 FPS HEVC streams on connections of 25 Mbps or faster.' }
+        { name: 'Altibox (Lyse / Viken Fiber)', tip: 'Low-latency fiber backbone; connect your streaming box directly via Ethernet rather than relying on multi-wall 2.4 GHz Wi-Fi.' },
+        { name: 'Telenor & Telia Norge', tip: 'Use Wi-Fi 6 (5 GHz) or Cat6 Ethernet and enable DNS 1.1.1.1 if you notice slow thumbnail loading in smart TV apps.' },
+        { name: 'NextGenTel & GlobalConnect', tip: 'Ensure router QoS does not throttle streaming devices when large downloads run elsewhere in the household.' }
       ],
-      popularLeagues: ['Eliteserien & OBOS-ligaen', 'English Premier League (Norwegian Studio)', 'UEFA Champions League', 'FIS Cross-Country Skiing, Biathlon & Ski Jumping', 'Formula 1 & Handball'],
-      popularChannels: ['NRK1, NRK2 & NRK3 / NRK Super', 'TV2 Direkte & TV2 Sport Premium 1–3', 'TVNorge & MAX', 'V Sport 1–3 & V Sport Premier League 4K', 'Eurosport Norge'],
-      annualLocalPrice: '~640 NOK (€55)',
-      monthlyLocalPrice: '~95 NOK (€8)',
-      cableComparison: 'Norwegian households paying separately for Altibox TV, TV2 Play Total, and Viaplay Sport often spend over 1,200 NOK per month. IPTV Nordic consolidates access into €55/year.',
+      officialServices: [
+        { name: 'NRK TV', role: 'Free Norwegian public broadcaster offering news, drama, children’s shows, and winter sports.' },
+        { name: 'TV 2 Play', role: 'Official Norwegian rights holder for Eliteserien, UEFA Champions League, and Norwegian entertainment.' },
+        { name: 'Viaplay Norway', role: 'Licensed sports and cinema platform in Norway (including select European football & F1).' },
+        { name: 'Max & Altibox TV', role: 'Licensed entertainment, European sports coverage, and operator TV packages.' }
+      ],
+      recommendedHardware: [
+        'Apple TV 4K — native apps for NRK TV, TV 2 Play, Viaplay, and Max with automatic 50 Hz switching.',
+        'Nvidia Shield TV Pro / Google TV Streamer — full Google Play Store support for Norwegian broadcasters.',
+        'Modern LG webOS & Samsung Tizen TVs — built-in official Norwegian streaming apps.'
+      ],
       faqs: [
-        { q: 'Can I watch Eliteserien and Premier League with Norwegian commentary?', a: 'Yes, Norwegian sports feeds including TV2 Sport and V Sport channels are available in Full HD and 4K at 50/60 FPS.' },
-        { q: 'Which devices are most popular among IPTV Nordic users in Norway?', a: 'Apple TV 4K (with UHF or IPTVX), Samsung/LG Smart TVs (IBO Player), and Android boxes like Nvidia Shield or Formuler Z11 (TiviMate).' },
-        { q: 'Can I test IPTV Nordic in Norway before buying?', a: 'Yes, request a free 24-hour trial on WhatsApp to test channel quality and EPG accuracy on your own Norwegian internet connection.' }
+        { q: 'Does iptvnordic.club provide Norwegian TV channels?', a: 'No. We are a purely informational technology guide; subscribe directly through official licensed providers such as NRK TV, TV 2 Play, Viaplay, or Altibox.' },
+        { q: 'Can Norwegian residents use official apps when traveling in the EU/EEA?', a: 'Yes, under EU/EEA portability regulations, verified Norwegian residents (via BankID/residency verification) can access eligible paid services during temporary travel within the EEA.' },
+        { q: 'How do I stop buffering on 4K live sports?', a: 'Hardwire your streaming device with Cat6 Ethernet, turn off background downloads, and check our 5-step network troubleshooting guide.' }
       ],
-      relatedGuideSlug: 'watch-swedish-tv-abroad',
-      relatedGuideLabel: 'Read our Guide to Watching Nordic TV Abroad'
+      relatedGuideSlug: 'fix-iptv-buffering',
+      relatedGuideLabel: 'Read our 5-Step Network Buffering Troubleshooting Guide'
     },
     {
       slug: 'denmark',
       name: 'Denmark',
       nativeName: 'Danmark',
       flag: '🇩🇰',
-      title: `IPTV Denmark (${currentYear}) — 4K Danish Channels, Superliga & Sports | IPTV Nordic`,
-      description: `Stream DR, TV2 Danmark, 3F Superliga, and European football in 4K 60FPS across Copenhagen, Aarhus, Odense, and Aalborg. Works on TDC Net, Norlys, and Fastspeed.`,
-      keywords: 'iptv denmark, iptv danmark, dansk iptv, iptv copenhagen, iptv aarhus, superliga iptv, nordic iptv denmark',
-      heroHeadline: 'IPTV Nordic for Denmark — Danish TV, 3F Superliga & 4K Streaming',
-      heroSummary: 'Engineered for Danish households in Copenhagen, Aarhus, Odense, and Aalborg. Stream DR, TV2, TV3+, 3F Superliga football, handball, and Champions League in smooth 50/60 FPS without cable boxes.',
+      title: `Streaming & Fiber Guide Denmark (${currentYear}) — Official Apps & ISP Tips`,
+      description: `Independent ${currentYear} guide to 4K streaming in Denmark: TDC Net, Norlys, and Fastspeed router tuning plus official Danish broadcasters (DRTV, TV 2 Play, Viaplay).`,
+      keywords: 'streaming denmark, drtv 4k, tv2 play denmark, norlys fiber streaming, tdc net wifi tips',
+      heroHeadline: 'Streaming & Home Fiber Guide for Denmark',
+      heroSummary: 'Practical home-networking and streaming hardware advice for Danish households in Copenhagen, Aarhus, Odense, and Aalborg using official Danish streaming services.',
       majorCities: ['Copenhagen', 'Aarhus', 'Odense', 'Aalborg', 'Esbjerg', 'Randers', 'Kolding'],
       localISPs: [
-        { name: 'TDC Net / YouSee Fiber & Coax', tip: 'Configure Cloudflare DNS (1.1.1.1) on your router or Apple TV/Android box for consistently fast playlist & EPG loading.' },
-        { name: 'Norlys & Waoo Fiber', tip: 'Low-latency Danish fiber ideal for 4K UHD HEVC streams. Wired Ethernet eliminates Wi-Fi packet loss on LG webOS and Samsung Tizen TVs.' },
-        { name: 'Fastspeed & Hiper', tip: 'High bandwidth connections handle multi-screen household usage effortlessly with Xtream Codes API.' }
+        { name: 'TDC Net / YouSee Fiber & Coax', tip: 'Use wired Ethernet for 4K TVs and consider Cloudflare DNS (1.1.1.1) for faster app API lookups.' },
+        { name: 'Norlys & Waoo Fiber', tip: 'High-speed symmetric fiber handles multiple simultaneous 4K streams cleanly when paired with a Wi-Fi 6 mesh or wired LAN.' },
+        { name: 'Fastspeed & Hiper', tip: 'Verify your router firmware is updated and avoid placing routers inside closed media cabinets.' }
       ],
-      popularLeagues: ['3F Superliga & 1. Division', 'UEFA Champions League & Europa League', 'English Premier League', 'Danish & European Handball', 'Cycling (Tour de France) & Formula 1'],
-      popularChannels: ['DR1, DR2 & DR Ramasjang', 'TV2 Danmark, TV2 Sport & TV2 Sport X', 'TV3, TV3+ & TV3 Sport', 'Kanal 5 & 6’eren', 'Viaplay Sport News DK'],
-      annualLocalPrice: '~410 DKK (€55)',
-      monthlyLocalPrice: '~60 DKK (€8)',
-      cableComparison: 'Full Danish cable packages from YouSee or Norlys with sports add-ons frequently cost 700–1,000 DKK per month. IPTV Nordic costs €55 (~410 DKK) for a full 12 months plus 1 bonus month.',
+      officialServices: [
+        { name: 'DRTV', role: 'Free Danish public-service television, news, documentaries, and children’s programming.' },
+        { name: 'TV 2 Play Danmark', role: 'Licensed Danish news, entertainment, handball, cycling, and sports.' },
+        { name: 'Viaplay Denmark', role: 'Official Danish sports and series streaming platform (including Superliga & European football).' },
+        { name: 'Max & YouSee Play', role: 'Licensed cinema, series, and operator TV bundles across Denmark.' }
+      ],
+      recommendedHardware: [
+        'Apple TV 4K — clean support for DRTV, TV 2 Play, Viaplay, and Max with seamless AirPlay.',
+        'LG OLED (webOS) & Samsung QLED (Tizen) — native Danish broadcaster apps pre-available.',
+        'Google TV / Android TV boxes — flexible hardware with Chromecast built in.'
+      ],
       faqs: [
-        { q: 'Does IPTV Nordic include Danish TV2 Sport and TV3+ channels?', a: 'Yes, Danish national channels, sports broadcasts, and synchronized CET/CEST EPG program guides are included.' },
-        { q: 'Can I use IPTV Nordic on a Samsung or LG Smart TV in Denmark?', a: 'Yes. Install IBO Player or IPTV Smarters Pro directly from the Samsung Smart Hub or LG Content Store and load your Xtream Codes credentials in under 2 minutes.' },
-        { q: 'Is there a refund guarantee if it does not work on my TV?', a: 'Yes, in addition to a free 24-hour test before ordering, every new subscription is protected by our 24-hour refund policy.' }
+        { q: 'Does this site sell Danish TV packages?', a: 'No. This is an independent educational tech site; please subscribe directly through official providers such as DRTV, TV 2 Play, Viaplay, YouSee, or Norlys.' },
+        { q: 'Why does Wi-Fi drop in Danish apartments during peak evening hours?', a: 'Dense 2.4 GHz Wi-Fi congestion from neighboring routers causes packet loss. Switching your TV to 5 GHz Wi-Fi or Cat6 Ethernet fixes most evening stutter.' },
+        { q: 'Which streaming box is best for Danish 4K apps?', a: 'Apple TV 4K and Nvidia Shield TV Pro offer the best combination of app compatibility, Gigabit Ethernet, and smooth 50 Hz playback.' }
       ],
-      relatedGuideSlug: 'ibo-player-installation',
-      relatedGuideLabel: 'Read our LG & Samsung IBO Player Setup Guide'
+      relatedGuideSlug: 'best-iptv-apple-tv',
+      relatedGuideLabel: 'Read our Apple TV 4K Media & Streaming Guide'
     },
     {
       slug: 'finland',
       name: 'Finland',
       nativeName: 'Suomi',
       flag: '🇫🇮',
-      title: `IPTV Finland (${currentYear}) — 4K Finnish Channels, Liiga Hockey & Sports | IPTV Nordic`,
-      description: `Reliable 4K IPTV streaming in Finland (${currentYear}) across Helsinki, Tampere, Turku, and Oulu. Stream Yle, MTV3, Liiga ice hockey, F1, and Nordic channels on Elisa, DNA, and Telia.`,
-      keywords: 'iptv finland, suomi iptv, iptv helsinki, iptv tampere, finnish iptv channels, liiga iptv, nordic iptv finland',
-      heroHeadline: 'IPTV Nordic for Finland — Finnish TV, Liiga Hockey & 4K Sports',
-      heroSummary: 'Designed for viewers across Helsinki, Tampere, Turku, Espoo, and Oulu. Enjoy Yle, MTV3, Nelonen, Liiga hockey, Formula 1, and pan-Nordic channels with high-framerate 60 FPS clarity and EET/EEST EPG.',
+      title: `Streaming & Fiber Guide Finland (${currentYear}) — Official Apps & ISP Tips`,
+      description: `Independent ${currentYear} guide to 4K streaming in Finland: Elisa, DNA, and Telia 5G/fiber tips plus official Finnish streaming platforms (Yle Areena, MTV Katsomo, Ruutu, Viaplay).`,
+      keywords: 'streaming finland, yle areena 4k, mtv katsomo tips, elisa 5g streaming, dna fiber wifi optimization',
+      heroHeadline: 'Streaming & Home Fiber Guide for Finland',
+      heroSummary: 'Hardware, 5G/fiber network optimization, and official licensed streaming directories for viewers in Helsinki, Tampere, Turku, Espoo, and Oulu.',
       majorCities: ['Helsinki', 'Espoo', 'Tampere', 'Vantaa', 'Oulu', 'Turku', 'Jyväskylä'],
       localISPs: [
-        { name: 'Elisa Fiber & 5G Home', tip: 'Works smoothly with H.265/HEVC streams. On 5G home routers, place the modem near a window and connect your TV box via Ethernet.' },
-        { name: 'DNA & Telia Finland', tip: 'Use Xtream Codes API instead of large flat M3U files so your EPG updates quickly in Finnish local time (EET/EEST).' },
-        { name: 'Valoo & Local Municipal Fiber', tip: 'Symmetric fiber delivers rock-solid 4K UHD playback even when multiple devices are active in the household.' }
+        { name: 'Elisa Fiber & 5G Home', tip: 'For 5G home broadband, place the modem near a window facing the nearest tower and wire your living-room TV box via Ethernet.' },
+        { name: 'DNA & Telia Finland', tip: 'Enable 5 GHz Wi-Fi or wired Cat6 to keep 50/60 FPS ice hockey streams free of wireless jitter.' },
+        { name: 'Valoo & Municipal Fiber', tip: 'Symmetric fiber easily supports multiple 4K HDR streams simultaneously across the household.' }
       ],
-      popularLeagues: ['Liiga (Finnish Ice Hockey) & Mestis', 'NHL & IIHF Ice Hockey World Championship', 'Formula 1 & WRC Rally', 'UEFA Champions League & Premier League', 'Veikkausliiga & Nordic Winter Sports'],
-      popularChannels: ['Yle TV1, Yle TV2 & Yle Teema', 'MTV3 & MTV Katsomo Urheilu', 'Nelonen & Ruutu Sports', 'V Sport+ Suomi & V Sport Ultra HD', 'SVT & Swedish-language Nordic channels'],
-      annualLocalPrice: '€55 / year',
-      monthlyLocalPrice: '€8 / month',
-      cableComparison: 'Combining MTV Katsomo Urheilu and Viaplay Total in Finland costs over €85/month (€1,000+/year). IPTV Nordic delivers comprehensive Nordic and international coverage for €55/year.',
+      officialServices: [
+        { name: 'Yle Areena', role: 'Free Finnish and Swedish-language public broadcasting, news, drama, and major international sports.' },
+        { name: 'MTV Katsomo', role: 'Official Finnish commercial broadcaster and licensed home of Liiga ice hockey & sports packages.' },
+        { name: 'Ruutu (Nelonen Media)', role: 'Licensed Finnish entertainment, domestic sports, and series.' },
+        { name: 'Viaplay Finland', role: 'Licensed international sports (NHL, F1, football) and Nordic originals.' }
+      ],
+      recommendedHardware: [
+        'Apple TV 4K — official native apps for Yle Areena, MTV Katsomo, Ruutu, and Viaplay.',
+        'Nvidia Shield TV Pro — smooth 50/60 FPS ice hockey playback with strong AI upscaling.',
+        'Android TV (Sony / Philips / TCL) — broad Finnish app support directly on the TV.'
+      ],
       faqs: [
-        { q: 'Are both Finnish and Swedish-language channels included in Finland?', a: 'Yes, every subscription includes the complete Nordic catalog covering Finland, Sweden, Norway, and Denmark in one playlist.' },
-        { q: 'Does IPTV Nordic work on Elisa or DNA 5G connections?', a: 'Yes. HD channels require around 15 Mbps and 4K 60FPS sports require 30+ Mbps, well within standard Finnish 5G and fiber speeds.' },
-        { q: 'What is the best IPTV box for Finnish hockey in 60 FPS?', a: 'We recommend Nvidia Shield TV Pro, Formuler Z11 Pro Max, or Apple TV 4K connected over Ethernet for the smoothest 60 FPS puck tracking.' }
+        { q: 'Does iptvnordic.club sell Finnish IPTV subscriptions?', a: 'No. We do not sell subscriptions or distribute broadcasts — visit Yle Areena, MTV Katsomo, Ruutu, or Viaplay directly for licensed Finnish TV.' },
+        { q: 'Is Finnish 5G Home Internet fast enough for 4K sports?', a: 'Yes, provided signal strength is stable (30+ Mbps sustained) and your TV connects via Ethernet or 5 GHz Wi-Fi to the 5G router.' },
+        { q: 'What frame rate is best for watching ice hockey on a 4K TV?', a: 'Enable 50 Hz Match Frame Rate on your streaming box and disable aggressive TV motion smoothing so fast puck motion stays crisp.' }
       ],
       relatedGuideSlug: 'best-iptv-box-2026',
-      relatedGuideLabel: 'Compare Formuler Z11 vs Nvidia Shield vs Apple TV'
+      relatedGuideLabel: 'Compare Top 4K Streaming Boxes (2026)'
     }
   ];
 
@@ -168,8 +187,8 @@ const { country } = Astro.props;
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iptvnordic.club/" },
-    { "@type": "ListItem", "position": 2, "name": `IPTV ${country.name}`, "item": `https://iptvnordic.club/locations/${country.slug}/` }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iptvnordic.club/en/" },
+    { "@type": "ListItem", "position": 2, "name": `${country.name} Streaming Guide`, "item": `https://iptvnordic.club/locations/${country.slug}/` }
   ]
 };
 
@@ -201,51 +220,47 @@ const otherCountries = [
   <main class="py-14 sm:py-20 bg-[#06060B]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-8 text-xs text-gray-400">
         <ol class="flex items-center gap-2">
-          <li><a href="/" class="hover:text-secondary transition-colors">Home</a></li>
+          <li><a href="/en/" class="hover:text-secondary transition-colors">Home</a></li>
           <li>/</li>
-          <li class="text-white font-semibold">IPTV {country.name}</li>
+          <li class="text-white font-semibold">{country.name} Streaming Guide</li>
         </ol>
       </nav>
 
-      <!-- Hero -->
       <header class="mb-14">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
           <span>{country.flag}</span>
-          <span>{country.name} ({country.nativeName}) Regional Streaming Guide</span>
+          <span>{country.name} ({country.nativeName}) Tech &amp; Official Apps Guide</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-5">
           {country.heroHeadline}
         </h1>
 
-        <p class="text-base sm:text-lg text-gray-300 leading-relaxed mb-8">
+        <p class="text-base sm:text-lg text-gray-300 leading-relaxed mb-6">
           {country.heroSummary}
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
           <a
-            href="/#pricing"
-            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm shadow-lg hover:brightness-110 transition-all"
+            href="/guides/"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm hover:brightness-110 transition-all"
           >
-            <span>View Plans ({country.annualLocalPrice}/yr)</span>
+            <span>Browse Technical Guides</span>
             <ArrowRight class="w-4 h-4" />
           </a>
           <a
-            href={`https://wa.me/18036582620?text=Hi%2C%20I%20would%20like%20a%2024h%20free%20trial%20for%20IPTV%20Nordic%20in%20${encodeURIComponent(country.name)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-surface hover:bg-surface-hover text-white font-bold text-sm border border-white/15 hover:border-secondary/50 transition-all"
+            href="/sports/"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface hover:bg-surface-hover text-white font-bold text-sm border border-white/15 hover:border-secondary/50 transition-all"
           >
-            <MessageSquare class="w-4 h-4 text-secondary" />
-            <span>Free 24h Trial</span>
+            <Tv class="w-4 h-4 text-secondary" />
+            <span>Official Sports Broadcasters</span>
           </a>
           {country.svLink && (
             <a
               href="/sv/"
-              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-secondary font-bold text-sm border border-secondary/30 transition-all"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-secondary font-bold text-sm border border-secondary/30 transition-all"
             >
               <span>Läs på Svenska 🇸🇪</span>
             </a>
@@ -253,11 +268,11 @@ const otherCountries = [
         </div>
       </header>
 
-      <!-- Cities Served Strip -->
+      <!-- Cities -->
       <section class="glass-card rounded-2xl p-6 border border-white/10 mb-10">
         <h2 class="text-sm font-bold uppercase tracking-wider text-secondary mb-3 flex items-center gap-2">
           <Globe class="w-4 h-4" />
-          <span>Major Cities &amp; Fiber Regions Covered in {country.name}</span>
+          <span>Major Broadband Regions in {country.name}</span>
         </h2>
         <div class="flex flex-wrap gap-2">
           {country.majorCities.map((city) => (
@@ -272,7 +287,7 @@ const otherCountries = [
       <section class="mb-12">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6 flex items-center gap-2.5">
           <Wifi class="w-6 h-6 text-secondary" />
-          <span>ISP &amp; Fiber Optimization in {country.name}</span>
+          <span>Home Fiber &amp; ISP Optimization in {country.name}</span>
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           {country.localISPs.map((isp) => (
@@ -284,37 +299,33 @@ const otherCountries = [
         </div>
       </section>
 
-      <!-- Channels & Sports -->
+      <!-- Official Licensed Platforms & Hardware -->
       <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
         <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10">
           <h2 class="text-xl font-extrabold text-white mb-4 flex items-center gap-2">
-            <Trophy class="w-5 h-5 text-secondary" />
-            <span>Top Sports Leagues in {country.name}</span>
+            <ShieldCheck class="w-5 h-5 text-emerald-400" />
+            <span>Official Licensed Services in {country.name}</span>
           </h2>
-          <ul class="space-y-2.5 text-sm text-gray-300">
-            {country.popularLeagues.map((item) => (
+          <ul class="space-y-3 text-sm text-gray-300">
+            {country.officialServices.map((svc) => (
               <li class="flex items-start gap-2.5">
-                <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-0.5" />
-                <span>{item}</span>
+                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <span><strong class="text-white">{svc.name}:</strong> {svc.role}</span>
               </li>
             ))}
           </ul>
-          <a href="/sports/" class="inline-flex items-center gap-1.5 text-xs font-bold text-secondary hover:underline mt-5">
-            <span>See complete Nordic sports coverage</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </a>
         </div>
 
         <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10">
           <h2 class="text-xl font-extrabold text-white mb-4 flex items-center gap-2">
             <Tv class="w-5 h-5 text-secondary" />
-            <span>Popular {country.name} Channel Categories</span>
+            <span>Recommended 4K Hardware</span>
           </h2>
-          <ul class="space-y-2.5 text-sm text-gray-300">
-            {country.popularChannels.map((item) => (
+          <ul class="space-y-3 text-sm text-gray-300">
+            {country.recommendedHardware.map((hw) => (
               <li class="flex items-start gap-2.5">
-                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>{item}</span>
+                <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                <span>{hw}</span>
               </li>
             ))}
           </ul>
@@ -325,32 +336,11 @@ const otherCountries = [
         </div>
       </section>
 
-      <!-- Cost Comparison -->
-      <section class="glass-card rounded-3xl p-7 sm:p-9 border border-secondary/30 bg-gradient-to-r from-[#0a101f] via-[#0e0e18] to-[#0a101f] mb-12">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div class="max-w-2xl">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
-              Cable vs. IPTV Cost in {country.name}
-            </h2>
-            <p class="text-sm text-gray-300 leading-relaxed">
-              {country.cableComparison}
-            </p>
-          </div>
-          <div class="shrink-0 p-4 rounded-2xl bg-secondary/10 border border-secondary/30 text-center min-w-[200px]">
-            <span class="text-xs text-gray-400 block">12-Month Pass (+1 Mo Free)</span>
-            <span class="text-2xl font-black text-white block my-1">{country.annualLocalPrice}</span>
-            <span class="text-[11px] text-emerald-400 font-semibold flex items-center justify-center gap-1">
-              <ShieldCheck class="w-3.5 h-3.5" /> 24h Refund Guarantee
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Country-Specific FAQs -->
+      <!-- FAQs -->
       <section class="mb-14">
         <h2 class="text-2xl font-extrabold text-white mb-6 flex items-center gap-2">
           <HelpCircle class="w-6 h-6 text-secondary" />
-          <span>Frequently Asked Questions — IPTV in {country.name}</span>
+          <span>Frequently Asked Questions — {country.name}</span>
         </h2>
         <div class="space-y-3">
           {country.faqs.map((faq) => (
@@ -369,7 +359,7 @@ const otherCountries = [
 
       <!-- Other Nordic Regions -->
       <section class="pt-8 border-t border-white/10">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-4">Explore Other Nordic Regions</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-4">Other Nordic Country Guides</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {otherCountries.map((other) => (
             <a
@@ -377,9 +367,9 @@ const otherCountries = [
               class="glass-card rounded-xl p-4 border border-white/10 hover:border-secondary/50 transition-all flex items-center justify-between group"
             >
               <span class="font-bold text-white group-hover:text-secondary transition-colors">
-                {other.flag} IPTV {other.name}
+                {other.flag} {other.name} Guide
               </span>
-              <ArrowRight class="w-4 h-4 text-gray-400 group-hover:text-secondary group-hover:translate-x-0.5 transition-all" />
+              <ArrowRight class="w-4 h-4 text-gray-400 group-hover:text-secondary" />
             </a>
           ))}
         </div>
@@ -389,6 +379,4 @@ const otherCountries = [
   </main>
 
   <Footer />
-  <FloatingWhatsApp />
-  <ExitPopup />
 </Layout>

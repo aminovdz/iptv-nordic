@@ -13,83 +13,72 @@ const regions = [
     name: isSv ? 'Sverige' : 'Sweden',
     slug: 'sweden',
     flag: '🇸🇪',
-    cities: 'Stockholm • Göteborg • Malmö • Uppsala',
+    officialApps: 'SVT Play • TV4 Play • Viaplay • Max',
     isps: 'Telia, Bahnhof, Tele2, Bredband2',
-    highlight: isSv ? 'Allsvenskan & SHL' : 'Allsvenskan & SHL'
   },
   {
     name: isSv ? 'Norge' : 'Norway',
     slug: 'norway',
     flag: '🇳🇴',
-    cities: 'Oslo • Bergen • Trondheim • Stavanger',
+    officialApps: 'NRK TV • TV2 Play • Viaplay • Max',
     isps: 'Altibox, Telenor, Telia Norge',
-    highlight: isSv ? 'Eliteserien & Skidor' : 'Eliteserien & Winter Sports'
   },
   {
     name: isSv ? 'Danmark' : 'Denmark',
     slug: 'denmark',
     flag: '🇩🇰',
-    cities: 'Köpenhamn • Aarhus • Odense • Aalborg',
+    officialApps: 'DRTV • TV2 Play • Viaplay • Max',
     isps: 'TDC Net, Norlys, Fastspeed',
-    highlight: isSv ? '3F Superliga & Handboll' : '3F Superliga & Handball'
   },
   {
     name: isSv ? 'Finland' : 'Finland',
     slug: 'finland',
     flag: '🇫🇮',
-    cities: 'Helsingfors • Tammerfors • Åbo • Uleåborg',
+    officialApps: 'Yle Areena • MTV Katsomo • Ruutu • Viaplay',
     isps: 'Elisa, DNA, Telia Finland',
-    highlight: isSv ? 'Liiga Ishockey & F1' : 'Liiga Hockey & F1'
   }
 ];
 ---
 
-<section id="cities" class="py-20 md:py-28 relative bg-[#080811]" aria-label={isSv ? "Nordisk Täckning" : "Nordic Regional Coverage"}>
+<section id="cities" class="py-20 md:py-24 relative bg-[#080811]" aria-label={isSv ? "Nordiska Landsguider" : "Nordic Regional Guides"}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
     <div class="text-center max-w-3xl mx-auto mb-14">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
         <Globe class="w-3.5 h-3.5" />
-        <span>{isSv ? "Regional Täckning i Norden" : "Nordic Country Guides"}</span>
+        <span>{isSv ? "Landsguider för Norden" : "Nordic Country Guides"}</span>
       </div>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
         {isSv ? (
-          <>Optimerad 4K Streaming <span class="text-secondary">i Hela Norden</span></>
+          <>Fiberoptimering &amp; Officiella Appar <span class="text-secondary">per Land</span></>
         ) : (
-          <>Ultra-Low Latency Streaming <span class="text-secondary">Across the Nordics</span></>
+          <>ISP Optimization &amp; Official Apps <span class="text-secondary">by Country</span></>
         )}
       </h2>
-      <p class="text-base sm:text-lg text-gray-300">
+      <p class="text-base text-gray-300">
         {isSv
-          ? "Utforska våra landsspecifika guider för fiberoptimering, kanaler och sport i Sverige, Norge, Danmark och Finland."
-          : "Explore country-specific guides for ISP optimization, local channels, and sports coverage across Sweden, Norway, Denmark, and Finland."}
+          ? "Utforska lokala fibertips och licensierade streamingplattformar för Sverige, Norge, Danmark och Finland."
+          : "Explore local ISP router tips and licensed streaming services for Sweden, Norway, Denmark, and Finland."}
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
       {regions.map((region) => (
         <a
           href={`/locations/${region.slug}/`}
           class="glass-card rounded-2xl p-6 border border-white/10 hover:border-secondary/50 hover:bg-[#121224] transition-all duration-300 group flex flex-col justify-between"
-          aria-label={`IPTV Nordic guide for ${region.name}`}
         >
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-3xl" aria-hidden="true">{region.flag}</span>
-              <span class="text-[11px] font-bold text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full border border-secondary/25">
-                {region.highlight}
-              </span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white group-hover:text-secondary transition-colors mb-1">
-              IPTV {region.name}
+            <span class="text-3xl block mb-3" aria-hidden="true">{region.flag}</span>
+            <h3 class="text-xl font-bold text-white group-hover:text-secondary transition-colors mb-2">
+              {region.name}
             </h3>
-            <p class="text-xs text-gray-300 mb-2">{region.cities}</p>
-            <p class="text-[11px] text-gray-400">ISP: {region.isps}</p>
+            <p class="text-xs text-gray-300 mb-2">{region.officialApps}</p>
+            <p class="text-[11px] text-gray-400">ISPs: {region.isps}</p>
           </div>
 
           <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-gray-400 group-hover:text-secondary transition-colors">
-            <span>{isSv ? "Öppna Landsguide" : "Explore Country Guide"}</span>
+            <span>{isSv ? "Öppna Landsguide" : "Read Country Guide"}</span>
             <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </div>
         </a>
@@ -103,12 +92,12 @@ const regions = [
         </div>
         <div>
           <p class="text-sm font-bold text-white">
-            {isSv ? "Tittar du på Svensk TV Utomlands?" : "Streaming Outside Scandinavia?"}
+            {isSv ? "Resa inom EU med Svenska & Nordiska Appar?" : "Traveling Within the EU with Official Nordic Apps?"}
           </p>
           <p class="text-xs text-gray-400">
             {isSv
-              ? "Inga geoblockeringar — titta smidigt i Spanien, Thailand, Storbritannien, USA och resten av världen."
-              : "No geo-blocking — watch Nordic channels seamlessly in Spain, the UK, the USA, Thailand, and worldwide."}
+              ? "Läs hur EU:s portabilitetsregler fungerar för SVT Play, NRK, DRTV och betaltjänster."
+              : "Learn how EU cross-border portability rules work for licensed Swedish, Norwegian, Danish, and Finnish streaming services."}
           </p>
         </div>
       </div>
@@ -117,7 +106,7 @@ const regions = [
         href="/guides/watch-swedish-tv-abroad/"
         class="px-5 py-2.5 rounded-xl bg-secondary text-[#06060B] font-bold text-xs hover:brightness-110 transition-all shrink-0"
       >
-        {isSv ? "Guide för Utlandssvenskar" : "Expat Streaming Guide"}
+        {isSv ? "Läs EU-Reseguiden" : "Read EU Portability Guide"}
       </a>
     </div>
 

@@ -1,14 +1,22 @@
-# Consolidated duplicate landing pages
-/landing-v2 / 301
-/landing-v2/ / 301
-/landing-v3 / 301
-/landing-v3/ / 301
+# Root domain redirect to new lawful English hub (/en/)
+/ /en/ 301
 
-# Consolidated Swedish cannibalizing page
+# Legacy duplicate landing & commercial pages -> lawful editorial hubs
+/landing-v2 /en/ 301
+/landing-v2/ /en/ 301
+/landing-v3 /en/ 301
+/landing-v3/ /en/ 301
 /nordisk-iptv /sv/ 301
 /nordisk-iptv/ /sv/ 301
+/referral /en/ 301
+/referral/ /en/ 301
+/refund /disclaimer/ 301
+/refund/ /disclaimer/ 301
 
-# Legacy livescore path to evergreen sports guide
+# Removed reseller comparison pages -> official broadcasters & hardware guides
+/compare/* /guides/best-iptv-box-2026/ 301
+
+# Legacy livescore path -> official licensed broadcasters directory
 /livescore /sports/ 301
 /livescore/ /sports/ 301
 
@@ -20,7 +28,7 @@
 /guides/keyword-3 /guides/iptv-scandinavia-guide/ 301
 /guides/keyword-3/ /guides/iptv-scandinavia-guide/ 301
 
-# Consolidated city doorway pages -> 4 Nordic country hubs
+# Consolidated legacy city pages -> 4 Nordic country guides
 /locations/stockholm /locations/sweden/ 301
 /locations/stockholm/ /locations/sweden/ 301
 /locations/goteborg /locations/sweden/ 301

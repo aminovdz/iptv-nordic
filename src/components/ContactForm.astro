@@ -1,5 +1,5 @@
 ---
-import { Mail, MessageSquare, Send, Globe } from 'lucide-astro';
+import { Mail, ShieldCheck, BookOpen } from 'lucide-astro';
 
 interface Props {
   lang?: 'en' | 'sv';
@@ -9,233 +9,55 @@ const { lang = 'en' } = Astro.props;
 const isSv = lang === 'sv';
 ---
 
-<section id="contact" class="py-20 md:py-28 relative bg-[#06060B]" aria-label={isSv ? "Kontakt och Kundsupport" : "Contact and Customer Support"}>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="text-center max-w-3xl mx-auto mb-16">
+<section id="contact" class="py-20 md:py-28 relative bg-[#06060B]" aria-label={isSv ? "Kontakt" : "Editorial Contact"}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-12">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
-        <MessageSquare class="w-3.5 h-3.5" />
-        <span>{isSv ? "Teknisk Support 24/7" : "24/7 Technical Support"}</span>
+        <Mail class="w-3.5 h-3.5" />
+        <span>{isSv ? "Redaktionell Kontakt" : "Editorial & Compliance Desk"}</span>
       </div>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
-        {isSv ? (
-          <>Kontakta <span class="text-secondary">IPTV Nordic</span></>
-        ) : (
-          <>Get in Touch with <span class="text-secondary">IPTV Nordic</span></>
-        )}
-      </h2>
-      <p class="text-base sm:text-lg text-gray-300">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+        {isSv ? 'Kontakta Redaktionen' : 'Contact Our Editorial Team'}
+      </h1>
+      <p class="text-base text-gray-300 max-w-2xl mx-auto">
         {isSv
-          ? "Har du frågor om installation, appar eller vill testa gratis i 24 timmar? Vår support svarar snabbt."
-          : "Have questions about device setup, subscription plans, or need an instant 24-hour test? Our support team is ready to assist."}
+          ? 'Har du synpunkter på våra hårdvaruguider, nätverkstips eller ett upphovsrättsärende (DMCA)? Kontakta oss via e-post nedan.'
+          : 'Have a technical correction, hardware review suggestion, or a copyright / DMCA inquiry? Reach our editorial desk directly by email.'}
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 space-y-6">
-        <a
-          href="https://wa.me/18036582620"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="glass-card rounded-2xl p-6 border border-[#25D366]/40 hover:border-[#25D366] hover:bg-[#0f1d15] transition-all duration-300 block group"
-        >
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-[#25D366]/20 flex items-center justify-center text-[#25D366] group-hover:scale-110 transition-transform shrink-0">
-              <MessageSquare class="w-6 h-6" />
-            </div>
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#25D366] block mb-0.5">
-                {isSv ? "Direkt WhatsApp-Support" : "Instant WhatsApp Support"}
-              </span>
-              <p class="text-base font-extrabold text-white">+1 (803) 658-2620</p>
-              <span class="text-xs text-gray-400">
-                {isSv ? "Snabb hjälp med test & installation" : "Fast help with trials & device setup"}
-              </span>
-            </div>
-          </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="glass-card rounded-2xl p-7 border border-white/10">
+        <BookOpen class="w-6 h-6 text-secondary mb-3" />
+        <h2 class="text-lg font-bold text-white mb-2">
+          {isSv ? 'Redaktion & Tekniska Frågor' : 'Editorial & Technical Corrections'}
+        </h2>
+        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+          {isSv
+            ? 'Tips om uppdateringar i nordiska fiberroutrar, streamingboxar eller officiella appar.'
+            : 'Report outdated app settings, suggest streaming hardware comparisons, or send general editorial questions.'}
+        </p>
+        <a href="mailto:contact@iptvnordic.club" class="inline-flex items-center gap-2 text-sm font-bold text-secondary hover:underline">
+          <Mail class="w-4 h-4" />
+          <span>contact@iptvnordic.club</span>
         </a>
-
-        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider">
-            {isSv ? "Officiella Kanaler" : "Official Broadcast Channels"}
-          </h3>
-
-          <a
-            href="https://t.me/castvera_com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-secondary/15 border border-white/10 hover:border-secondary/40 text-gray-200 transition-all group"
-          >
-            <div class="flex items-center gap-3">
-              <Send class="w-5 h-5 text-secondary" />
-              <div class="text-left">
-                <span class="block text-xs font-bold text-white">Telegram</span>
-                <span class="text-[11px] text-gray-400">@castvera_com</span>
-              </div>
-            </div>
-            <span class="text-xs text-secondary font-semibold group-hover:translate-x-1 transition-transform">
-              {isSv ? "Gå med →" : "Join →"}
-            </span>
-          </a>
-
-          <a
-            href="https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-500/40 text-gray-200 transition-all group"
-          >
-            <div class="flex items-center gap-3">
-              <Globe class="w-5 h-5 text-emerald-400" />
-              <div class="text-left">
-                <span class="block text-xs font-bold text-white">{isSv ? "WhatsApp-Kanal" : "WhatsApp Channel"}</span>
-                <span class="text-[11px] text-gray-400">{isSv ? "Nyheter & driftstatus" : "News & status updates"}</span>
-              </div>
-            </div>
-            <span class="text-xs text-emerald-400 font-semibold group-hover:translate-x-1 transition-transform">
-              {isSv ? "Följ →" : "Follow →"}
-            </span>
-          </a>
-        </div>
-
-        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-3">
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider">
-            {isSv ? "E-postsupport" : "Official Email Inquiries"}
-          </h3>
-
-          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
-            <Mail class="w-5 h-5 text-secondary shrink-0" />
-            <div>
-              <span class="text-[11px] text-gray-400 block">{isSv ? "Allmänt & Försäljning:" : "General & Sales:"}</span>
-              <a href="mailto:contact@iptvnordic.club" class="text-xs font-bold text-white hover:text-secondary">contact@iptvnordic.club</a>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
-            <Mail class="w-5 h-5 text-secondary shrink-0" />
-            <div>
-              <span class="text-[11px] text-gray-400 block">{isSv ? "Teknisk Support:" : "Technical Support:"}</span>
-              <a href="mailto:support@castvera.com" class="text-xs font-bold text-white hover:text-secondary">support@castvera.com</a>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div class="lg:col-span-7">
-        <div class="glass-card rounded-3xl p-8 border border-white/10 shadow-2xl">
-          <h3 class="text-xl font-bold text-white mb-2">
-            {isSv ? "Skicka Supportärende" : "Send an Instant Support Ticket"}
-          </h3>
-          <p class="text-xs text-gray-400 mb-6">
-            {isSv
-              ? "Fyll i formuläret nedan så kopplas du direkt till vår support på WhatsApp."
-              : "Fill out your query below and connect directly with a technician on WhatsApp."}
-          </p>
-
-          <form id="contact-form" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="contact-name" class="block text-xs font-semibold text-gray-300 mb-1.5">
-                  {isSv ? "Ditt Namn" : "Your Full Name"}
-                </label>
-                <input
-                  type="text"
-                  id="contact-name"
-                  required
-                  placeholder="e.g. Erik Lindström"
-                  class="w-full px-4 py-3 rounded-xl bg-[#080811] border border-white/10 text-white text-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all placeholder:text-gray-600"
-                />
-              </div>
-
-              <div>
-                <label for="contact-email" class="block text-xs font-semibold text-gray-300 mb-1.5">
-                  {isSv ? "E-postadress" : "Email Address"}
-                </label>
-                <input
-                  type="email"
-                  id="contact-email"
-                  required
-                  placeholder="name@example.com"
-                  class="w-full px-4 py-3 rounded-xl bg-[#080811] border border-white/10 text-white text-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all placeholder:text-gray-600"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="contact-device" class="block text-xs font-semibold text-gray-300 mb-1.5">
-                  {isSv ? "Din Enhet / App" : "Your Device / App"}
-                </label>
-                <select
-                  id="contact-device"
-                  class="w-full px-4 py-3 rounded-xl bg-[#080811] border border-white/10 text-white text-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
-                >
-                  <option value="Smart TV (Samsung/LG/Sony)">Smart TV (Samsung/LG/Sony)</option>
-                  <option value="Amazon Firestick 4K">Amazon Firestick 4K</option>
-                  <option value="Apple TV 4K">Apple TV 4K</option>
-                  <option value="Android TV / Box">Android TV / Box</option>
-                  <option value="iPhone / iPad">iPhone / iPad</option>
-                  <option value="Windows PC / Mac">Windows PC / Mac</option>
-                  <option value="MAG / Formuler">MAG / Formuler</option>
-                  <option value="Other / Not Sure">{isSv ? "Annan / Osäker" : "Other / Not Sure"}</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="contact-topic" class="block text-xs font-semibold text-gray-300 mb-1.5">
-                  {isSv ? "Ämne" : "Inquiry Subject"}
-                </label>
-                <select
-                  id="contact-topic"
-                  class="w-full px-4 py-3 rounded-xl bg-[#080811] border border-white/10 text-white text-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
-                >
-                  <option value="Request 24h Free Trial">{isSv ? "Begär 24h Gratis Test" : "Request 24h Free Trial"}</option>
-                  <option value="Order 12-Month Plan (€55)">{isSv ? "Beställ 12 Månader (600 kr)" : "Order 12-Month Plan (€55)"}</option>
-                  <option value="Setup Assistance (M3U / Xtream)">{isSv ? "Hjälp med Installation" : "Setup Assistance (M3U / Xtream)"}</option>
-                  <option value="Billing & Refund Question">{isSv ? "Betalning & Återbetalning" : "Billing & Refund Question"}</option>
-                  <option value="General Question">{isSv ? "Allmän Fråga" : "General Question"}</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="contact-message" class="block text-xs font-semibold text-gray-300 mb-1.5">
-                {isSv ? "Ditt Meddelande" : "Your Message"}
-              </label>
-              <textarea
-                id="contact-message"
-                rows="4"
-                required
-                placeholder={isSv ? "Berätta vad du behöver hjälp med..." : "Tell us what you need help with..."}
-                class="w-full px-4 py-3 rounded-xl bg-[#080811] border border-white/10 text-white text-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all placeholder:text-gray-600"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              class="w-full py-4 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm shadow-xl shadow-secondary/25 hover:shadow-secondary/40 hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-2"
-            >
-              <MessageSquare class="w-4 h-4" />
-              <span>{isSv ? "Skicka via WhatsApp" : "Send Message via WhatsApp Dispatch"}</span>
-            </button>
-          </form>
+      <div class="glass-card rounded-2xl p-7 border border-emerald-500/25">
+        <ShieldCheck class="w-6 h-6 text-emerald-400 mb-3" />
+        <h2 class="text-lg font-bold text-white mb-2">
+          {isSv ? 'Upphovsrätt & DMCA' : 'Copyright & DMCA Inquiries'}
+        </h2>
+        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+          {isSv
+            ? 'Vi respekterar upphovsrätt och behandlar alla meddelanden om borttagning skyndsamt. Vi säljer inga TV-abonnemang.'
+            : 'We respect all intellectual property rights and act promptly on legitimate copyright requests. Read our full DMCA policy for details.'}
+        </p>
+        <div class="flex flex-wrap items-center gap-4 text-sm font-bold">
+          <a href="mailto:contact@iptvnordic.club?subject=DMCA%20Notice" class="text-emerald-400 hover:underline">contact@iptvnordic.club</a>
+          <a href="/dmca/" class="text-secondary hover:underline">DMCA Policy →</a>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = (document.getElementById('contact-name') as HTMLInputElement).value;
-      const email = (document.getElementById('contact-email') as HTMLInputElement).value;
-      const device = (document.getElementById('contact-device') as HTMLSelectElement).value;
-      const topic = (document.getElementById('contact-topic') as HTMLSelectElement).value;
-      const msg = (document.getElementById('contact-message') as HTMLTextAreaElement).value;
-
-      const formatted = `Hello IPTV Nordic Support%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Device:* ${encodeURIComponent(device)}%0A*Topic:* ${encodeURIComponent(topic)}%0A*Message:* ${encodeURIComponent(msg)}`;
-      window.open(`https://wa.me/18036582620?text=${formatted}`, '_blank');
-    });
-  }
-</script>

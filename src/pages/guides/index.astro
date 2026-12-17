@@ -2,9 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
 import Footer from '../../components/Footer.astro';
-import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import ExitPopup from '../../components/ExitPopup.astro';
-import { BookOpen, Calendar, ArrowRight, Tv } from 'lucide-astro';
+import { BookOpen, Calendar, ArrowRight, ShieldCheck } from 'lucide-astro';
 import { getCollection } from 'astro:content';
 
 export const prerender = true;
@@ -15,16 +13,16 @@ const sortedGuides = allGuides.sort((a, b) => b.data.pubDate.valueOf() - a.data.
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iptvnordic.club/" },
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iptvnordic.club/en/" },
     { "@type": "ListItem", "position": 2, "name": "Guides & Tutorials", "item": "https://iptvnordic.club/guides/" }
   ]
 };
 ---
 
 <Layout
-  title="IPTV Nordic Guides & Setup Tutorials — TiviMate, IBO Player, Apple TV & More"
-  description="Step-by-step IPTV setup tutorials for Samsung Smart TV, LG webOS (IBO Player), Firestick (TiviMate), Apple TV 4K, Formuler Z11 vs Nvidia Shield, and buffering fixes."
-  keywords="iptv guides, smart iptv nordic setup, tivimate setup guide, ibo player lg webos, iptv apple tv, nordisk iptv guide"
+  title="Streaming Hardware, Media Player & Fiber Guides — Nordic Streaming Tech"
+  description="Independent technical guides for Apple TV 4K, Nvidia Shield, Formuler Z11, Samsung Tizen, LG webOS, home network buffering fixes, and legal Scandinavian streaming."
+  keywords="streaming guides, apple tv 4k apps, nvidia shield vs formuler, fix streaming buffering, nordic fiber guide"
   schema={breadcrumbSchema}
 >
   <StickyHeader />
@@ -32,38 +30,34 @@ const breadcrumbSchema = {
   <main class="py-16 md:py-24 bg-[#06060B]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="text-center max-w-3xl mx-auto mb-14">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
           <BookOpen class="w-3.5 h-3.5" />
           <span>Technical Knowledge Base</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
-          IPTV Nordic <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Guides &amp; Tutorials</span>
+          Streaming Hardware &amp; <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Setup Guides</span>
         </h1>
         <p class="text-base sm:text-lg text-gray-300">
-          Practical device setup walkthroughs, player configurations, hardware comparisons, and fiber optimization tips for Scandinavian streaming.
+          Practical device benchmarks, legal media-player configuration tutorials, and fiber networking guides for Scandinavia.
         </p>
       </div>
 
-      <!-- Featured Banner -->
-      <div class="glass-card-glow rounded-3xl p-8 sm:p-10 border border-secondary/40 mb-16 bg-gradient-to-r from-[#0c1322] via-surface to-[#0c1322] flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-        <div class="flex items-center gap-5">
-          <div class="w-14 h-14 rounded-2xl bg-secondary/20 border border-secondary/40 flex items-center justify-center text-secondary shrink-0">
-            <Tv class="w-7 h-7" />
-          </div>
+      <!-- Compliance Notice Banner -->
+      <div class="rounded-2xl p-6 border border-emerald-500/25 mb-14 bg-emerald-500/5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <ShieldCheck class="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-widest text-secondary bg-secondary/15 px-2.5 py-0.5 rounded-full border border-secondary/30">Free 24-Hour Trial</span>
-            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1.5">Need a Test Line While Following a Setup Guide?</h2>
-            <p class="text-xs sm:text-sm text-gray-300 mt-1">Test 4K &amp; 50/60 FPS Nordic channels on your own device before choosing a plan.</p>
+            <p class="text-sm font-bold text-white">100% Informational &amp; Independent Editorial Content</p>
+            <p class="text-xs text-gray-300 mt-0.5">We do not sell TV subscriptions or stream copyrighted channels. Subscribe directly through official regional rights holders.</p>
           </div>
         </div>
-
         <a
-          href="/#pricing"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm hover:brightness-110 active:scale-95 transition-all shrink-0 shadow-lg shadow-secondary/20"
+          href="/sports/"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-all shrink-0"
         >
-          <span>View Plans (€8 – €55)</span>
-          <ArrowRight class="w-4 h-4" />
+          <span>Official Broadcasters</span>
+          <ArrowRight class="w-3.5 h-3.5" />
         </a>
       </div>
 
@@ -108,6 +102,4 @@ const breadcrumbSchema = {
   </main>
 
   <Footer />
-  <FloatingWhatsApp />
-  <ExitPopup />
 </Layout>

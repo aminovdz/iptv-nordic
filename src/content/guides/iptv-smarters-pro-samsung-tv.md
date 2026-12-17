@@ -1,11 +1,11 @@
 ---
 title: "How to Install IPTV Smarters Pro on Samsung Smart TV (Tizen OS Guide 2026)"
-description: "Step-by-step guide to installing and logging into IPTV Smarters Pro on Samsung Smart TV (Tizen OS) using Xtream Codes API, plus troubleshooting tips for Nordic 4K channels."
+description: "Step-by-step guide to installing and configuring IPTV Smarters Pro on Samsung Smart TV (Tizen OS) for lawful/free-to-air playlists, plus Tizen network & motion settings."
 pubDate: "2026-09-15"
-updatedDate: "2026-12-14"
+updatedDate: "2026-12-17"
 heroImage: "/images/guides/iptv-smarters-pro-samsung-tv.svg"
 imageAlt: "IPTV Smarters Pro setup guide on Samsung Tizen Smart TV"
-author: "IPTV Nordic Technical Team"
+author: "Nordic Streaming Tech Editorial Team"
 tags:
   - IPTV Smarters Pro
   - Samsung TV
@@ -15,7 +15,7 @@ tags:
 
 Samsung QLED, Neo QLED, and OLED Smart TVs run **Tizen OS** rather than Android TV, which means you install IPTV apps directly from the **Samsung Smart Hub**. **IPTV Smarters Pro** is one of the most popular free options on Samsung Smart TVs because it supports **Xtream Codes API** natively — giving you organized Live TV, Movies, Series, and EPG sections without paying a separate app activation fee.
 
-This guide shows you how to install IPTV Smarters Pro on Samsung Tizen TVs, enter your IPTV Nordic login cleanly, and avoid the most common Tizen playback issues.
+This guide shows you how to install IPTV Smarters Pro on Samsung Tizen TVs, load a lawful free-to-air (FTA), local tuner, or licensed operator playlist cleanly, and avoid the most common Tizen playback issues. *(Note: IPTV Smarters Pro is a media player only and includes no channels.)*
 
 ---
 
@@ -41,21 +41,14 @@ Samsung occasionally varies Smart Hub app visibility between Sweden, Norway, Den
 
 ---
 
-## 3. Logging In with IPTV Nordic Xtream Codes API
+## 3. Loading a Lawful Playlist on Samsung Tizen
 
 When IPTV Smarters Pro launches on your Samsung TV:
 
-1. Accept the Terms of Use (notice that IPTV Smarters Pro is a media player only and comes empty).
-2. Choose **Login with Xtream Codes API** (do not choose *Load Your Playlist or File/URL* unless instructed).
-3. Enter the four fields from your IPTV Nordic welcome message:
-   * **Any Name:** `IPTV Nordic`
-   * **Username:** Your assigned username (case-sensitive)
-   * **Password:** Your assigned password (case-sensitive)
-   * **Server URL:** Exact `http://...` address provided to you
-4. Click **Add User**.
-5. Select the `IPTV Nordic` profile you just created and allow 20–40 seconds for Live TV, Movies, Series, and the Nordic EPG to download.
-
-> **Samsung Remote Typing Tip:** Use the **SmartThings** app on your smartphone as a remote keyboard so you can copy-paste your Server URL, Username, and Password in 5 seconds with zero typos!
+1. Accept the Terms of Use (IPTV Smarters Pro is an empty media player with no built-in content).
+2. Choose **Load Your Playlist or File/URL** (for legal FTA M3U links or local network tuners) or **Login with Xtream Codes API** if supplied by a licensed operator.
+3. Enter your playlist name and URL/credentials carefully (use the **Samsung SmartThings** phone app keyboard to paste URLs without typos).
+4. Click **Add User** and wait 20–40 seconds for your lawful channel list and XMLTV EPG to load.
 
 ---
 
@@ -83,6 +76,6 @@ See our dedicated [IPTV Buffering Fix Guide](/guides/fix-iptv-buffering/) or tes
 
 ---
 
-## 6. Test IPTV Nordic on Your Samsung Smart TV
+## 6. Official Nordic Apps on Samsung Smart TV
 
-Want to verify how 4K Swedish, Norwegian, Danish, and Finnish channels look on your Samsung QLED or OLED? Request a [free 24-hour trial](/#pricing) via WhatsApp and our team will send your Xtream Codes login in under 2 minutes.
+For licensed Swedish, Norwegian, Danish, and Finnish live TV and sports on Samsung Tizen, download the official broadcaster apps directly from the Samsung Smart Hub (**SVT Play**, **TV4 Play**, **NRK TV**, **DRTV**, **Yle Areena**, **Viaplay**, and **Max**). See our [Official Nordic Broadcasters Directory](/sports/).

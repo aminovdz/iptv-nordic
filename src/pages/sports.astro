@@ -2,247 +2,140 @@
 import Layout from '../layouts/Layout.astro';
 import StickyHeader from '../components/StickyHeader.astro';
 import Footer from '../components/Footer.astro';
-import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
-import ExitPopup from '../components/ExitPopup.astro';
-import { Trophy, Tv, Zap, ShieldCheck, ArrowRight, MessageSquare, CheckCircle2, Globe } from 'lucide-astro';
+import { Tv, ShieldCheck, CheckCircle2, ArrowRight, Globe, ExternalLink } from 'lucide-astro';
 import { currentYear } from '../utils/date';
 
 export const prerender = true;
 
-const leagues = [
+const broadcasters = [
   {
-    id: "allsvenskan",
-    name: "Allsvenskan & Superettan",
-    country: "Sweden",
-    flag: "🇸🇪",
-    sport: "Football",
-    channels: ["Max / Discovery+ SE", "TV4 Fotboll HD", "TV4 Sport Live"],
-    fps: "50/60 FPS Full HD & 4K",
-    notes: "Complete coverage of every Swedish top-flight round, Stockholm derbies, and relegation playoffs with Swedish commentary and synchronized EPG."
+    country: "Sweden 🇸🇪",
+    platforms: [
+      { name: "SVT Play", url: "https://www.svtplay.se/", focus: "Public broadcaster — national news, winter sports (FIS skiing/biathlon), athletics, and major international championships." },
+      { name: "Max (Warner Bros. Discovery)", url: "https://www.max.com/", focus: "Official licensed home of Allsvenskan, Superettan, and Olympic coverage in Sweden." },
+      { name: "TV4 Play", url: "https://www.tv4play.se/", focus: "Official Swedish broadcaster for SHL ice hockey, HockeyAllsvenskan, and select European football." },
+      { name: "Viaplay Sweden", url: "https://viaplay.se/", focus: "Official licensed sports broadcaster for Formula 1, golf, and international football rights in Sweden." }
+    ]
   },
   {
-    id: "eliteserien",
-    name: "Eliteserien & OBOS-ligaen",
-    country: "Norway",
-    flag: "🇳🇴",
-    sport: "Football",
-    channels: ["TV2 Sport Premium 1–3", "TV2 Play Sport HD", "TV2 Direkte"],
-    fps: "50/60 FPS Full HD",
-    notes: "Follow Bodø/Glimt, Rosenborg, Molde, and Brann live with low-latency Norwegian peering and 7-day catch-up replay."
+    country: "Norway 🇳🇴",
+    platforms: [
+      { name: "NRK TV", url: "https://tv.nrk.no/", focus: "Public broadcaster — winter sports, national events, and Norwegian public programming." },
+      { name: "TV 2 Play", url: "https://play.tv2.no/", focus: "Official Norwegian broadcaster for Eliteserien, OBOS-ligaen, and select UEFA club competitions." },
+      { name: "Viaplay Norway", url: "https://viaplay.no/", focus: "Licensed Norwegian streaming service for international football, Formula 1, and winter sports." }
+    ]
   },
   {
-    id: "superliga",
-    name: "3F Superliga",
-    country: "Denmark",
-    flag: "🇩🇰",
-    sport: "Football",
-    channels: ["TV3+ HD", "TV3 Sport", "Viaplay Sport News DK"],
-    fps: "50/60 FPS Full HD",
-    notes: "Every FC København vs Brøndby derby and championship round match with Danish commentary and full EPG program listings."
+    country: "Denmark 🇩🇰",
+    platforms: [
+      { name: "DRTV", url: "https://www.dr.dk/drtv/", focus: "Free Danish public-service broadcasting, major tournaments, and national events." },
+      { name: "TV 2 Play Danmark", url: "https://play.tv2.dk/", focus: "Official broadcaster for Danish handball, cycling, and domestic sports coverage." },
+      { name: "Viaplay Denmark", url: "https://viaplay.dk/", focus: "Licensed Danish sports streaming for 3F Superliga, European football, and motorsport." }
+    ]
   },
   {
-    id: "shl-hockey",
-    name: "SHL, HockeyAllsvenskan & Liiga",
-    country: "Sweden & Finland",
-    flag: "🏒",
-    sport: "Ice Hockey",
-    channels: ["TV4 Hockey", "TV4 Sport Live 1–4", "MTV Katsomo Urheilu"],
-    fps: "60 FPS High-Bitrate",
-    notes: "Fast-moving hockey requires smooth motion handling. High-bitrate 50/60 FPS feeds eliminate puck blur on large 4K Smart TVs."
-  },
-  {
-    id: "champions-league",
-    name: "UEFA Champions League & Europa League",
-    country: "Europe",
-    flag: "🏆",
-    sport: "Football",
-    channels: ["Viaplay Ultra HD 4K", "TV4 Sport", "TNT Sports Ultimate 4K"],
-    fps: "4K UHD HDR 60 FPS",
-    notes: "Multi-language audio feeds (Swedish, Norwegian, Danish, Finnish, and English) with load-balanced servers built for peak European matchnights."
-  },
-  {
-    id: "premier-league",
-    name: "English Premier League",
-    country: "United Kingdom",
-    flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-    sport: "Football",
-    channels: ["V Sport Premier League 4K", "Viaplay PL 1–5", "Sky Sports Main Event 4K"],
-    fps: "4K UHD 60 FPS",
-    notes: "Nordic studio broadcasts plus native UK 4K feeds for every weekend fixture and midweek matchday."
-  },
-  {
-    id: "f1-motorsport",
-    name: "Formula 1, Cross-Country Skiing & Biathlon",
-    country: "Nordics & Global",
-    flag: "🏁",
-    sport: "Motorsport & Winter Sports",
-    channels: ["V Sport Motor", "SVT1 / SVT2", "NRK1 / Yle TV2"],
-    fps: "50/60 FPS Full HD & 4K",
-    notes: "Uninterrupted coverage of FIS World Cup skiing, biathlon, Formula 1 Grand Prix weekends, and MotoGP."
-  },
-  {
-    id: "la-liga-serie-a",
-    name: "La Liga, Serie A & Bundesliga",
-    country: "Europe",
-    flag: "⚽",
-    sport: "Football",
-    channels: ["TV4 Play+ Sport", "V Sport Football", "V Sport Extra"],
-    fps: "Full HD & 4K",
-    notes: "El Clásico, Der Klassiker, and Serie A matchdays included alongside domestic Nordic competitions in one playlist."
+    country: "Finland 🇫🇮",
+    platforms: [
+      { name: "Yle Areena", url: "https://areena.yle.fi/", focus: "Free Finnish & Swedish-language public broadcasting and international championships." },
+      { name: "MTV Katsomo", url: "https://www.mtv.fi/", focus: "Official Finnish rights holder for Liiga ice hockey and major sports packages." },
+      { name: "Viaplay Finland", url: "https://viaplay.fi/", focus: "Licensed sports platform covering NHL, Formula 1, and international football in Finland." }
+    ]
   }
 ];
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://iptvnordic.club/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Nordic Sports Channels & Leagues Guide",
-      "item": "https://iptvnordic.club/sports/"
-    }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iptvnordic.club/en/" },
+    { "@type": "ListItem", "position": 2, "name": "Official Nordic Broadcasters Directory", "item": "https://iptvnordic.club/sports/" }
   ]
 };
 ---
 
 <Layout
-  title={`Nordic Sports IPTV Guide (${currentYear}) — 4K 60FPS Football, Hockey & Winter Sports | IPTV Nordic`}
-  description={`Explore Scandinavian and European sports leagues on IPTV Nordic in ${currentYear}: Allsvenskan, Eliteserien, Superliga, SHL hockey, Champions League, Premier League, and F1 in 4K 60FPS.`}
-  keywords="iptv nordic sports, allsvenskan iptv, eliteserien iptv, shl hockey iptv, premier league 4k iptv, nordic sports streaming"
+  title={`Official Nordic Sports Broadcasters Directory (${currentYear}) — Legal Streaming Guide`}
+  description={`Where to legally watch Scandinavian and European sports in Sweden, Norway, Denmark, and Finland in ${currentYear}: official links to SVT Play, TV4 Play, Max, NRK, TV 2 Play, DRTV, Yle Areena, MTV Katsomo, and Viaplay.`}
+  keywords="official nordic sports broadcasters, legal sports streaming sweden norway denmark finland, svt play, tv4 play, nrk tv, yle areena"
   schema={breadcrumbSchema}
 >
   <StickyHeader />
 
   <main class="py-14 sm:py-20 bg-[#06060B] min-h-screen">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <nav aria-label="Breadcrumb" class="mb-8 text-xs text-gray-400">
         <ol class="flex items-center gap-2">
-          <li><a href="/" class="hover:text-secondary transition-colors">Home</a></li>
+          <li><a href="/en/" class="hover:text-secondary transition-colors">Home</a></li>
           <li>/</li>
-          <li class="text-white font-semibold">Sports Coverage Guide</li>
+          <li class="text-white font-semibold">Official Broadcasters Directory</li>
         </ol>
       </nav>
 
       <header class="text-center max-w-3xl mx-auto mb-14">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-4">
-          <Trophy class="w-4 h-4" />
-          <span>{currentYear} Scandinavian Sports Broadcast Guide</span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <ShieldCheck class="w-4 h-4" />
+          <span>Licensed &amp; Official Streaming Directory • {currentYear}</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
-          Nordic &amp; European <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">4K 60FPS Sports Coverage</span>
+          Official Nordic <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Sports &amp; TV Broadcasters</span>
         </h1>
         <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-          A complete breakdown of Scandinavian domestic leagues, European football, ice hockey, and winter sports available through one unified IPTV Nordic playlist — engineered for smooth 50/60 FPS playback.
+          An informational directory of licensed public and commercial streaming platforms across Sweden, Norway, Denmark, and Finland. Always subscribe directly through official rights holders for guaranteed broadcast quality and legal compliance.
         </p>
       </header>
 
-      <!-- Key Technical Specs for Sports -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
-        <div class="glass-card rounded-2xl p-6 border border-white/10">
-          <Zap class="w-6 h-6 text-secondary mb-3" />
-          <h2 class="text-base font-bold text-white mb-1.5">50/60 FPS Motion Clarity</h2>
-          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-            Standard 25/30 FPS streams introduce stutter during fast football passes and SHL hockey pucks. Our sports feeds prioritize native 50/60 FPS encoding.
-          </p>
-        </div>
-        <div class="glass-card rounded-2xl p-6 border border-white/10">
-          <Globe class="w-6 h-6 text-secondary mb-3" />
-          <h2 class="text-base font-bold text-white mb-1.5">Multi-Country Commentary</h2>
-          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-            Switch between Swedish, Norwegian, Danish, Finnish, and English broadcast feeds for major UEFA and Premier League fixtures.
-          </p>
-        </div>
-        <div class="glass-card rounded-2xl p-6 border border-white/10">
-          <ShieldCheck class="w-6 h-6 text-emerald-400 mb-3" />
-          <h2 class="text-base font-bold text-white mb-1.5">Test Before Matchday</h2>
-          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-            Request a 24-hour free trial on your own TV or streaming box to verify picture quality and stability before committing to a plan.
-          </p>
-        </div>
+      <!-- Directory by Country -->
+      <div class="space-y-8 mb-14">
+        {broadcasters.map((group) => (
+          <section class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+            <h2 class="text-2xl font-extrabold text-white mb-6 flex items-center gap-2">
+              <Globe class="w-5 h-5 text-secondary" />
+              <span>{group.country}</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {group.platforms.map((p) => (
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-secondary/40 transition-all block group"
+                >
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <h3 class="text-base font-bold text-white group-hover:text-secondary transition-colors">{p.name}</h3>
+                    <ExternalLink class="w-4 h-4 text-gray-400 group-hover:text-secondary shrink-0" />
+                  </div>
+                  <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">{p.focus}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
 
-      <!-- Leagues Directory -->
-      <section aria-label="Supported Leagues and Channels" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-        {leagues.map((league) => (
-          <article id={league.id} class="glass-card rounded-2xl p-6 border border-white/10 hover:border-secondary/40 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-white/10">
-                <div class="flex items-center gap-3">
-                  <span class="text-2xl" aria-hidden="true">{league.flag}</span>
-                  <div>
-                    <h2 class="text-lg font-extrabold text-white">{league.name}</h2>
-                    <p class="text-xs text-gray-400">{league.country} • {league.sport}</p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-secondary/10 border border-secondary/25 text-secondary text-[11px] font-bold shrink-0">
-                  {league.fps}
-                </span>
-              </div>
-
-              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
-                {league.notes}
-              </p>
-            </div>
-
-            <div class="pt-3 border-t border-white/5">
-              <span class="text-[10px] uppercase tracking-wider font-bold text-gray-400 block mb-2">Typical Broadcast Feeds</span>
-              <div class="flex flex-wrap gap-1.5">
-                {league.channels.map((ch) => (
-                  <span class="text-[11px] font-mono bg-white/5 border border-white/10 px-2 py-0.5 rounded text-secondary">
-                    {ch}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <!-- Setup Tips for Zero-Buffer Matchdays -->
-      <section class="glass-card rounded-3xl p-8 sm:p-10 border border-white/10 mb-14">
-        <h2 class="text-2xl font-extrabold text-white mb-4">Recommended Matchday Setup for Zero Buffering</h2>
+      <!-- Technical Playback Tips -->
+      <section class="glass-card rounded-3xl p-8 border border-white/10">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-4 flex items-center gap-2">
+          <Tv class="w-5 h-5 text-secondary" />
+          <span>Getting the Best 50 Hz / 4K Quality from Official Sports Apps</span>
+        </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-300 mb-6">
           <div class="flex items-start gap-2.5">
             <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
-            <span>Use wired Cat6 Ethernet on Smart TVs, Apple TV 4K, or Formuler/Shield boxes for sub-10ms ping.</span>
+            <span>Enable <strong>Match Frame Rate</strong> on Apple TV 4K so 50 FPS European broadcasts play without judder.</span>
           </div>
           <div class="flex items-start gap-2.5">
             <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
-            <span>Connect via <a href="/guides/xtream-codes-api-explained/" class="text-secondary hover:underline">Xtream Codes API</a> for faster EPG syncing and 7-day catch-up support.</span>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
-            <span>Set your player buffer to Medium/Large in <a href="/guides/tivimate-setup-guide/" class="text-secondary hover:underline">TiviMate</a> or <a href="/guides/ibo-player-installation/" class="text-secondary hover:underline">IBO Player</a>.</span>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <CheckCircle2 class="w-4 h-4 text-secondary shrink-0 mt-1" />
-            <span>Having router congestion? Follow our <a href="/guides/fix-iptv-buffering/" class="text-secondary hover:underline">5-step buffering troubleshooting guide</a>.</span>
+            <span>Connect your TV or streaming box via Cat6 Ethernet to avoid apartment 2.4 GHz Wi-Fi congestion.</span>
           </div>
         </div>
-
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href="/#pricing"
-            class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-sm shadow-lg hover:brightness-110 transition-all inline-flex items-center gap-2"
-          >
-            <span>View Subscription Plans (€8 – €55)</span>
+        <div class="flex flex-wrap gap-3">
+          <a href="/guides/fix-iptv-buffering/" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-secondary text-[#06060B] font-extrabold text-xs hover:brightness-110 transition-all">
+            <span>Read Home Network Buffering Guide</span>
             <ArrowRight class="w-4 h-4" />
           </a>
-          <a
-            href="https://wa.me/18036582620?text=Hi%2C%20I%20would%20like%20to%20request%20a%2024h%20free%20trial%20for%20Nordic%20sports"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/15 transition-all inline-flex items-center gap-2"
-          >
-            <MessageSquare class="w-4 h-4 text-secondary" />
-            <span>Request 24h Free Trial</span>
+          <a href="/guides/best-iptv-box-2026/" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-all">
+            <span>Compare 4K Streaming Boxes</span>
+            <ArrowRight class="w-4 h-4" />
           </a>
         </div>
       </section>
@@ -251,6 +144,4 @@ const breadcrumbSchema = {
   </main>
 
   <Footer />
-  <FloatingWhatsApp />
-  <ExitPopup />
 </Layout>

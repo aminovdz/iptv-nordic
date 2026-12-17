@@ -1,310 +1,203 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
-import PricingCard from '../../components/PricingCard.astro';
-import ReferralBanner from '../../components/ReferralBanner.astro';
-import ProcessSteps from '../../components/ProcessSteps.astro';
 import SupportedDevices from '../../components/SupportedDevices.astro';
 import CitiesList from '../../components/CitiesList.astro';
-import ContactForm from '../../components/ContactForm.astro';
-import CTASection from '../../components/CTASection.astro';
 import Footer from '../../components/Footer.astro';
-import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import ExitPopup from '../../components/ExitPopup.astro';
-import LiveScores from '../../components/LiveScores.astro';
-import { ShieldCheck, Zap, Star, ArrowRight, MessageSquare, Cpu } from 'lucide-astro';
+import { BookOpen, Cpu, Wifi, Tv, ShieldCheck, ArrowRight, Globe } from 'lucide-astro';
 import { currentYear } from '../../utils/date';
 
 export const prerender = true;
 
 const alternates = [
-  { lang: 'en', href: 'https://iptvnordic.club/' },
+  { lang: 'en', href: 'https://iptvnordic.club/en/' },
   { lang: 'sv', href: 'https://iptvnordic.club/sv/' },
-  { lang: 'x-default', href: 'https://iptvnordic.club/' },
+  { lang: 'x-default', href: 'https://iptvnordic.club/en/' },
 ];
 
 const swedishFaqs = [
   {
-    question: "Vad är Nordisk IPTV och hur fungerar det i Sverige?",
-    answer: "Nordisk IPTV levererar digital TV, livesport och filmer direkt via ditt fiber- eller bredbandsnät. Genom att ansluta via M3U-spellista eller Xtream Codes API slipper du dyra traditionella kabelavtal och parabolantenner."
+    question: "Säljer iptvnordic.club TV-abonnemang eller IPTV-linjer?",
+    answer: "Nej. iptvnordic.club är en rent redaktionell och teknisk guide-sajt för streaminghårdvara, nätverksoptimering, mediaspelare och officiella lagliga streamingtjänster i Norden. Vi säljer inga TV-abonnemang och distribuerar inga sändningar."
   },
   {
-    question: "Vilka enheter fungerar bäst med IPTV Nordic?",
-    answer: "IPTV Nordic fungerar på Samsung Smart TV (Tizen), LG Smart TV (webOS), Apple TV 4K, Amazon Firestick 4K Max, Android TV, Nvidia Shield, Formuler Z11 samt mobil och surfplatta via appar som TiviMate, IBO Player, UHF och IPTV Smarters Pro."
+    question: "Vilka officiella lagliga streamingtjänster finns i Sverige?",
+    answer: "För svensk TV och sport finns licensierade tjänster som SVT Play (kostnadsfritt via public service), TV4 Play, Viaplay, Max, Prime Video och operatörspaket från Telia, Tele2 och Allente."
   },
   {
-    question: "Kan jag testa Nordisk IPTV gratis innan jag beställer?",
-    answer: "Ja! Vi erbjuder ett kostnadsfritt 24-timmarstest så att du kan prova bildkvalitet, kanaler och stabilitet på din egen TV innan du väljer abonnemang."
+    question: "Vilken streamingbox är bäst för 4K-TV på svenskt fiber?",
+    answer: "Apple TV 4K (128 GB Ethernet) och Nvidia Shield TV Pro är de starkaste allround-boxarna för nordiska appar som SVT Play, TV4 Play, Viaplay och Max med 50 Hz-matchning och Gigabit Ethernet."
   },
   {
-    question: "Hur snabbt sker aktiveringen efter beställning?",
-    answer: "Aktiveringen tar normalt under 2 minuter. Du får dina inloggningsuppgifter (Xtream Codes & M3U-länk) samt svensk installationshjälp direkt via WhatsApp eller e-post."
+    question: "Hur minskar jag buffring på Telia, Bahnhof eller Tele2?",
+    answer: "Använd trådad Cat6-nätverkskabel eller 5 GHz Wi-Fi i samma rum, byt DNS till Cloudflare (1.1.1.1) och aktivera bildfrekvensmatchning (50 Hz) på din Apple TV eller Android TV-box."
   },
   {
-    question: "Vad gäller för återbetalning och bindningstid?",
-    answer: "Alla abonnemang saknar bindningstid. Dessutom ingår 24 timmars öppet köp — om tjänsten inte fungerar som utlovat på din enhet återbetalar vi hela beloppet."
-  },
-  {
-    question: "Kan jag se svensk TV utomlands på semestern?",
-    answer: "Ja! IPTV Nordic har inga geografiska begränsningar, vilket gör att du kan titta på SVT, TV4 och nordisk sport i Spanien, Thailand, USA eller var du än befinner dig."
+    question: "Kan jag se SVT Play och svenska appar på semestern inom EU?",
+    answer: "Enligt EU:s portabilitetsförordning fungerar många licensierade svenska betaltjänster (som TV4 Play, Viaplay och Max) vid tillfälliga resor inom EU/EES efter verifiering av svensk hemvist."
   }
 ];
 
-const swedishSchema = [
-  {
-    "@type": "Service",
-    "@id": "https://iptvnordic.club/sv/#service",
-    "name": "Nordisk IPTV — IPTV Nordic Sverige",
-    "serviceType": "IPTV Streaming Service",
-    "provider": { "@id": "https://iptvnordic.club/#organization" },
-    "areaServed": ["SE", "NO", "DK", "FI"],
-    "description": "Nordisk IPTV med svenska, norska, danska och finska kanaler i 4K Ultra HD och 60 FPS livesport. Testa gratis i 24 timmar.",
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "IPTV Nordic Abonnemang (Sverige)",
-      "itemListElement": [
-        { "@type": "Offer", "name": "12 Månader VIP-Pass (+ 1 Månad Gratis)", "price": "600", "priceCurrency": "SEK", "url": "https://iptvnordic.club/sv/#pricing" },
-        { "@type": "Offer", "name": "6 Månader", "price": "330", "priceCurrency": "SEK", "url": "https://iptvnordic.club/sv/#pricing" },
-        { "@type": "Offer", "name": "3 Månader", "price": "220", "priceCurrency": "SEK", "url": "https://iptvnordic.club/sv/#pricing" },
-        { "@type": "Offer", "name": "1 Månad", "price": "88", "priceCurrency": "SEK", "url": "https://iptvnordic.club/sv/#pricing" }
-      ]
-    }
-  },
-  {
-    "@type": "FAQPage",
-    "mainEntity": swedishFaqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  }
+const faqSchema = {
+  "@type": "FAQPage",
+  "mainEntity": swedishFaqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+  }))
+};
+
+const swedishResources = [
+  { title: 'Bästa Streamingboxen 2026: Formuler Z11 vs Nvidia Shield vs Apple TV', href: '/guides/best-iptv-box-2026/', tag: 'Hårdvara' },
+  { title: 'Stoppa Buffring: 5 Tekniska Nätverksfixar för Fiber & Wi-Fi', href: '/guides/fix-iptv-buffering/', tag: 'Nätverk' },
+  { title: 'Guide för Sverige: Fiberoperatörer & Officiella Streamingappar', href: '/locations/sweden/', tag: 'Sverige' },
+  { title: 'Officiella Nordiska Sporträttigheter & Lagliga Tjänster', href: '/sports/', tag: 'Sportguide' },
+  { title: 'Bästa Mediaspelarna för Apple TV 4K (tvOS)', href: '/guides/best-iptv-apple-tv/', tag: 'Apple TV' },
+  { title: 'Laglig Svensk TV Utomlands: EU-Portabilitet & Reseguide', href: '/guides/watch-swedish-tv-abroad/', tag: 'Resa & EU' },
 ];
 ---
 
 <Layout
-  title={`Nordisk IPTV (${currentYear}) — Svenska & Nordiska Kanaler i 4K | Gratis 24h Test`}
-  description="Bästa Nordisk IPTV i Sverige, Norge, Danmark och Finland. Streama SVT, TV4, Allsvenskan och SHL i 4K & 60 FPS utan bindningstid. Prova gratis i 24 timmar!"
-  keywords="nordisk iptv, iptv sverige, bästa iptv sverige, iptv nordic, iptv abonnemang, allsvenskan iptv, smart iptv sverige"
+  title={`Nordisk Streaming- & Teknikguide (${currentYear}) — Hårdvara, Fiber & Lagliga Appar`}
+  description={`Oberoende svensk teknikguide (${currentYear}) för 4K-streamingboxar (Apple TV 4K, Nvidia Shield), fiberoptimering på Telia/Bahnhof och officiella nordiska streamingtjänster.`}
+  keywords="nordisk streaming guide, apple tv 4k sverige, nvidia shield test, fixa buffring fiber, laglig streaming sverige, svt play tv4 play"
   lang="sv"
   alternates={alternates}
-  schema={swedishSchema}
+  schema={faqSchema}
 >
   <StickyHeader lang="sv" />
 
   <main class="bg-[#06060B]">
 
-    <!-- 1. Hero Section (Swedish) -->
-    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden" aria-label="Hero Sektion">
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,229,255,0.15),rgba(6,6,11,0))] pointer-events-none"></div>
+    <!-- Swedish Editorial Hero -->
+    <section class="relative pt-14 pb-20 md:pt-24 md:pb-28 overflow-hidden" aria-label="Redaktionell Översikt">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,229,255,0.14),rgba(6,6,11,0))] pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-          <div class="lg:col-span-7 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/90 border border-secondary/30 shadow-lg shadow-secondary/10 mb-6 backdrop-blur-md">
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
-              <span class="text-xs font-semibold text-gray-200 tracking-wide">
-                Nordisk IPTV • 4K Ultra HD &amp; 60 FPS • {currentYear}
-              </span>
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
-              Nordisk <span class="bg-gradient-to-r from-secondary via-cyan-300 to-accent bg-clip-text text-transparent">IPTV</span> — Alla Svenska &amp; Nordiska Kanaler i 4K
-            </h1>
-
-            <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0 font-normal">
-              Samla svensk, norsk, dansk och finsk TV i ett enda abonnemang utan bindningstid. Njut av Allsvenskan, SHL, Champions League och film i 4K med svensk EPG, 7 dagars catch-up och gratis 24-timmarstest.
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-9 text-xs sm:text-sm text-gray-300 font-medium">
-              <span class="text-gray-400 font-semibold uppercase tracking-wider text-xs">Täckning:</span>
-              <a href="/locations/sweden/" class="flex items-center gap-1.5 px-3 py-1 bg-white/5 hover:border-secondary/40 rounded-full border border-white/10 transition-colors">🇸🇪 Sverige</a>
-              <a href="/locations/norway/" class="flex items-center gap-1.5 px-3 py-1 bg-white/5 hover:border-secondary/40 rounded-full border border-white/10 transition-colors">🇳🇴 Norge</a>
-              <a href="/locations/denmark/" class="flex items-center gap-1.5 px-3 py-1 bg-white/5 hover:border-secondary/40 rounded-full border border-white/10 transition-colors">🇩🇰 Danmark</a>
-              <a href="/locations/finland/" class="flex items-center gap-1.5 px-3 py-1 bg-white/5 hover:border-secondary/40 rounded-full border border-white/10 transition-colors">🇫🇮 Finland</a>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
-              <a
-                href="#pricing"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-base shadow-xl shadow-secondary/25 hover:brightness-110 active:scale-98 transition-all group"
-              >
-                <span>Se Priser (Från 88 kr/mån)</span>
-                <ArrowRight class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </a>
-
-              <a
-                href="https://wa.me/18036582620?text=Hej%20IPTV%20Nordic%2C%20jag%20vill%20ha%20ett%20gratis%20test%20i%2024%20timmar"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-surface hover:bg-surface-hover text-white font-bold text-base border border-white/15 hover:border-secondary/50 shadow-lg transition-all"
-              >
-                <MessageSquare class="w-5 h-5 text-secondary" />
-                <span>Testa Gratis i 24h</span>
-              </a>
-            </div>
-
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
-              <div class="flex flex-col items-center lg:items-start">
-                <div class="flex items-center gap-1 text-secondary mb-1">
-                  <Zap class="w-4 h-4" />
-                  <span class="text-xs font-bold uppercase tracking-wider text-gray-200">50/60 FPS</span>
-                </div>
-                <span class="text-xs text-gray-400">Mjuk Livesport</span>
-              </div>
-
-              <div class="flex flex-col items-center lg:items-start">
-                <div class="flex items-center gap-1 text-amber-400 mb-1">
-                  <Star class="w-4 h-4 fill-amber-400" />
-                  <span class="text-xs font-bold uppercase tracking-wider text-gray-200">24h Test</span>
-                </div>
-                <span class="text-xs text-gray-400">Prova Innan Köp</span>
-              </div>
-
-              <div class="flex flex-col items-center lg:items-start">
-                <div class="flex items-center gap-1 text-emerald-400 mb-1">
-                  <ShieldCheck class="w-4 h-4" />
-                  <span class="text-xs font-bold uppercase tracking-wider text-gray-200">Öppet Köp</span>
-                </div>
-                <span class="text-xs text-gray-400">24h Garanti</span>
-              </div>
-            </div>
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/90 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-wider mb-6">
+            <BookOpen class="w-3.5 h-3.5" />
+            <span>Oberoende Nordisk Teknik- &amp; Streamingguide • {currentYear}</span>
           </div>
 
-          <div class="lg:col-span-5 relative">
-            <div class="relative rounded-2xl p-1 bg-gradient-to-b from-secondary/40 via-accent/20 to-transparent shadow-2xl shadow-secondary/15">
-              <div class="rounded-[14px] bg-[#0c0c16] overflow-hidden border border-white/10 p-3">
-                <img
-                  src="/images/iptv-nordic-player-mockup.svg"
-                  alt="Nordisk IPTV — 4K Ultra HD Spelare för Svenska och Skandinaviska Kanaler"
-                  class="w-full h-auto rounded-xl shadow-inner"
-                  width="900"
-                  height="520"
-                  loading="eager"
-                />
-              </div>
-            </div>
-          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
+            Guider för <span class="bg-gradient-to-r from-secondary via-cyan-300 to-accent bg-clip-text text-transparent">4K-Hårdvara, Fiber &amp; Laglig Streaming</span> i Norden
+          </h1>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Nordic Sports Coverage -->
-    <LiveScores lang="sv" />
-
-    <!-- 3. Swedish Comparison Section (Single Clean Responsive Table) -->
-    <section class="py-16 md:py-24 bg-[#080812] border-y border-white/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto text-center mb-14">
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            Varför Välja IPTV Nordic för Svensk &amp; Skandinavisk TV?
-          </h2>
-          <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
-            Med fiber från Telia, Bahnhof, Tele2 eller Bredband2 får du ut maximal skärpa av din 4K-TV. <strong>IPTV Nordic</strong> samlar svenska och nordiska kanaler med svensk EPG-tablå, 7 dagars repris och smidig installation på Smart TV, Apple TV och Android.
+          <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+            Praktiska och helt informativa guider för dig som streamar i Sverige, Norge, Danmark och Finland. Jämför 4K-boxar, optimera hemmets fibernätverk, konfigurera lagliga mediaspelare och hitta officiella sändningsrättigheter.
           </p>
-        </div>
 
-        <div class="glass-card rounded-3xl p-5 sm:p-8 md:p-10 border border-white/10 mb-14 shadow-2xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider mb-2">
-                <Cpu class="w-3.5 h-3.5" />
-                <span>Jämförelse</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-black text-white">
-                IPTV Nordic vs. Traditionell Kabel-TV &amp; Streamingpaket
-              </h3>
-            </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+            <a
+              href="/guides/"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-secondary to-accent text-[#06060B] font-extrabold text-base shadow-xl shadow-secondary/20 hover:brightness-110 transition-all"
+            >
+              <span>Utforska Alla Guider</span>
+              <ArrowRight class="w-5 h-5" />
+            </a>
+            <a
+              href="/sports/"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-surface hover:bg-surface-hover text-white font-bold text-base border border-white/15 hover:border-secondary/50 transition-all"
+            >
+              <Tv class="w-5 h-5 text-secondary" />
+              <span>Officiella Sporträttigheter</span>
+            </a>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[600px] text-left text-xs sm:text-sm text-gray-300">
-              <thead>
-                <tr class="border-b border-white/10 text-white font-bold uppercase tracking-wider text-[11px] bg-white/5">
-                  <th class="p-4 rounded-tl-xl">Funktion</th>
-                  <th class="p-4 text-secondary font-black bg-secondary/10 border-x-2 border-secondary/30">IPTV Nordic</th>
-                  <th class="p-4 text-gray-400">Andra IPTV-tjänster</th>
-                  <th class="p-4 text-gray-400 rounded-tr-xl">Kabel-TV / Flera Appar</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-white/5">
-                <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white">Bildkvalitet &amp; FPS</td>
-                  <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30">H.265 4K UHD &amp; 50/60 FPS</td>
-                  <td class="p-4 text-gray-400">Ofta komprimerad 720p/1080i</td>
-                  <td class="p-4 text-gray-400">HD/4K men kräver flera paket</td>
-                </tr>
-                <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white">EPG &amp; Catch-Up</td>
-                  <td class="p-4 text-white font-bold bg-secondary/5 border-x-2 border-secondary/30">Tidssynkad nordisk EPG + 7 dagars repris</td>
-                  <td class="p-4 text-gray-400">Ofta saknad eller fel tidzon</td>
-                  <td class="p-4 text-gray-400">Varierar mellan operatörer</td>
-                </tr>
-                <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white">Test &amp; Garanti</td>
-                  <td class="p-4 text-emerald-400 font-bold bg-secondary/5 border-x-2 border-secondary/30">Gratis 24h test + 24h öppet köp</td>
-                  <td class="p-4 text-gray-400">Sällan återbetalning</td>
-                  <td class="p-4 text-gray-400">Ofta 12–24 månaders bindning</td>
-                </tr>
-                <tr class="hover:bg-white/5 transition-colors">
-                  <td class="p-4 font-bold text-white">Årskostnad</td>
-                  <td class="p-4 text-secondary font-black bg-secondary/5 border-x-2 border-secondary/30 rounded-br-xl">600 kr (€55) / år (+ 1 mån gratis)</td>
-                  <td class="p-4 text-gray-400">1 200–2 000 kr / år</td>
-                  <td class="p-4 text-gray-400">8 000–14 000 kr / år</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="inline-flex items-center gap-2 text-xs text-gray-400 bg-white/5 px-4 py-2 rounded-xl border border-white/10">
+            <ShieldCheck class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>100% informativ teknikpublikation — vi säljer inga TV-abonnemang och tillhandahåller inga olisensierade strömmar.</span>
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <img
-            src="/images/nordisk-iptv-devices.svg"
-            alt="Nordisk IPTV enheter som stöds — Samsung, LG, Firestick, Apple TV och Android"
-            class="w-full rounded-2xl border border-white/10 shadow-2xl"
-            width="900"
-            height="500"
-            loading="lazy"
-          />
-          <img
-            src="/images/iptv-nordic-map-servers.svg"
-            alt="Nordisk IPTV täckning i Sverige, Norge, Danmark och Finland"
-            class="w-full rounded-2xl border border-white/10 shadow-2xl"
-            width="900"
-            height="500"
-            loading="lazy"
-          />
         </div>
       </div>
     </section>
 
-    <!-- 4. Localized Swedish Sections -->
-    <PricingCard lang="sv" />
-    <ReferralBanner lang="sv" />
-    <ProcessSteps lang="sv" />
+    <!-- Pillars -->
+    <section class="py-16 bg-[#080812] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-7 border border-white/10">
+            <Cpu class="w-6 h-6 text-secondary mb-4" />
+            <h2 class="text-lg font-bold text-white mb-2">Hårdvarutester för 4K</h2>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Jämförelser av Apple TV 4K, Nvidia Shield TV Pro, Formuler Z11, Fire TV Stick samt inbyggda Smart TV-system (Samsung Tizen &amp; LG webOS).
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-7 border border-white/10">
+            <Wifi class="w-6 h-6 text-secondary mb-4" />
+            <h2 class="text-lg font-bold text-white mb-2">Fiber- &amp; Wi-Fi-Optimering</h2>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Konkreta tips för Telia, Bahnhof, Tele2 och Bredband2: Cat6-kabel, 5 GHz Wi-Fi, Cloudflare DNS och 50 Hz-bildmatchning.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-7 border border-white/10">
+            <Globe class="w-6 h-6 text-emerald-400 mb-4" />
+            <h2 class="text-lg font-bold text-white mb-2">Officiella Nordiska Tjänster</h2>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Översikt över licensierade alternativ som SVT Play, TV4 Play, Viaplay, Max, NRK TV, DRTV och Yle Areena.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Swedish Resources -->
+    <section class="py-16 md:py-24 bg-[#06060B]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Kunskapsbank</span>
+            <h2 class="text-3xl font-extrabold text-white mt-1">Populära Guider &amp; Resurser</h2>
+          </div>
+          <a href="/guides/" class="text-sm font-bold text-secondary hover:underline inline-flex items-center gap-1.5">
+            <span>Se Alla Guider</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {swedishResources.map((item) => (
+            <a
+              href={item.href}
+              class="glass-card rounded-2xl p-6 border border-white/10 hover:border-secondary/50 transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full border border-secondary/20 mb-3">
+                  {item.tag}
+                </span>
+                <h3 class="text-base font-bold text-white group-hover:text-secondary transition-colors mb-2">
+                  {item.title}
+                </h3>
+              </div>
+              <span class="text-xs font-bold text-secondary inline-flex items-center gap-1 mt-3">
+                <span>Läs mer</span>
+                <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <SupportedDevices lang="sv" />
     <CitiesList lang="sv" />
-    <ContactForm lang="sv" />
 
-    <!-- Swedish FAQ Section -->
+    <!-- Swedish FAQ -->
     <section id="faq" class="py-20 md:py-28 relative bg-[#06060B]" aria-label="Vanliga Frågor">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+        <div class="text-center mb-14">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
             Vanliga <span class="text-secondary">Frågor &amp; Svar</span>
           </h2>
-          <p class="text-base sm:text-lg text-gray-300">
-            Allt du behöver veta om Nordisk IPTV och hur du kommer igång på några minuter.
+          <p class="text-base text-gray-300">
+            Svar om vår redaktionella policy, hårdvara, fiberoptimering och lagliga streamingtjänster i Norden.
           </p>
         </div>
 
         <div class="space-y-4">
           {swedishFaqs.map((faq) => (
-            <details class="group glass-card rounded-2xl border border-white/10 overflow-hidden transition-all duration-300 open:border-secondary/40 open:bg-[#0e0e1c]">
+            <details class="group glass-card rounded-2xl border border-white/10 overflow-hidden open:border-secondary/40 open:bg-[#0e0e1c]">
               <summary class="flex items-center justify-between p-6 cursor-pointer list-none select-none text-left">
                 <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-secondary transition-colors pr-4">
                   {faq.question}
@@ -319,11 +212,7 @@ const swedishSchema = [
         </div>
       </div>
     </section>
-
-    <CTASection lang="sv" />
   </main>
 
   <Footer lang="sv" />
-  <FloatingWhatsApp />
-  <ExitPopup />
 </Layout>

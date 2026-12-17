@@ -1,11 +1,11 @@
 ---
 title: "How to Install and Configure IBO Player on LG webOS & Samsung Smart TV (2026)"
-description: "Step-by-step guide to installing IBO Player and IBO Player Pro on LG webOS and Samsung Tizen Smart TVs, finding your Device ID & Key, and uploading your IPTV Nordic Xtream or M3U playlist."
+description: "Step-by-step guide to installing IBO Player on LG webOS and Samsung Tizen Smart TVs, locating your Device ID & Key, and loading legal/free-to-air M3U or Xtream playlists."
 pubDate: "2026-09-01"
-updatedDate: "2026-12-14"
+updatedDate: "2026-12-17"
 heroImage: "/images/guides/ibo-player-installation.svg"
 imageAlt: "IBO Player installation and configuration guide on LG webOS Smart TV"
-author: "IPTV Nordic Technical Team"
+author: "Nordic Streaming Tech Editorial Team"
 tags:
   - IBO Player
   - LG webOS
@@ -24,7 +24,7 @@ This walkthrough covers the exact steps to install IBO Player on LG webOS, locat
 IBO Player is a **media player application only** — it does not include any TV channels by default. You need two separate things:
 
 1. **The IBO Player App License:** IBO Player includes a free **7-day trial** on your TV. After 7 days, the app developer charges a one-time or annual activation fee (~€8 lifetime) through their official portal.
-2. **An Active IPTV Playlist:** Your M3U URL or **Xtream Codes API** credentials (Server URL, Username, Password) from [IPTV Nordic](/#pricing) — or a free 24-hour trial line to test first.
+2. **A Lawful Playlist Source:** Your own legal, licensed, free-to-air (FTA), or self-hosted network tuner M3U/XMLTV playlist URL (or authorized Xtream credentials). This site does not sell or provide playlists or TV subscriptions.
 
 ---
 
@@ -53,21 +53,16 @@ Take a clear photo of this screen with your smartphone so you don't mistype lett
 
 ---
 
-## 4. Uploading Your IPTV Nordic Playlist via the Web Portal
+## 4. Uploading a Legal Playlist via the Web Portal
 
-You do not need to type long server URLs with a TV remote. IBO Player lets you upload everything from a web browser:
+You do not need to type long playlist URLs with a TV remote. IBO Player lets you upload your own lawful M3U or API playlist from a web browser:
 
 1. On your phone or computer, visit the official IBO Player portal shown on your TV screen (`iboproapp.com` or `iboplayer.com`, depending on whether you installed IBO Player Pro or classic IBO Player).
 2. Click **Manage Playlists** (or **Login**).
 3. Enter your TV's **Device ID (MAC Address)** and **Device Key**, complete the verification prompt, and sign in.
-4. Choose **Add XC Playlist** (recommended over flat M3U because Xtream Codes loads EPG and VOD categories much faster on LG webOS).
-5. Fill in the fields provided by IPTV Nordic:
-   * **Playlist Name:** `IPTV Nordic`
-   * **Host / Server URL:** Exact URL from your welcome message (including `http://` and port if provided)
-   * **Username:** Your assigned username
-   * **Password:** Your assigned password
-6. Click **Save**.
-7. Return to your LG Smart TV, exit IBO Player completely (or press **Reload / Refresh Playlist**), and reopen the app. Your Scandinavian channel bouquets (`Sweden`, `Norway`, `Denmark`, `Finland`, `Sports 60FPS`, `VOD`) will populate automatically within 15–30 seconds.
+4. Choose **Add Playlist (M3U)** or **Add XC Playlist** depending on the format supplied by your licensed provider or local home media server (such as TVHeadend / HDHomeRun proxy).
+5. Enter your playlist name and URL/credentials, then click **Save**.
+6. Return to your LG Smart TV, exit IBO Player completely (or press **Reload / Refresh Playlist**), and reopen the app so your lawful channels and EPG synchronize.
 
 ---
 
@@ -78,7 +73,7 @@ After loading your channels, tweak these four settings inside IBO Player to prev
 | Setting | Recommended Value | Why It Helps on LG webOS |
 |---|---|---|
 | **Stream Format** | `MPEG-TS (.ts)` (or `HLS` if on Wi-Fi) | `.ts` gives faster channel zapping on Nordic fiber; switch to `.m3u8` (HLS) if you see brief pauses on Wi-Fi. |
-| **Time Shift / EPG Offset** | `0` (CET/CEST) or `+1` (Finland EET) | Aligns SVT, TV4, NRK, DR, and Yle program schedules with local wall-clock time. |
+| **Time Shift / EPG Offset** | `0` (CET/CEST) or `+1` (Finland EET) | Aligns local XMLTV program schedules with Scandinavian wall-clock time. |
 | **Hide Unused Groups** | Hide non-Nordic groups | Reduces RAM usage on LG webOS and speeds up app startup significantly. |
 | **LG TruMotion** | Off or Cinema Clear | Prevents artificial soap-opera judder on native 50/60 FPS football and SHL hockey feeds. |
 
@@ -108,5 +103,5 @@ On LG webOS, IBO Player generally launches faster and handles large playlists wi
 ### Does IBO Player support 7-day catch-up and Nordic subtitles?
 Yes. When connected via Xtream Codes API, IBO Player supports 7-day catch-up on compatible Scandinavian channels and lets you toggle Swedish, Norwegian, Danish, Finnish, and English subtitles on VOD titles.
 
-### Need Help Loading Your Playlist?
-If you want to test IBO Player on your LG or Samsung TV before purchasing a license, request a [free 24-hour IPTV Nordic trial](/#pricing) or message our support team on [WhatsApp](https://wa.me/18036582620) for step-by-step setup help. Also see our [buffering troubleshooting checklist](/guides/fix-iptv-buffering/) if your TV is far from your router.
+### Further Reading
+If your LG or Samsung TV sits far from your router, follow our [5-Step Network Buffering Checklist](/guides/fix-iptv-buffering/). For licensed Nordic broadcasters and official Smart TV apps (SVT Play, TV4 Play, NRK TV, DRTV, Yle Areena), visit our [Official Nordic Broadcasters Directory](/sports/).

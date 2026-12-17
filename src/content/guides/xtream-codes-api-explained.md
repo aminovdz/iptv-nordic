@@ -1,11 +1,11 @@
 ---
 title: "Xtream Codes API vs M3U Playlists vs Stalker Portal Explained (2026)"
-description: "Understand the technical differences between Xtream Codes API, M3U playlists, and Stalker MAC portals — and learn which protocol gives the fastest EPG and catch-up on IPTV Nordic."
+description: "Technical comparison of M3U playlists, Xtream Codes JSON APIs, and Stalker MAC portals — explaining how each streaming playlist protocol handles XMLTV EPG and metadata."
 pubDate: "2026-09-03"
-updatedDate: "2026-12-14"
+updatedDate: "2026-12-17"
 heroImage: "/images/guides/xtream-codes-api-explained.svg"
 imageAlt: "Xtream Codes API vs M3U playlist technical comparison"
-author: "IPTV Nordic Technical Team"
+author: "Nordic Streaming Tech Editorial Team"
 tags:
   - Xtream Codes API
   - M3U Playlist
@@ -13,7 +13,7 @@ tags:
   - Technical Guide
 ---
 
-When you receive your IPTV Nordic welcome message, you are usually given two ways to connect your player app: an **M3U Plus URL** and **Xtream Codes API credentials** (Server URL, Username, Password). On older set-top boxes, you may also see a third option called **Stalker / MAG Portal**.
+When configuring open media-player software (such as VLC, Kodi, TiviMate, UHF, or IBO Player) for legal free-to-air (FTA) broadcasts, local HDHomeRun / TVHeadend network tuners, or licensed IP television platforms, you will encounter three main playlist protocols: **M3U Plus URLs**, **Xtream Codes JSON APIs**, and legacy **Stalker / MAG Portals**.
 
 Many users accidentally paste a giant M3U link into TiviMate or IPTV Smarters and wonder why their TV freezes during loading or why their TV guide (EPG) stays blank. This technical guide explains how each protocol works and exactly which one you should pick for your device.
 
@@ -68,8 +68,6 @@ When you log into **TiviMate**, **UHF**, **IPTVX**, **IBO Player**, or **IPTV Sm
 
 ## 5. Quick Protocol Selection Cheat Sheet
 
-* **Using TiviMate, UHF, IPTVX, IBO Player, Smarters, or Formuler Z11?** → Choose **Xtream Codes API**.
-* **Using VLC Media Player on PC/Mac?** → Choose **M3U Plus URL**.
-* **Using an older Infomir MAG 322/424 box?** → Choose **Stalker MAC Portal**.
-
-Every **IPTV Nordic** subscription and [free 24-hour trial](/#pricing) includes both Xtream Codes API and M3U credentials so you can connect any player in under 2 minutes.
+* **Using VLC Media Player, Kodi, or a local HDHomeRun / FTA playlist?** → Choose **M3U Plus URL** + XMLTV EPG.
+* **Using an authorized operator portal on TiviMate, UHF, or IBO Player?** → Choose **Xtream Codes API** if supported by your licensed service.
+* **Looking for official Scandinavian apps instead?** → Visit our [Official Nordic Broadcasters Directory](/sports/).

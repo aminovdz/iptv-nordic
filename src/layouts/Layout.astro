@@ -29,33 +29,20 @@ const {
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://iptvnordic.club';
 
-// Clean global Organization & WebSite entities (no sitewide self-serving Product/AggregateRating spam)
 const organizationEntity = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
-  "name": "IPTV Nordic",
-  "url": `${siteUrl}/`,
+  "name": "Nordic Streaming Tech Guide",
+  "url": `${siteUrl}/en/`,
   "logo": `${siteUrl}/images/nordic-hero-og.jpg`,
-  "email": "contact@iptvnordic.club",
-  "contactPoint": [
-    {
-      "@type": "ContactPoint",
-      "telephone": "+1-803-658-2620",
-      "contactType": "customer support",
-      "availableLanguage": ["English", "Swedish", "Norwegian", "Danish", "Finnish"]
-    }
-  ],
-  "sameAs": [
-    "https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v",
-    "https://t.me/castvera_com"
-  ]
+  "email": "contact@iptvnordic.club"
 };
 
 const websiteEntity = {
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
-  "url": `${siteUrl}/`,
-  "name": "IPTV Nordic",
+  "url": `${siteUrl}/en/`,
+  "name": "Nordic Streaming Tech Guide",
   "publisher": {
     "@id": `${siteUrl}/#organization`
   },
